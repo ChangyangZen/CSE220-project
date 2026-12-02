@@ -33,21 +33,25 @@ Dev-set speedups run about 2.4× the full-suite figure.
 ├── patches/
 │   ├── scarab/             Exact source of every simulator build used, as patches on Scarab 63fc7eb
 │   └── scarab-infra.patch  Our sci changes (derived/ratio stats in --visualize)
-|── experiments/            sci experiment files (one JSON per experiment): round1/, round2/ (batches/ = split runs), lab2.json
-    ├── round1-lab4/            Round 1: profile, sweeps 1–4, original design on the full suite
-    │   ├── REPORT.md           Design and results write-up
-    │   ├── tools/              Analysis scripts (geomean, level metrics, load-profile analysis, batching)
-    │   ├── results/            sci --visualize output and derived tables per sweep
-    │   ├── profiles/           Load-PC profiles of the baseline (per SimPoint CSVs)
-    │   └── logs/               Build and simulation logs
-    └── round2-lab4opt/         Round 2: correctness fixes, prefetch distance, TMP changes, final design
-        ├── README.md           Steps, checks and how the sweeps were run
-        ├── BUDGET.md           Storage accounting
-        ├── sweeps/             Sweep definitions (expanded into sci descriptors by tools/make_sweep.py)
-        ├── tools/              Sweep generation, running, comparison, budget and level-metric scripts
-        ├── tests/              Simulator-free unit and equivalence tests for the prefetcher sources
-        ├── results/            Per-sweep results and the full-suite summary
-        └── logs/
+├── experiments/            sci experiment files (one JSON per experiment)
+│   ├── lab4exp.json        Reproduces the headline results: baseline, original and final on all 20 inputs
+│   ├── lab4exp_build.json  Builds scarab/ for lab4exp.json
+│   ├── round1/, round2/    Every experiment as it ran (batches/ = the same runs split into smaller sci jobs)
+│   └── lab2.json           Perfect-cache study used to choose the 6 dev inputs
+├── round1-lab4/            Round 1: profile, sweeps 1–4, original design on the full suite
+│   ├── REPORT.md           Design and results write-up
+│   ├── tools/              Analysis scripts (geomean, level metrics, load-profile analysis, batching)
+│   ├── results/            sci --visualize output and derived tables per sweep
+│   ├── profiles/           Load-PC profiles of the baseline (per SimPoint CSVs)
+│   └── logs/               Build and simulation logs
+└── round2-lab4opt/         Round 2: correctness fixes, prefetch distance, TMP changes, final design
+    ├── README.md           Steps, checks and how the sweeps were run
+    ├── BUDGET.md           Storage accounting
+    ├── sweeps/             Sweep definitions (expanded into sci experiment files by tools/make_sweep.py)
+    ├── tools/              Sweep generation, running, comparison, budget and level-metric scripts
+    ├── tests/              Simulator-free unit and equivalence tests for the prefetcher sources
+    ├── results/            Per-sweep results and the full-suite summary
+    └── logs/
 ```
 
 ### Upstream sources
@@ -84,14 +88,42 @@ commits:
 
 ## Reproducing
 
+### The headline results: `experiments/lab4exp.json`
+
+One sci experiment reproduces all three headline numbers on all 20 inputs (59 SimPoints per config,
+177 simulations). All three configs use one binary, `scarab_final`, built from this repo's `scarab/`:
+
+| Config | Flags | Expected IPC geomean vs `baseline` |
+|---|---|---:|
+| `baseline` | none (Golden Cove, LLC stream prefetcher only) | 1.00000× |
+| `original` | round-1 design (the build's defaults reproduce dirty_11) | 1.10706× |
+| `final` | `original` + the four fixes + `--ipcp_clear_stream_jump 1 --tmp_skip_mode 2` | 1.10778× |
+
 1. Fetch Scarab's submodules into `scarab/src/deps/` (table above).
-2. Edit the paths in `experiments/` for your machine: `root_dir` and `traces_dir` are set to
-   `/path/to/sci-root` placeholders, and `scarab_path` to `/path/to/CSE220-project/scarab`.
-3. Copy the files from `experiments/` into `scarab-infra/json/`, build with
-   `./sci --build-scarab <build descriptor>`, then run `./sci --sim <experiment>` and
-   `./sci --visualize <experiment>`.
-4. Geomeans and level metrics come from the scripts in each round's `tools/`, applied to the
-   `--visualize` output (for example `round1-lab4/tools/geomean.py`, `round2-lab4opt/tools/level_metrics.py`).
+2. Edit the paths in `experiments/lab4exp.json` and `experiments/lab4exp_build.json` for your
+   machine: `root_dir` and `traces_dir` are `/path/to/sci-root` placeholders, and `scarab_path` is
+   `/path/to/CSE220-project/scarab`.
+3. Copy both files into `scarab-infra/json/`, then from `scarab-infra/`:
+
+   ```
+   ./sci --build-scarab lab4exp_build                                    # builds scarab/ as scarab_current
+   cp -L scarab_builds/scarab_current.opt scarab_builds/scarab_final.opt  # name it for lab4exp.json
+   ./sci --sim lab4exp
+   ./sci --visualize lab4exp
+   ```
+
+   sci only accepts a custom binary name like `scarab_final` when `scarab_builds/scarab_final.opt`
+   already exists, which is why the copy step is needed.
+4. Compute the geomean of per-input IPC ratios from the `--visualize` IPC table, for example with
+   `round1-lab4/tools/geomean.py`; `round2-lab4opt/tools/level_metrics.py` gives the DCACHE and MLC
+   coverage, accuracy and timeliness tables.
+
+### Individual experiments
+
+Every experiment in the table above has its file in `experiments/round1/` or `experiments/round2/`
+and runs the same way: edit its paths, copy it into `scarab-infra/json/`, then `./sci --sim <name>`
+and `./sci --visualize <name>`. Each one pins the build it ran on (`scarab_63fc7eb-dirty_N`); rebuild
+that binary from its patch in `patches/scarab/`.
 
 Notes:
 - `scarab/` builds the final design. To rebuild an earlier build, start from a clean Scarab `63fc7eb`

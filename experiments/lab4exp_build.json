@@ -1,0 +1,43 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "experiment": "lab4exp_build",
+  "workload_manager": "manual",
+  "root_dir": "/path/to/sci-root",
+  "application_dir": "/home/$USER/applications",
+  "scarab_path": "/path/to/CSE220-project/scarab",
+  "scarab_build": "opt",
+  "traces_dir": "/path/to/sci-root/traces",
+  "top_simpoint": true,
+  "_note": "Build only: ./sci --build-scarab lab4exp_build compiles this repo's scarab/ (the final design) as scarab_current. Then name it for lab4exp.json: cp -L scarab_builds/scarab_current.opt scarab_builds/scarab_final.opt",
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": "memtrace",
+      "warmup": null
+    }
+  ],
+  "configurations": {
+    "build": {
+      "params": "",
+      "binary": "scarab_current",
+      "slurm_options": "",
+      "memory_overhead_mb": 512
+    }
+  },
+  "visualize": {
+    "baseline": "build",
+    "configs": ["build"],
+    "counters": ["IPC"]
+  },
+  "mem": {
+    "collection_baseline": null,
+    "fallback_mb": 16384
+  },
+  "collect_stats": {
+    "configs": null
+  }
+}
