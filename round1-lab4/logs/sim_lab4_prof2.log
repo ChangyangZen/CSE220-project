@@ -1,0 +1,85 @@
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+99b2afb02abe: Pulling fs layer
+add79a878751: Pulling fs layer
+e573979f5081: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+2dafbf745644: Pulling fs layer
+e2f2b0ef4361: Pulling fs layer
+251a8f247d54: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+c0664774dd62: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+d11e6343d560: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+4f4fb700ef54: Download complete
+cfdc9cc3e445: Download complete
+c0664774dd62: Download complete
+15e87d3cd5be: Download complete
+f84b1b5a438a: Download complete
+d11e6343d560: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+16a5c3a77dd2: Download complete
+204a920ac8fa: Download complete
+251a8f247d54: Download complete
+dc5ce22ae2d3: Download complete
+99b2afb02abe: Download complete
+a77e83efa5ca: Download complete
+eea0c2ef9e28: Download complete
+eea0c2ef9e28: Pull complete
+d315aab8b18f: Download complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+4f4fb700ef54: Pull complete
+cfdc9cc3e445: Pull complete
+c0664774dd62: Pull complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+484610ae9eb6: Pull complete
+16a5c3a77dd2: Pull complete
+251a8f247d54: Pull complete
+e2f2b0ef4361: Pull complete
+dc5ce22ae2d3: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Error response from daemon: conflict: unable to delete allbench_traces:988ab9a26077 (must be forced) - container df9fe8c03a34 is using its referenced image 6b4707c1cb96
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.018259048461914062 seconds
+INFO: Postprocess took: 0.019285202026367188 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4_prof2/collected_stats.csv
+[spec2017, rate_int_v2, gcc_r_3, 2198, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077

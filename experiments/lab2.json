@@ -1,0 +1,115 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "experiment": "lab2",
+  "workload_manager": "manual",
+  "root_dir": "/path/to/sci-root",
+  "application_dir": "/home/$USER/applications",
+  "scarab_path": "/path/to/CSE220-project/scarab",
+  "scarab_build": "opt",
+  "traces_dir": "/path/to/sci-root/traces",
+  "top_simpoint": true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": "memtrace",
+      "warmup": null
+    }
+  ],
+  "configurations": {
+    "baseline": {
+      "params": "",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "PBP": {
+      "params": "--perfect_bp 1 --perfect_btb 1 --perfect_ibp 1 --perfect_crs 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "PDC": {
+      "params": "--perfect_dcache 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "PIC": {
+      "params": "--perfect_icache 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "PALL": {
+      "params": "--perfect_bp 1 --perfect_btb 1 --perfect_ibp 1 --perfect_crs 1 --perfect_dcache 1 --perfect_icache 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    }
+  },
+  "collect_stats": {
+    "configs": null
+  },
+  "visualize": {
+    "baseline": "baseline",
+    "configs": ["baseline", "PBP", "PDC", "PIC", "PALL"],
+    "counters": [
+      {
+        "type": "single",
+        "stats": ["IPC"],
+        "title": "IPC: golden_cove baseline vs. perfect branch prediction / dcache / icache",
+        "y_label": "IPC (instructions per cycle)",
+        "average": false,
+        "colors": ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]
+      },
+      {
+        "type": "stacked",
+        "name": "topdown",
+        "title": "Top-Down Level-1 breakdown per application (bars left to right: baseline, PBP, PDC, PIC, PALL)",
+        "y_label": "% of pipeline slots",
+        "stats": ["TOPDOWN_FRONTEND_BOUND", "TOPDOWN_BAD_SPEC_BOUND", "TOPDOWN_BACKEND_BOUND", "TOPDOWN_RETIRING_BOUND"],
+        "labels": ["Frontend Bound", "Bad Speculation", "Backend Bound", "Retiring"],
+        "colors": ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"],
+        "scale": 0.01
+      },
+      {"type": "single", "stats": ["TOPDOWN_FRONTEND_BOUND"], "y_label": "Frontend Bound (% of slots)", "scale": 0.01, "average": false},
+      {"type": "single", "stats": ["TOPDOWN_BAD_SPEC_BOUND"], "y_label": "Bad Speculation (% of slots)", "scale": 0.01, "average": false},
+      {"type": "single", "stats": ["TOPDOWN_BACKEND_BOUND"], "y_label": "Backend Bound (% of slots)", "scale": 0.01, "average": false},
+      {"type": "single", "stats": ["TOPDOWN_RETIRING_BOUND"], "y_label": "Retiring (% of slots)", "scale": 0.01, "average": false},
+      "MAIN_ALL_PREDICTIONS",
+      "MAIN_ALL_RECOVER_AT_EXEC",
+      "MAIN_ALL_RECOVER_AT_DECODE",
+      {
+        "type": "single",
+        "stats": ["MAIN_ALL_RECOVER_AT_EXEC"],
+        "denominator": "MAIN_ALL_PREDICTIONS",
+        "title": "Branch Misprediction Rate (all branches)",
+        "y_label": "Mispredict rate (%)",
+        "scale": 100
+      },
+      "DCACHE_HIT",
+      "DCACHE_MISS",
+      "ICACHE_HIT",
+      "ICACHE_MISS"
+    ]
+  },
+  "mem": {
+    "collection_baseline": null,
+    "fallback_mb": 16384
+  },
+  "perf_analyze": {
+    "baseline": "baseline",
+    "counters": ["IPC"],
+    "stat_groups": ["bp", "fetch", "core"],
+    "compare_all_stats": false,
+    "drift_top_workloads": 5,
+    "drift_top_simpoints": 5,
+    "prompt_budget_tokens": 12000,
+    "threshold_pct": 2.0,
+    "analyzer_cli_cmd": "codex"
+  }
+}

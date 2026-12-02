@@ -1,0 +1,776 @@
+Using stats file: /path/to/sci-root/simulations/lab4_final2/collected_stats.csv
+Workloads: 20; Configurations: 1; Speedup baseline: final
+
+Markdown table for IPC:
+| Workload | final (IPC) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 2.418 |
+| spec2017/rate_int_v2/exchange2_r | 3.6413 |
+| spec2017/rate_int_v2/gcc_r | 1.7137 |
+| spec2017/rate_int_v2/gcc_r_2 | 1.9508 |
+| spec2017/rate_int_v2/gcc_r_3 | 1.8995 |
+| spec2017/rate_int_v2/gcc_r_4 | 2.3393 |
+| spec2017/rate_int_v2/gcc_r_5 | 2.2697 |
+| spec2017/rate_int_v2/leela_r | 1.7027 |
+| spec2017/rate_int_v2/mcf_r | 0.9373 |
+| spec2017/rate_int_v2/omnetpp_r | 0.9802 |
+| spec2017/rate_int_v2/perlbench_r | 2.9078 |
+| spec2017/rate_int_v2/perlbench_r_2 | 3.517 |
+| spec2017/rate_int_v2/perlbench_r_3 | 2.3553 |
+| spec2017/rate_int_v2/x264_r | 4.2881 |
+| spec2017/rate_int_v2/x264_r_2 | 4.6212 |
+| spec2017/rate_int_v2/x264_r_3 | 4.5378 |
+| spec2017/rate_int_v2/xalancbmk_r | 1.3023 |
+| spec2017/rate_int_v2/xz_r | 0.8061 |
+| spec2017/rate_int_v2/xz_r_2 | 2.4289 |
+| spec2017/rate_int_v2/xz_r_3 | 1.6728 |
+| Avg | 2.4145 |
+Plotting 'IPC' → IPC_absolute.png, IPC_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPC': 2.4179667976543078, 'final spec2017/rate_int_v2/exchange2_r IPC': 3.64133386438378, 'final spec2017/rate_int_v2/gcc_r IPC': 1.7137172159125729, 'final spec2017/rate_int_v2/gcc_r_2 IPC': 1.9507755466191155, 'final spec2017/rate_int_v2/gcc_r_3 IPC': 1.8995397786568287, 'final spec2017/rate_int_v2/gcc_r_4 IPC': 2.3393397055526046, 'final spec2017/rate_int_v2/gcc_r_5 IPC': 2.2696572354236775, 'final spec2017/rate_int_v2/leela_r IPC': 1.7027171724935934, 'final spec2017/rate_int_v2/mcf_r IPC': 0.9373377586109642, 'final spec2017/rate_int_v2/omnetpp_r IPC': 0.9802215907608053, 'final spec2017/rate_int_v2/perlbench_r IPC': 2.90783148038353, 'final spec2017/rate_int_v2/perlbench_r_2 IPC': 3.5170336194250114, 'final spec2017/rate_int_v2/perlbench_r_3 IPC': 2.3552512713484233, 'final spec2017/rate_int_v2/x264_r IPC': 4.288125382494664, 'final spec2017/rate_int_v2/x264_r_2 IPC': 4.62120587290845, 'final spec2017/rate_int_v2/x264_r_3 IPC': 4.537764760045027, 'final spec2017/rate_int_v2/xalancbmk_r IPC': 1.3022892773745791, 'final spec2017/rate_int_v2/xz_r IPC': 0.8060932943387494, 'final spec2017/rate_int_v2/xz_r_2 IPC': 2.4288964216101427, 'final spec2017/rate_int_v2/xz_r_3 IPC': 1.672759151396815}
+Using 'DCACHE_MISS_count' for requested stat 'DCACHE_MISS'.
+
+Markdown table for DCACHE_MISS:
+| Workload | final (DCACHE_MISS) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 20189.333 |
+| spec2017/rate_int_v2/exchange2_r | 0.1836 |
+| spec2017/rate_int_v2/gcc_r | 108046.8053 |
+| spec2017/rate_int_v2/gcc_r_2 | 72284.2949 |
+| spec2017/rate_int_v2/gcc_r_3 | 310297.0673 |
+| spec2017/rate_int_v2/gcc_r_4 | 117196.4665 |
+| spec2017/rate_int_v2/gcc_r_5 | 117507.6964 |
+| spec2017/rate_int_v2/leela_r | 31201.9215 |
+| spec2017/rate_int_v2/mcf_r | 587765.3572 |
+| spec2017/rate_int_v2/omnetpp_r | 314003.0276 |
+| spec2017/rate_int_v2/perlbench_r | 31011.7444 |
+| spec2017/rate_int_v2/perlbench_r_2 | 43891.48 |
+| spec2017/rate_int_v2/perlbench_r_3 | 41186.5806 |
+| spec2017/rate_int_v2/x264_r | 14865.0443 |
+| spec2017/rate_int_v2/x264_r_2 | 19632.9908 |
+| spec2017/rate_int_v2/x264_r_3 | 19793.0845 |
+| spec2017/rate_int_v2/xalancbmk_r | 710863.1774 |
+| spec2017/rate_int_v2/xz_r | 135858.4937 |
+| spec2017/rate_int_v2/xz_r_2 | 49937.8356 |
+| spec2017/rate_int_v2/xz_r_3 | 57168.5379 |
+| Avg | 140135.0561 |
+Plotting 'DCACHE_MISS' → DCACHE_MISS_absolute.png, DCACHE_MISS_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r DCACHE_MISS_count': 20189.33299678666, 'final spec2017/rate_int_v2/exchange2_r DCACHE_MISS_count': 0.18357762367155248, 'final spec2017/rate_int_v2/gcc_r DCACHE_MISS_count': 108046.80525932678, 'final spec2017/rate_int_v2/gcc_r_2 DCACHE_MISS_count': 72284.29490199666, 'final spec2017/rate_int_v2/gcc_r_3 DCACHE_MISS_count': 310297.0673084835, 'final spec2017/rate_int_v2/gcc_r_4 DCACHE_MISS_count': 117196.46649474061, 'final spec2017/rate_int_v2/gcc_r_5 DCACHE_MISS_count': 117507.69640296657, 'final spec2017/rate_int_v2/leela_r DCACHE_MISS_count': 31201.92147367843, 'final spec2017/rate_int_v2/mcf_r DCACHE_MISS_count': 587765.357180333, 'final spec2017/rate_int_v2/omnetpp_r DCACHE_MISS_count': 314003.0276118098, 'final spec2017/rate_int_v2/perlbench_r DCACHE_MISS_count': 31011.744449719998, 'final spec2017/rate_int_v2/perlbench_r_2 DCACHE_MISS_count': 43891.47997918, 'final spec2017/rate_int_v2/perlbench_r_3 DCACHE_MISS_count': 41186.5805509458, 'final spec2017/rate_int_v2/x264_r DCACHE_MISS_count': 14865.044335551782, 'final spec2017/rate_int_v2/x264_r_2 DCACHE_MISS_count': 19632.990788499817, 'final spec2017/rate_int_v2/x264_r_3 DCACHE_MISS_count': 19793.084504280847, 'final spec2017/rate_int_v2/xalancbmk_r DCACHE_MISS_count': 710863.1773979296, 'final spec2017/rate_int_v2/xz_r DCACHE_MISS_count': 135858.49366971, 'final spec2017/rate_int_v2/xz_r_2 DCACHE_MISS_count': 49937.835628247696, 'final spec2017/rate_int_v2/xz_r_3 DCACHE_MISS_count': 57168.53787173779}
+Using 'MLC_MISS_count' for requested stat 'MLC_MISS'.
+
+Markdown table for MLC_MISS:
+| Workload | final (MLC_MISS) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 2446.2009 |
+| spec2017/rate_int_v2/exchange2_r | 0.1836 |
+| spec2017/rate_int_v2/gcc_r | 7134.7872 |
+| spec2017/rate_int_v2/gcc_r_2 | 6309.0855 |
+| spec2017/rate_int_v2/gcc_r_3 | 8241.6105 |
+| spec2017/rate_int_v2/gcc_r_4 | 15609.0606 |
+| spec2017/rate_int_v2/gcc_r_5 | 7344.7359 |
+| spec2017/rate_int_v2/leela_r | 110.5348 |
+| spec2017/rate_int_v2/mcf_r | 53029.2249 |
+| spec2017/rate_int_v2/omnetpp_r | 77058.9476 |
+| spec2017/rate_int_v2/perlbench_r | 6778.6616 |
+| spec2017/rate_int_v2/perlbench_r_2 | 333.6021 |
+| spec2017/rate_int_v2/perlbench_r_3 | 11993.785 |
+| spec2017/rate_int_v2/x264_r | 967.6757 |
+| spec2017/rate_int_v2/x264_r_2 | 281.8527 |
+| spec2017/rate_int_v2/x264_r_3 | 429.3655 |
+| spec2017/rate_int_v2/xalancbmk_r | 74985.5404 |
+| spec2017/rate_int_v2/xz_r | 47369.0374 |
+| spec2017/rate_int_v2/xz_r_2 | 6855.7328 |
+| spec2017/rate_int_v2/xz_r_3 | 14219.5029 |
+| Avg | 17074.9564 |
+Plotting 'MLC_MISS' → MLC_MISS_absolute.png, MLC_MISS_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r MLC_MISS_count': 2446.200943584019, 'final spec2017/rate_int_v2/exchange2_r MLC_MISS_count': 0.18357762367155248, 'final spec2017/rate_int_v2/gcc_r MLC_MISS_count': 7134.787212391141, 'final spec2017/rate_int_v2/gcc_r_2 MLC_MISS_count': 6309.08550115437, 'final spec2017/rate_int_v2/gcc_r_3 MLC_MISS_count': 8241.610513930807, 'final spec2017/rate_int_v2/gcc_r_4 MLC_MISS_count': 15609.060638093933, 'final spec2017/rate_int_v2/gcc_r_5 MLC_MISS_count': 7344.7358885224785, 'final spec2017/rate_int_v2/leela_r MLC_MISS_count': 110.53475131069503, 'final spec2017/rate_int_v2/mcf_r MLC_MISS_count': 53029.22486698221, 'final spec2017/rate_int_v2/omnetpp_r MLC_MISS_count': 77058.94764863972, 'final spec2017/rate_int_v2/perlbench_r MLC_MISS_count': 6778.661559839999, 'final spec2017/rate_int_v2/perlbench_r_2 MLC_MISS_count': 333.60210172, 'final spec2017/rate_int_v2/perlbench_r_3 MLC_MISS_count': 11993.78497790785, 'final spec2017/rate_int_v2/x264_r MLC_MISS_count': 967.6757257583895, 'final spec2017/rate_int_v2/x264_r_2 MLC_MISS_count': 281.8527347670547, 'final spec2017/rate_int_v2/x264_r_3 MLC_MISS_count': 429.36554259365545, 'final spec2017/rate_int_v2/xalancbmk_r MLC_MISS_count': 74985.54038392457, 'final spec2017/rate_int_v2/xz_r MLC_MISS_count': 47369.0374322, 'final spec2017/rate_int_v2/xz_r_2 MLC_MISS_count': 6855.732832360195, 'final spec2017/rate_int_v2/xz_r_3 MLC_MISS_count': 14219.502946189965}
+Using 'L1_MISS_count' for requested stat 'L1_MISS'.
+
+Markdown table for L1_MISS:
+| Workload | final (L1_MISS) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 2428.7762 |
+| spec2017/rate_int_v2/exchange2_r | 0.2754 |
+| spec2017/rate_int_v2/gcc_r | 4008.49 |
+| spec2017/rate_int_v2/gcc_r_2 | 2872.6938 |
+| spec2017/rate_int_v2/gcc_r_3 | 4776.4917 |
+| spec2017/rate_int_v2/gcc_r_4 | 6159.4855 |
+| spec2017/rate_int_v2/gcc_r_5 | 1260.503 |
+| spec2017/rate_int_v2/leela_r | 76.2936 |
+| spec2017/rate_int_v2/mcf_r | 55174.5105 |
+| spec2017/rate_int_v2/omnetpp_r | 64236.7401 |
+| spec2017/rate_int_v2/perlbench_r | 5751.6425 |
+| spec2017/rate_int_v2/perlbench_r_2 | 146.6118 |
+| spec2017/rate_int_v2/perlbench_r_3 | 10364.2943 |
+| spec2017/rate_int_v2/x264_r | 1328.4243 |
+| spec2017/rate_int_v2/x264_r_2 | 446.9908 |
+| spec2017/rate_int_v2/x264_r_3 | 699.3032 |
+| spec2017/rate_int_v2/xalancbmk_r | 63756.5172 |
+| spec2017/rate_int_v2/xz_r | 38812.7999 |
+| spec2017/rate_int_v2/xz_r_2 | 4361.627 |
+| spec2017/rate_int_v2/xz_r_3 | 10381.0985 |
+| Avg | 13852.1785 |
+Plotting 'L1_MISS' → L1_MISS_absolute.png, L1_MISS_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r L1_MISS_count': 2428.7761695555237, 'final spec2017/rate_int_v2/exchange2_r L1_MISS_count': 0.2753664355073287, 'final spec2017/rate_int_v2/gcc_r L1_MISS_count': 4008.489981356874, 'final spec2017/rate_int_v2/gcc_r_2 L1_MISS_count': 2872.693826223974, 'final spec2017/rate_int_v2/gcc_r_3 L1_MISS_count': 4776.491749525937, 'final spec2017/rate_int_v2/gcc_r_4 L1_MISS_count': 6159.48550801945, 'final spec2017/rate_int_v2/gcc_r_5 L1_MISS_count': 1260.5030091836147, 'final spec2017/rate_int_v2/leela_r L1_MISS_count': 76.29361118587222, 'final spec2017/rate_int_v2/mcf_r L1_MISS_count': 55174.510495445735, 'final spec2017/rate_int_v2/omnetpp_r L1_MISS_count': 64236.7401208008, 'final spec2017/rate_int_v2/perlbench_r L1_MISS_count': 5751.64253466, 'final spec2017/rate_int_v2/perlbench_r_2 L1_MISS_count': 146.61181650999998, 'final spec2017/rate_int_v2/perlbench_r_3 L1_MISS_count': 10364.294319412942, 'final spec2017/rate_int_v2/x264_r L1_MISS_count': 1328.4243021342131, 'final spec2017/rate_int_v2/x264_r_2 L1_MISS_count': 446.99084710981697, 'final spec2017/rate_int_v2/x264_r_3 L1_MISS_count': 699.3032460230324, 'final spec2017/rate_int_v2/xalancbmk_r L1_MISS_count': 63756.5171739322, 'final spec2017/rate_int_v2/xz_r L1_MISS_count': 38812.79986234, 'final spec2017/rate_int_v2/xz_r_2 L1_MISS_count': 4361.626964975006, 'final spec2017/rate_int_v2/xz_r_3 L1_MISS_count': 10381.098496464023}
+Using 'PREF_DCACHE_TOTAL_USED_count' for requested stat 'PREF_DCACHE_TOTAL_USED'.
+
+Markdown table for PREF_DCACHE_TOTAL_USED:
+| Workload | final (PREF_DCACHE_TOTAL_USED) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 1896.0698 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 50000.0104 |
+| spec2017/rate_int_v2/gcc_r_2 | 41058.7816 |
+| spec2017/rate_int_v2/gcc_r_3 | 87973.7177 |
+| spec2017/rate_int_v2/gcc_r_4 | 65210.802 |
+| spec2017/rate_int_v2/gcc_r_5 | 56397.7921 |
+| spec2017/rate_int_v2/leela_r | 14428.7544 |
+| spec2017/rate_int_v2/mcf_r | 213715.8006 |
+| spec2017/rate_int_v2/omnetpp_r | 45524.068 |
+| spec2017/rate_int_v2/perlbench_r | 6557.7978 |
+| spec2017/rate_int_v2/perlbench_r_2 | 31900.6139 |
+| spec2017/rate_int_v2/perlbench_r_3 | 9783.6352 |
+| spec2017/rate_int_v2/x264_r | 2450.8727 |
+| spec2017/rate_int_v2/x264_r_2 | 4148.633 |
+| spec2017/rate_int_v2/x264_r_3 | 3087.7315 |
+| spec2017/rate_int_v2/xalancbmk_r | 146483.6342 |
+| spec2017/rate_int_v2/xz_r | 21727.5072 |
+| spec2017/rate_int_v2/xz_r_2 | 31832.4813 |
+| spec2017/rate_int_v2/xz_r_3 | 20220.5232 |
+| Avg | 42719.9613 |
+Plotting 'PREF_DCACHE_TOTAL_USED' → PREF_DCACHE_TOTAL_USED_absolute.png, PREF_DCACHE_TOTAL_USED_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r PREF_DCACHE_TOTAL_USED_count': 1896.0698089613963, 'final spec2017/rate_int_v2/exchange2_r PREF_DCACHE_TOTAL_USED_count': 0.0, 'final spec2017/rate_int_v2/gcc_r PREF_DCACHE_TOTAL_USED_count': 50000.010406340014, 'final spec2017/rate_int_v2/gcc_r_2 PREF_DCACHE_TOTAL_USED_count': 41058.781637558975, 'final spec2017/rate_int_v2/gcc_r_3 PREF_DCACHE_TOTAL_USED_count': 87973.71767632011, 'final spec2017/rate_int_v2/gcc_r_4 PREF_DCACHE_TOTAL_USED_count': 65210.80198906318, 'final spec2017/rate_int_v2/gcc_r_5 PREF_DCACHE_TOTAL_USED_count': 56397.792145518906, 'final spec2017/rate_int_v2/leela_r PREF_DCACHE_TOTAL_USED_count': 14428.754391195087, 'final spec2017/rate_int_v2/mcf_r PREF_DCACHE_TOTAL_USED_count': 213715.80062772246, 'final spec2017/rate_int_v2/omnetpp_r PREF_DCACHE_TOTAL_USED_count': 45524.068038828766, 'final spec2017/rate_int_v2/perlbench_r PREF_DCACHE_TOTAL_USED_count': 6557.797796359999, 'final spec2017/rate_int_v2/perlbench_r_2 PREF_DCACHE_TOTAL_USED_count': 31900.613859549998, 'final spec2017/rate_int_v2/perlbench_r_3 PREF_DCACHE_TOTAL_USED_count': 9783.635247756352, 'final spec2017/rate_int_v2/x264_r PREF_DCACHE_TOTAL_USED_count': 2450.872729340489, 'final spec2017/rate_int_v2/x264_r_2 PREF_DCACHE_TOTAL_USED_count': 4148.633011052661, 'final spec2017/rate_int_v2/x264_r_3 PREF_DCACHE_TOTAL_USED_count': 3087.731543057316, 'final spec2017/rate_int_v2/xalancbmk_r PREF_DCACHE_TOTAL_USED_count': 146483.63420590194, 'final spec2017/rate_int_v2/xz_r PREF_DCACHE_TOTAL_USED_count': 21727.50715025, 'final spec2017/rate_int_v2/xz_r_2 PREF_DCACHE_TOTAL_USED_count': 31832.48131789826, 'final spec2017/rate_int_v2/xz_r_3 PREF_DCACHE_TOTAL_USED_count': 20220.52315614755}
+Failed to generate plots for 'PREF_DCACHE_TOTAL_USED_count': float division by zero
+Using 'MLC_PREF_HIT_count' for requested stat 'MLC_PREF_HIT'.
+
+Markdown table for MLC_PREF_HIT:
+| Workload | final (MLC_PREF_HIT) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 37.164 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 566.2071 |
+| spec2017/rate_int_v2/gcc_r_2 | 390.2467 |
+| spec2017/rate_int_v2/gcc_r_3 | 495.2938 |
+| spec2017/rate_int_v2/gcc_r_4 | 407.0831 |
+| spec2017/rate_int_v2/gcc_r_5 | 560.0271 |
+| spec2017/rate_int_v2/leela_r | 816.5232 |
+| spec2017/rate_int_v2/mcf_r | 975.2546 |
+| spec2017/rate_int_v2/omnetpp_r | 1318.5723 |
+| spec2017/rate_int_v2/perlbench_r | 233.1322 |
+| spec2017/rate_int_v2/perlbench_r_2 | 132.2584 |
+| spec2017/rate_int_v2/perlbench_r_3 | 1609.2227 |
+| spec2017/rate_int_v2/x264_r | 293.3291 |
+| spec2017/rate_int_v2/x264_r_2 | 159.6294 |
+| spec2017/rate_int_v2/x264_r_3 | 165.2935 |
+| spec2017/rate_int_v2/xalancbmk_r | 1719.834 |
+| spec2017/rate_int_v2/xz_r | 213.9058 |
+| spec2017/rate_int_v2/xz_r_2 | 329.091 |
+| spec2017/rate_int_v2/xz_r_3 | 256.6702 |
+| Avg | 533.9369 |
+Plotting 'MLC_PREF_HIT' → MLC_PREF_HIT_absolute.png, MLC_PREF_HIT_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r MLC_PREF_HIT_count': 37.16396040327921, 'final spec2017/rate_int_v2/exchange2_r MLC_PREF_HIT_count': 0.0, 'final spec2017/rate_int_v2/gcc_r MLC_PREF_HIT_count': 566.2071281871232, 'final spec2017/rate_int_v2/gcc_r_2 MLC_PREF_HIT_count': 390.24671839417755, 'final spec2017/rate_int_v2/gcc_r_3 MLC_PREF_HIT_count': 495.29377511201227, 'final spec2017/rate_int_v2/gcc_r_4 MLC_PREF_HIT_count': 407.0830557452672, 'final spec2017/rate_int_v2/gcc_r_5 MLC_PREF_HIT_count': 560.0270692176155, 'final spec2017/rate_int_v2/leela_r MLC_PREF_HIT_count': 816.5232046104641, 'final spec2017/rate_int_v2/mcf_r MLC_PREF_HIT_count': 975.2545501303963, 'final spec2017/rate_int_v2/omnetpp_r MLC_PREF_HIT_count': 1318.57225135127, 'final spec2017/rate_int_v2/perlbench_r MLC_PREF_HIT_count': 233.13216758, 'final spec2017/rate_int_v2/perlbench_r_2 MLC_PREF_HIT_count': 132.25841925999998, 'final spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_HIT_count': 1609.2226755322267, 'final spec2017/rate_int_v2/x264_r MLC_PREF_HIT_count': 293.32905728085177, 'final spec2017/rate_int_v2/x264_r_2 MLC_PREF_HIT_count': 159.62937786258757, 'final spec2017/rate_int_v2/x264_r_3 MLC_PREF_HIT_count': 165.29349424293494, 'final spec2017/rate_int_v2/xalancbmk_r MLC_PREF_HIT_count': 1719.834004846719, 'final spec2017/rate_int_v2/xz_r MLC_PREF_HIT_count': 213.90583643, 'final spec2017/rate_int_v2/xz_r_2 MLC_PREF_HIT_count': 329.09100485068257, 'final spec2017/rate_int_v2/xz_r_3 MLC_PREF_HIT_count': 256.67021023918466}
+Failed to generate plots for 'MLC_PREF_HIT_count': float division by zero
+Using 'PREF_DL0REQ_QUEUE_SENTREQ_count' for requested stat 'PREF_DL0REQ_QUEUE_SENTREQ'.
+
+Markdown table for PREF_DL0REQ_QUEUE_SENTREQ:
+| Workload | final (PREF_DL0REQ_QUEUE_SENTREQ) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 9350.4048 |
+| spec2017/rate_int_v2/exchange2_r | 3.7995 |
+| spec2017/rate_int_v2/gcc_r | 113630.2376 |
+| spec2017/rate_int_v2/gcc_r_2 | 94813.2394 |
+| spec2017/rate_int_v2/gcc_r_3 | 227392.7952 |
+| spec2017/rate_int_v2/gcc_r_4 | 161762.8444 |
+| spec2017/rate_int_v2/gcc_r_5 | 130037.8308 |
+| spec2017/rate_int_v2/leela_r | 38759.2381 |
+| spec2017/rate_int_v2/mcf_r | 763425.9167 |
+| spec2017/rate_int_v2/omnetpp_r | 220696.9046 |
+| spec2017/rate_int_v2/perlbench_r | 21901.7592 |
+| spec2017/rate_int_v2/perlbench_r_2 | 65958.6899 |
+| spec2017/rate_int_v2/perlbench_r_3 | 34502.6528 |
+| spec2017/rate_int_v2/x264_r | 6725.8842 |
+| spec2017/rate_int_v2/x264_r_2 | 11716.671 |
+| spec2017/rate_int_v2/x264_r_3 | 9809.8744 |
+| spec2017/rate_int_v2/xalancbmk_r | 462615.4535 |
+| spec2017/rate_int_v2/xz_r | 107796.7692 |
+| spec2017/rate_int_v2/xz_r_2 | 94470.9211 |
+| spec2017/rate_int_v2/xz_r_3 | 68289.0793 |
+| Avg | 132183.0483 |
+Plotting 'PREF_DL0REQ_QUEUE_SENTREQ' → PREF_DL0REQ_QUEUE_SENTREQ_absolute.png, PREF_DL0REQ_QUEUE_SENTREQ_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r PREF_DL0REQ_QUEUE_SENTREQ_count': 9350.404770348096, 'final spec2017/rate_int_v2/exchange2_r PREF_DL0REQ_QUEUE_SENTREQ_count': 3.799529295990586, 'final spec2017/rate_int_v2/gcc_r PREF_DL0REQ_QUEUE_SENTREQ_count': 113630.23757508886, 'final spec2017/rate_int_v2/gcc_r_2 PREF_DL0REQ_QUEUE_SENTREQ_count': 94813.23943368878, 'final spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 227392.79524433613, 'final spec2017/rate_int_v2/gcc_r_4 PREF_DL0REQ_QUEUE_SENTREQ_count': 161762.84440181646, 'final spec2017/rate_int_v2/gcc_r_5 PREF_DL0REQ_QUEUE_SENTREQ_count': 130037.83077647447, 'final spec2017/rate_int_v2/leela_r PREF_DL0REQ_QUEUE_SENTREQ_count': 38759.23805286476, 'final spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_SENTREQ_count': 763425.9167499146, 'final spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_SENTREQ_count': 220696.90456746618, 'final spec2017/rate_int_v2/perlbench_r PREF_DL0REQ_QUEUE_SENTREQ_count': 21901.75923982, 'final spec2017/rate_int_v2/perlbench_r_2 PREF_DL0REQ_QUEUE_SENTREQ_count': 65958.68989504, 'final spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 34502.65278729652, 'final spec2017/rate_int_v2/x264_r PREF_DL0REQ_QUEUE_SENTREQ_count': 6725.884226264954, 'final spec2017/rate_int_v2/x264_r_2 PREF_DL0REQ_QUEUE_SENTREQ_count': 11716.67101222342, 'final spec2017/rate_int_v2/x264_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 9809.874407688745, 'final spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_SENTREQ_count': 462615.4535325493, 'final spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_SENTREQ_count': 107796.76921782999, 'final spec2017/rate_int_v2/xz_r_2 PREF_DL0REQ_QUEUE_SENTREQ_count': 94470.92111255838, 'final spec2017/rate_int_v2/xz_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 68289.07934996775}
+Using 'PREF_UMLC_REQ_QUEUE_SENTREQ_count' for requested stat 'PREF_UMLC_REQ_QUEUE_SENTREQ'.
+
+Markdown table for PREF_UMLC_REQ_QUEUE_SENTREQ:
+| Workload | final (PREF_UMLC_REQ_QUEUE_SENTREQ) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 168.3629 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 1878.4117 |
+| spec2017/rate_int_v2/gcc_r_2 | 1582.9944 |
+| spec2017/rate_int_v2/gcc_r_3 | 1808.6153 |
+| spec2017/rate_int_v2/gcc_r_4 | 2303.9354 |
+| spec2017/rate_int_v2/gcc_r_5 | 1642.5217 |
+| spec2017/rate_int_v2/leela_r | 1220.8637 |
+| spec2017/rate_int_v2/mcf_r | 5489.6366 |
+| spec2017/rate_int_v2/omnetpp_r | 7939.0814 |
+| spec2017/rate_int_v2/perlbench_r | 622.5583 |
+| spec2017/rate_int_v2/perlbench_r_2 | 378.9198 |
+| spec2017/rate_int_v2/perlbench_r_3 | 3091.4548 |
+| spec2017/rate_int_v2/x264_r | 788.2279 |
+| spec2017/rate_int_v2/x264_r_2 | 365.8273 |
+| spec2017/rate_int_v2/x264_r_3 | 368.0753 |
+| spec2017/rate_int_v2/xalancbmk_r | 11039.0937 |
+| spec2017/rate_int_v2/xz_r | 702.6934 |
+| spec2017/rate_int_v2/xz_r_2 | 986.9064 |
+| spec2017/rate_int_v2/xz_r_3 | 818.725 |
+| Avg | 2159.8452 |
+Plotting 'PREF_UMLC_REQ_QUEUE_SENTREQ' → PREF_UMLC_REQ_QUEUE_SENTREQ_absolute.png, PREF_UMLC_REQ_QUEUE_SENTREQ_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 168.36287566725753, 'final spec2017/rate_int_v2/exchange2_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 0.0, 'final spec2017/rate_int_v2/gcc_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 1878.4117175037215, 'final spec2017/rate_int_v2/gcc_r_2 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 1582.9943595859002, 'final spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 1808.6153027035407, 'final spec2017/rate_int_v2/gcc_r_4 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 2303.935411492909, 'final spec2017/rate_int_v2/gcc_r_5 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 1642.5217380614895, 'final spec2017/rate_int_v2/leela_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 1220.8636881772738, 'final spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 5489.6365750220975, 'final spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 7939.081389622532, 'final spec2017/rate_int_v2/perlbench_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 622.55829962, 'final spec2017/rate_int_v2/perlbench_r_2 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 378.91975415, 'final spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 3091.454777354548, 'final spec2017/rate_int_v2/x264_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 788.2278605814498, 'final spec2017/rate_int_v2/x264_r_2 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 365.82728555654575, 'final spec2017/rate_int_v2/x264_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 368.07532062075325, 'final spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 11039.093690344844, 'final spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 702.69336428, 'final spec2017/rate_int_v2/xz_r_2 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 986.906412885808, 'final spec2017/rate_int_v2/xz_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 818.7249828379918}
+Failed to generate plots for 'PREF_UMLC_REQ_QUEUE_SENTREQ_count': float division by zero
+Using 'PREF_UL1REQ_QUEUE_SENTREQ_count' for requested stat 'PREF_UL1REQ_QUEUE_SENTREQ'.
+
+Markdown table for PREF_UL1REQ_QUEUE_SENTREQ:
+| Workload | final (PREF_UL1REQ_QUEUE_SENTREQ) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 10.1953 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 1458.5048 |
+| spec2017/rate_int_v2/gcc_r_2 | 1069.3931 |
+| spec2017/rate_int_v2/gcc_r_3 | 28818.0526 |
+| spec2017/rate_int_v2/gcc_r_4 | 4951.8154 |
+| spec2017/rate_int_v2/gcc_r_5 | 2156.202 |
+| spec2017/rate_int_v2/leela_r | 22.2157 |
+| spec2017/rate_int_v2/mcf_r | 120461.1987 |
+| spec2017/rate_int_v2/omnetpp_r | 15343.0404 |
+| spec2017/rate_int_v2/perlbench_r | 2716.1255 |
+| spec2017/rate_int_v2/perlbench_r_2 | 164.3095 |
+| spec2017/rate_int_v2/perlbench_r_3 | 1982.0696 |
+| spec2017/rate_int_v2/x264_r | 207.0658 |
+| spec2017/rate_int_v2/x264_r_2 | 19.3511 |
+| spec2017/rate_int_v2/x264_r_3 | 12.9546 |
+| spec2017/rate_int_v2/xalancbmk_r | 53214.0909 |
+| spec2017/rate_int_v2/xz_r | 655.6308 |
+| spec2017/rate_int_v2/xz_r_2 | 163.9712 |
+| spec2017/rate_int_v2/xz_r_3 | 265.4309 |
+| Avg | 11684.5809 |
+Plotting 'PREF_UL1REQ_QUEUE_SENTREQ' → PREF_UL1REQ_QUEUE_SENTREQ_absolute.png, PREF_UL1REQ_QUEUE_SENTREQ_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r PREF_UL1REQ_QUEUE_SENTREQ_count': 10.195272523905452, 'final spec2017/rate_int_v2/exchange2_r PREF_UL1REQ_QUEUE_SENTREQ_count': 0.0, 'final spec2017/rate_int_v2/gcc_r PREF_UL1REQ_QUEUE_SENTREQ_count': 1458.504782569503, 'final spec2017/rate_int_v2/gcc_r_2 PREF_UL1REQ_QUEUE_SENTREQ_count': 1069.3930794144621, 'final spec2017/rate_int_v2/gcc_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 28818.052575964903, 'final spec2017/rate_int_v2/gcc_r_4 PREF_UL1REQ_QUEUE_SENTREQ_count': 4951.81538455018, 'final spec2017/rate_int_v2/gcc_r_5 PREF_UL1REQ_QUEUE_SENTREQ_count': 2156.201980582848, 'final spec2017/rate_int_v2/leela_r PREF_UL1REQ_QUEUE_SENTREQ_count': 22.215675164313506, 'final spec2017/rate_int_v2/mcf_r PREF_UL1REQ_QUEUE_SENTREQ_count': 120461.19873765043, 'final spec2017/rate_int_v2/omnetpp_r PREF_UL1REQ_QUEUE_SENTREQ_count': 15343.040404155876, 'final spec2017/rate_int_v2/perlbench_r PREF_UL1REQ_QUEUE_SENTREQ_count': 2716.12551034, 'final spec2017/rate_int_v2/perlbench_r_2 PREF_UL1REQ_QUEUE_SENTREQ_count': 164.30945677, 'final spec2017/rate_int_v2/perlbench_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 1982.0696308906963, 'final spec2017/rate_int_v2/x264_r PREF_UL1REQ_QUEUE_SENTREQ_count': 207.0657619547448, 'final spec2017/rate_int_v2/x264_r_2 PREF_UL1REQ_QUEUE_SENTREQ_count': 19.35109849702197, 'final spec2017/rate_int_v2/x264_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 12.954638079546381, 'final spec2017/rate_int_v2/xalancbmk_r PREF_UL1REQ_QUEUE_SENTREQ_count': 53214.09090051856, 'final spec2017/rate_int_v2/xz_r PREF_UL1REQ_QUEUE_SENTREQ_count': 655.6307791, 'final spec2017/rate_int_v2/xz_r_2 PREF_UL1REQ_QUEUE_SENTREQ_count': 163.9712066225546, 'final spec2017/rate_int_v2/xz_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 265.4308709304912}
+Failed to generate plots for 'PREF_UL1REQ_QUEUE_SENTREQ_count': float division by zero
+Using 'IPCP_ISSUE_GS_count' for requested stat 'IPCP_ISSUE_GS'.
+
+Markdown table for IPCP_ISSUE_GS:
+| Workload | final (IPCP_ISSUE_GS) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 396.5145 |
+| spec2017/rate_int_v2/exchange2_r | 100.1843 |
+| spec2017/rate_int_v2/gcc_r | 14320.5068 |
+| spec2017/rate_int_v2/gcc_r_2 | 7406.6363 |
+| spec2017/rate_int_v2/gcc_r_3 | 175896.2258 |
+| spec2017/rate_int_v2/gcc_r_4 | 13417.0184 |
+| spec2017/rate_int_v2/gcc_r_5 | 18339.4251 |
+| spec2017/rate_int_v2/leela_r | 7100.9218 |
+| spec2017/rate_int_v2/mcf_r | 158225.9619 |
+| spec2017/rate_int_v2/omnetpp_r | 0 |
+| spec2017/rate_int_v2/perlbench_r | 272.799 |
+| spec2017/rate_int_v2/perlbench_r_2 | 3145.3426 |
+| spec2017/rate_int_v2/perlbench_r_3 | 1685.4215 |
+| spec2017/rate_int_v2/x264_r | 2129.7353 |
+| spec2017/rate_int_v2/x264_r_2 | 2273.8326 |
+| spec2017/rate_int_v2/x264_r_3 | 2151.4632 |
+| spec2017/rate_int_v2/xalancbmk_r | 51329.2976 |
+| spec2017/rate_int_v2/xz_r | 7296.6477 |
+| spec2017/rate_int_v2/xz_r_2 | 5481.5767 |
+| spec2017/rate_int_v2/xz_r_3 | 1205.6675 |
+| Avg | 23608.7589 |
+Plotting 'IPCP_ISSUE_GS' → IPCP_ISSUE_GS_absolute.png, IPCP_ISSUE_GS_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_ISSUE_GS_count': 396.5145428502909, 'final spec2017/rate_int_v2/exchange2_r IPCP_ISSUE_GS_count': 100.18434133368683, 'final spec2017/rate_int_v2/gcc_r IPCP_ISSUE_GS_count': 14320.50677072745, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_ISSUE_GS_count': 7406.636294781766, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_GS_count': 175896.22583749186, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_ISSUE_GS_count': 13417.018356252502, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_ISSUE_GS_count': 18339.42511248452, 'final spec2017/rate_int_v2/leela_r IPCP_ISSUE_GS_count': 7100.921764458435, 'final spec2017/rate_int_v2/mcf_r IPCP_ISSUE_GS_count': 158225.9618632617, 'final spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_GS_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r IPCP_ISSUE_GS_count': 272.79898607999996, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_ISSUE_GS_count': 3145.34257287, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_GS_count': 1685.4215173942152, 'final spec2017/rate_int_v2/x264_r IPCP_ISSUE_GS_count': 2129.7352641769357, 'final spec2017/rate_int_v2/x264_r_2 IPCP_ISSUE_GS_count': 2273.832609446652, 'final spec2017/rate_int_v2/x264_r_3 IPCP_ISSUE_GS_count': 2151.4631875746322, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_GS_count': 51329.297598279205, 'final spec2017/rate_int_v2/xz_r IPCP_ISSUE_GS_count': 7296.6477465, 'final spec2017/rate_int_v2/xz_r_2 IPCP_ISSUE_GS_count': 5481.5766878098475, 'final spec2017/rate_int_v2/xz_r_3 IPCP_ISSUE_GS_count': 1205.6675498266013}
+Failed to generate plots for 'IPCP_ISSUE_GS_count': float division by zero
+Using 'IPCP_ISSUE_CS_count' for requested stat 'IPCP_ISSUE_CS'.
+
+Markdown table for IPCP_ISSUE_CS:
+| Workload | final (IPCP_ISSUE_CS) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 1320.9507 |
+| spec2017/rate_int_v2/exchange2_r | 1.0829 |
+| spec2017/rate_int_v2/gcc_r | 36324.9095 |
+| spec2017/rate_int_v2/gcc_r_2 | 27042.3352 |
+| spec2017/rate_int_v2/gcc_r_3 | 75544.7611 |
+| spec2017/rate_int_v2/gcc_r_4 | 46966.5827 |
+| spec2017/rate_int_v2/gcc_r_5 | 41896.8141 |
+| spec2017/rate_int_v2/leela_r | 18617.7947 |
+| spec2017/rate_int_v2/mcf_r | 67994.1817 |
+| spec2017/rate_int_v2/omnetpp_r | 1534.0919 |
+| spec2017/rate_int_v2/perlbench_r | 1876.7177 |
+| spec2017/rate_int_v2/perlbench_r_2 | 1932.2491 |
+| spec2017/rate_int_v2/perlbench_r_3 | 1917.3884 |
+| spec2017/rate_int_v2/x264_r | 10923.448 |
+| spec2017/rate_int_v2/x264_r_2 | 11661.4517 |
+| spec2017/rate_int_v2/x264_r_3 | 10675.4555 |
+| spec2017/rate_int_v2/xalancbmk_r | 22908.1101 |
+| spec2017/rate_int_v2/xz_r | 8910.9509 |
+| spec2017/rate_int_v2/xz_r_2 | 29591.9243 |
+| spec2017/rate_int_v2/xz_r_3 | 9907.8922 |
+| Avg | 21377.4546 |
+Plotting 'IPCP_ISSUE_CS' → IPCP_ISSUE_CS_absolute.png, IPCP_ISSUE_CS_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_ISSUE_CS_count': 1320.950744599015, 'final spec2017/rate_int_v2/exchange2_r IPCP_ISSUE_CS_count': 1.0829321416586428, 'final spec2017/rate_int_v2/gcc_r IPCP_ISSUE_CS_count': 36324.90947153086, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_ISSUE_CS_count': 27042.335163829546, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CS_count': 75544.76106662198, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_ISSUE_CS_count': 46966.58271483358, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_ISSUE_CS_count': 41896.81407285888, 'final spec2017/rate_int_v2/leela_r IPCP_ISSUE_CS_count': 18617.794719515896, 'final spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CS_count': 67994.18169956576, 'final spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CS_count': 1534.0919103744611, 'final spec2017/rate_int_v2/perlbench_r IPCP_ISSUE_CS_count': 1876.71766366, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_ISSUE_CS_count': 1932.24906956, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CS_count': 1917.3883605338838, 'final spec2017/rate_int_v2/x264_r IPCP_ISSUE_CS_count': 10923.447972227314, 'final spec2017/rate_int_v2/x264_r_2 IPCP_ISSUE_CS_count': 11661.451665019033, 'final spec2017/rate_int_v2/x264_r_3 IPCP_ISSUE_CS_count': 10675.455492784555, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CS_count': 22908.11005172766, 'final spec2017/rate_int_v2/xz_r IPCP_ISSUE_CS_count': 8910.95086872, 'final spec2017/rate_int_v2/xz_r_2 IPCP_ISSUE_CS_count': 29591.924330106143, 'final spec2017/rate_int_v2/xz_r_3 IPCP_ISSUE_CS_count': 9907.892156317641}
+Using 'IPCP_ISSUE_CPLX_count' for requested stat 'IPCP_ISSUE_CPLX'.
+
+Markdown table for IPCP_ISSUE_CPLX:
+| Workload | final (IPCP_ISSUE_CPLX) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 16303.6386 |
+| spec2017/rate_int_v2/exchange2_r | 20.5126 |
+| spec2017/rate_int_v2/gcc_r | 43469.8122 |
+| spec2017/rate_int_v2/gcc_r_2 | 34206.9196 |
+| spec2017/rate_int_v2/gcc_r_3 | 33769.8831 |
+| spec2017/rate_int_v2/gcc_r_4 | 40703.1636 |
+| spec2017/rate_int_v2/gcc_r_5 | 39611.8593 |
+| spec2017/rate_int_v2/leela_r | 7562.8119 |
+| spec2017/rate_int_v2/mcf_r | 186732.8038 |
+| spec2017/rate_int_v2/omnetpp_r | 34869.5703 |
+| spec2017/rate_int_v2/perlbench_r | 6914.8791 |
+| spec2017/rate_int_v2/perlbench_r_2 | 19461.8004 |
+| spec2017/rate_int_v2/perlbench_r_3 | 6876.2403 |
+| spec2017/rate_int_v2/x264_r | 10544.1228 |
+| spec2017/rate_int_v2/x264_r_2 | 10959.0877 |
+| spec2017/rate_int_v2/x264_r_3 | 12444.9041 |
+| spec2017/rate_int_v2/xalancbmk_r | 105841.2178 |
+| spec2017/rate_int_v2/xz_r | 27488.9848 |
+| spec2017/rate_int_v2/xz_r_2 | 34704.8392 |
+| spec2017/rate_int_v2/xz_r_3 | 33526.1403 |
+| Avg | 35300.6596 |
+Plotting 'IPCP_ISSUE_CPLX' → IPCP_ISSUE_CPLX_absolute.png, IPCP_ISSUE_CPLX_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_ISSUE_CPLX_count': 16303.638559112773, 'final spec2017/rate_int_v2/exchange2_r IPCP_ISSUE_CPLX_count': 20.51260147025203, 'final spec2017/rate_int_v2/gcc_r IPCP_ISSUE_CPLX_count': 43469.812215592174, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_ISSUE_CPLX_count': 34206.91961663051, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CPLX_count': 33769.88309369246, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_ISSUE_CPLX_count': 40703.16357109201, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_ISSUE_CPLX_count': 39611.85926627204, 'final spec2017/rate_int_v2/leela_r IPCP_ISSUE_CPLX_count': 7562.811918736239, 'final spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CPLX_count': 186732.80383849837, 'final spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CPLX_count': 34869.57033153164, 'final spec2017/rate_int_v2/perlbench_r IPCP_ISSUE_CPLX_count': 6914.87909196, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_ISSUE_CPLX_count': 19461.80039636, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CPLX_count': 6876.240338452403, 'final spec2017/rate_int_v2/x264_r IPCP_ISSUE_CPLX_count': 10544.122816638017, 'final spec2017/rate_int_v2/x264_r_2 IPCP_ISSUE_CPLX_count': 10959.087738381755, 'final spec2017/rate_int_v2/x264_r_3 IPCP_ISSUE_CPLX_count': 12444.90408111904, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CPLX_count': 105841.21776372415, 'final spec2017/rate_int_v2/xz_r IPCP_ISSUE_CPLX_count': 27488.984819290003, 'final spec2017/rate_int_v2/xz_r_2 IPCP_ISSUE_CPLX_count': 34704.83918439451, 'final spec2017/rate_int_v2/xz_r_3 IPCP_ISSUE_CPLX_count': 33526.140314952485}/path/to/CSE220-project/scarab-infra/scarab_stats/scarab_stats.py:1629: RuntimeWarning: More than 20 figures have been opened. Figures created through the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly closed and may consume too much memory. (To control this warning, see the rcParam `figure.max_open_warning`). Consider using `matplotlib.pyplot.close()`.
+  fig, ax = plt.subplots(figsize=(6+len(benchmarks_to_plot)*((bar_spacing+bar_width)*len(configs)), 5))
+
+Using 'IPCP_ISSUE_NL_count' for requested stat 'IPCP_ISSUE_NL'.
+
+Markdown table for IPCP_ISSUE_NL:
+| Workload | final (IPCP_ISSUE_NL) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 4322.1654 |
+| spec2017/rate_int_v2/exchange2_r | 0.1836 |
+| spec2017/rate_int_v2/gcc_r | 29497.818 |
+| spec2017/rate_int_v2/gcc_r_2 | 21516.3062 |
+| spec2017/rate_int_v2/gcc_r_3 | 31887.8673 |
+| spec2017/rate_int_v2/gcc_r_4 | 34268.6967 |
+| spec2017/rate_int_v2/gcc_r_5 | 29287.7757 |
+| spec2017/rate_int_v2/leela_r | 9710.1367 |
+| spec2017/rate_int_v2/mcf_r | 27012.8272 |
+| spec2017/rate_int_v2/omnetpp_r | 109037.4411 |
+| spec2017/rate_int_v2/perlbench_r | 11195.4821 |
+| spec2017/rate_int_v2/perlbench_r_2 | 14718.2369 |
+| spec2017/rate_int_v2/perlbench_r_3 | 16219.5784 |
+| spec2017/rate_int_v2/x264_r | 750.5358 |
+| spec2017/rate_int_v2/x264_r_2 | 2139.1586 |
+| spec2017/rate_int_v2/x264_r_3 | 1969.5709 |
+| spec2017/rate_int_v2/xalancbmk_r | 133196.7283 |
+| spec2017/rate_int_v2/xz_r | 828.3523 |
+| spec2017/rate_int_v2/xz_r_2 | 3002.9427 |
+| spec2017/rate_int_v2/xz_r_3 | 1063.7588 |
+| Avg | 24081.2781 |
+Plotting 'IPCP_ISSUE_NL' → IPCP_ISSUE_NL_absolute.png, IPCP_ISSUE_NL_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_ISSUE_NL_count': 4322.165372863308, 'final spec2017/rate_int_v2/exchange2_r IPCP_ISSUE_NL_count': 0.18357762367155248, 'final spec2017/rate_int_v2/gcc_r IPCP_ISSUE_NL_count': 29497.8179646969, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_ISSUE_NL_count': 21516.306215925237, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_NL_count': 31887.867265179804, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_ISSUE_NL_count': 34268.69665967279, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_ISSUE_NL_count': 29287.775738645265, 'final spec2017/rate_int_v2/leela_r IPCP_ISSUE_NL_count': 9710.136675782733, 'final spec2017/rate_int_v2/mcf_r IPCP_ISSUE_NL_count': 27012.82716839228, 'final spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_NL_count': 109037.44108801094, 'final spec2017/rate_int_v2/perlbench_r IPCP_ISSUE_NL_count': 11195.482112459998, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_ISSUE_NL_count': 14718.236896499999, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_NL_count': 16219.578396555784, 'final spec2017/rate_int_v2/x264_r IPCP_ISSUE_NL_count': 750.5358239522039, 'final spec2017/rate_int_v2/x264_r_2 IPCP_ISSUE_NL_count': 2139.1586418231727, 'final spec2017/rate_int_v2/x264_r_3 IPCP_ISSUE_NL_count': 1969.5709362157095, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_NL_count': 133196.728310669, 'final spec2017/rate_int_v2/xz_r IPCP_ISSUE_NL_count': 828.3523354, 'final spec2017/rate_int_v2/xz_r_2 IPCP_ISSUE_NL_count': 3002.9426572948537, 'final spec2017/rate_int_v2/xz_r_3 IPCP_ISSUE_NL_count': 1063.7587626030704}
+Using 'IPCP_USEFUL_GS_count' for requested stat 'IPCP_USEFUL_GS'.
+
+Markdown table for IPCP_USEFUL_GS:
+| Workload | final (IPCP_USEFUL_GS) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 37.5351 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 6964.5784 |
+| spec2017/rate_int_v2/gcc_r_2 | 3253.9596 |
+| spec2017/rate_int_v2/gcc_r_3 | 64413.164 |
+| spec2017/rate_int_v2/gcc_r_4 | 5678.2482 |
+| spec2017/rate_int_v2/gcc_r_5 | 8601.5255 |
+| spec2017/rate_int_v2/leela_r | 1363.4231 |
+| spec2017/rate_int_v2/mcf_r | 106744.0641 |
+| spec2017/rate_int_v2/omnetpp_r | 0 |
+| spec2017/rate_int_v2/perlbench_r | 38.6451 |
+| spec2017/rate_int_v2/perlbench_r_2 | 1554.2119 |
+| spec2017/rate_int_v2/perlbench_r_3 | 486.2385 |
+| spec2017/rate_int_v2/x264_r | 622.2192 |
+| spec2017/rate_int_v2/x264_r_2 | 145.3331 |
+| spec2017/rate_int_v2/x264_r_3 | 134.6045 |
+| spec2017/rate_int_v2/xalancbmk_r | 33176.4594 |
+| spec2017/rate_int_v2/xz_r | 2875.7237 |
+| spec2017/rate_int_v2/xz_r_2 | 893.2143 |
+| spec2017/rate_int_v2/xz_r_3 | 172.4409 |
+| Avg | 11857.7794 |
+Plotting 'IPCP_USEFUL_GS' → IPCP_USEFUL_GS_absolute.png, IPCP_USEFUL_GS_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_USEFUL_GS_count': 37.53505551070111, 'final spec2017/rate_int_v2/exchange2_r IPCP_USEFUL_GS_count': 0.0, 'final spec2017/rate_int_v2/gcc_r IPCP_USEFUL_GS_count': 6964.578433500997, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_USEFUL_GS_count': 3253.9596331481744, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_GS_count': 64413.16397396427, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_USEFUL_GS_count': 5678.248152898217, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_USEFUL_GS_count': 8601.525520300096, 'final spec2017/rate_int_v2/leela_r IPCP_USEFUL_GS_count': 1363.4230611884614, 'final spec2017/rate_int_v2/mcf_r IPCP_USEFUL_GS_count': 106744.06410394359, 'final spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_GS_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r IPCP_USEFUL_GS_count': 38.6450592, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_USEFUL_GS_count': 1554.21194145, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_GS_count': 486.23852348238523, 'final spec2017/rate_int_v2/x264_r IPCP_USEFUL_GS_count': 622.21924269912, 'final spec2017/rate_int_v2/x264_r_2 IPCP_USEFUL_GS_count': 145.33308186666164, 'final spec2017/rate_int_v2/x264_r_3 IPCP_USEFUL_GS_count': 134.60454054604543, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_GS_count': 33176.45941520129, 'final spec2017/rate_int_v2/xz_r IPCP_USEFUL_GS_count': 2875.72372265, 'final spec2017/rate_int_v2/xz_r_2 IPCP_USEFUL_GS_count': 893.2142819976157, 'final spec2017/rate_int_v2/xz_r_3 IPCP_USEFUL_GS_count': 172.44090144185773}
+Failed to generate plots for 'IPCP_USEFUL_GS_count': float division by zero
+Using 'IPCP_USEFUL_CS_count' for requested stat 'IPCP_USEFUL_CS'.
+
+Markdown table for IPCP_USEFUL_CS:
+| Workload | final (IPCP_USEFUL_CS) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 122.3755 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 14582.3018 |
+| spec2017/rate_int_v2/gcc_r_2 | 10417.3562 |
+| spec2017/rate_int_v2/gcc_r_3 | 29406.6802 |
+| spec2017/rate_int_v2/gcc_r_4 | 19485.1063 |
+| spec2017/rate_int_v2/gcc_r_5 | 20381.133 |
+| spec2017/rate_int_v2/leela_r | 7442.0081 |
+| spec2017/rate_int_v2/mcf_r | 42823.0926 |
+| spec2017/rate_int_v2/omnetpp_r | 474.2501 |
+| spec2017/rate_int_v2/perlbench_r | 593.8876 |
+| spec2017/rate_int_v2/perlbench_r_2 | 647.9971 |
+| spec2017/rate_int_v2/perlbench_r_3 | 863.7824 |
+| spec2017/rate_int_v2/x264_r | 1933.4117 |
+| spec2017/rate_int_v2/x264_r_2 | 2544.0779 |
+| spec2017/rate_int_v2/x264_r_3 | 2249.6078 |
+| spec2017/rate_int_v2/xalancbmk_r | 9392.057 |
+| spec2017/rate_int_v2/xz_r | 2675.693 |
+| spec2017/rate_int_v2/xz_r_2 | 6782.7641 |
+| spec2017/rate_int_v2/xz_r_3 | 2043.3732 |
+| Avg | 8743.0478 |
+Plotting 'IPCP_USEFUL_CS' → IPCP_USEFUL_CS_absolute.png, IPCP_USEFUL_CS_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_USEFUL_CS_count': 122.3755391875108, 'final spec2017/rate_int_v2/exchange2_r IPCP_USEFUL_CS_count': 0.0, 'final spec2017/rate_int_v2/gcc_r IPCP_USEFUL_CS_count': 14582.301789139126, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_USEFUL_CS_count': 10417.356156155714, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CS_count': 29406.680225194857, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_USEFUL_CS_count': 19485.106343411688, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_USEFUL_CS_count': 20381.133003875948, 'final spec2017/rate_int_v2/leela_r IPCP_USEFUL_CS_count': 7442.008136300163, 'final spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CS_count': 42823.092627217775, 'final spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CS_count': 474.25010421376726, 'final spec2017/rate_int_v2/perlbench_r IPCP_USEFUL_CS_count': 593.8876348999999, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_USEFUL_CS_count': 647.9970978199999, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CS_count': 863.7824198878242, 'final spec2017/rate_int_v2/x264_r IPCP_USEFUL_CS_count': 1933.4117300883895, 'final spec2017/rate_int_v2/x264_r_2 IPCP_USEFUL_CS_count': 2544.0778663315573, 'final spec2017/rate_int_v2/x264_r_3 IPCP_USEFUL_CS_count': 2249.6078030460785, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CS_count': 9392.056987163774, 'final spec2017/rate_int_v2/xz_r IPCP_USEFUL_CS_count': 2675.69303431, 'final spec2017/rate_int_v2/xz_r_2 IPCP_USEFUL_CS_count': 6782.764078948181, 'final spec2017/rate_int_v2/xz_r_3 IPCP_USEFUL_CS_count': 2043.373189538223}
+Failed to generate plots for 'IPCP_USEFUL_CS_count': float division by zero
+Using 'IPCP_USEFUL_CPLX_count' for requested stat 'IPCP_USEFUL_CPLX'.
+
+Markdown table for IPCP_USEFUL_CPLX:
+| Workload | final (IPCP_USEFUL_CPLX) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 1141.812 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 9107.7974 |
+| spec2017/rate_int_v2/gcc_r_2 | 7170.7716 |
+| spec2017/rate_int_v2/gcc_r_3 | 8285.8905 |
+| spec2017/rate_int_v2/gcc_r_4 | 10731.6824 |
+| spec2017/rate_int_v2/gcc_r_5 | 10307.4145 |
+| spec2017/rate_int_v2/leela_r | 1625.9221 |
+| spec2017/rate_int_v2/mcf_r | 112327.2494 |
+| spec2017/rate_int_v2/omnetpp_r | 7336.584 |
+| spec2017/rate_int_v2/perlbench_r | 1065.3448 |
+| spec2017/rate_int_v2/perlbench_r_2 | 4877.8086 |
+| spec2017/rate_int_v2/perlbench_r_3 | 498.4743 |
+| spec2017/rate_int_v2/x264_r | 1158.055 |
+| spec2017/rate_int_v2/x264_r_2 | 1803.5861 |
+| spec2017/rate_int_v2/x264_r_3 | 1535.2216 |
+| spec2017/rate_int_v2/xalancbmk_r | 29496.8115 |
+| spec2017/rate_int_v2/xz_r | 3944.818 |
+| spec2017/rate_int_v2/xz_r_2 | 6107.7442 |
+| spec2017/rate_int_v2/xz_r_3 | 4986.8593 |
+| Avg | 11175.4924 |
+Plotting 'IPCP_USEFUL_CPLX' → IPCP_USEFUL_CPLX_absolute.png, IPCP_USEFUL_CPLX_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_USEFUL_CPLX_count': 1141.8120222162406, 'final spec2017/rate_int_v2/exchange2_r IPCP_USEFUL_CPLX_count': 0.0, 'final spec2017/rate_int_v2/gcc_r IPCP_USEFUL_CPLX_count': 9107.797440366767, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_USEFUL_CPLX_count': 7170.77159379828, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CPLX_count': 8285.890451326108, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_USEFUL_CPLX_count': 10731.682446579722, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_USEFUL_CPLX_count': 10307.414543629808, 'final spec2017/rate_int_v2/leela_r IPCP_USEFUL_CPLX_count': 1625.9220716584414, 'final spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CPLX_count': 112327.24937557026, 'final spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CPLX_count': 7336.584022668406, 'final spec2017/rate_int_v2/perlbench_r IPCP_USEFUL_CPLX_count': 1065.34477092, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_USEFUL_CPLX_count': 4877.8085947399995, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CPLX_count': 498.47432086474316, 'final spec2017/rate_int_v2/x264_r IPCP_USEFUL_CPLX_count': 1158.055044456967, 'final spec2017/rate_int_v2/x264_r_2 IPCP_USEFUL_CPLX_count': 1803.5860573217212, 'final spec2017/rate_int_v2/x264_r_3 IPCP_USEFUL_CPLX_count': 1535.2216459122164, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CPLX_count': 29496.81147763072, 'final spec2017/rate_int_v2/xz_r IPCP_USEFUL_CPLX_count': 3944.81803268, 'final spec2017/rate_int_v2/xz_r_2 IPCP_USEFUL_CPLX_count': 6107.744224242881, 'final spec2017/rate_int_v2/xz_r_3 IPCP_USEFUL_CPLX_count': 4986.859301691934}
+Failed to generate plots for 'IPCP_USEFUL_CPLX_count': float division by zero
+Using 'IPCP_USEFUL_NL_count' for requested stat 'IPCP_USEFUL_NL'.
+
+Markdown table for IPCP_USEFUL_NL:
+| Workload | final (IPCP_USEFUL_NL) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 1368.194 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 10546.6492 |
+| spec2017/rate_int_v2/gcc_r_2 | 7719.6509 |
+| spec2017/rate_int_v2/gcc_r_3 | 13023.521 |
+| spec2017/rate_int_v2/gcc_r_4 | 12530.7649 |
+| spec2017/rate_int_v2/gcc_r_5 | 9306.2807 |
+| spec2017/rate_int_v2/leela_r | 2385.9987 |
+| spec2017/rate_int_v2/mcf_r | 6122.902 |
+| spec2017/rate_int_v2/omnetpp_r | 31534.4152 |
+| spec2017/rate_int_v2/perlbench_r | 3353.6058 |
+| spec2017/rate_int_v2/perlbench_r_2 | 4710.7605 |
+| spec2017/rate_int_v2/perlbench_r_3 | 4936.0442 |
+| spec2017/rate_int_v2/x264_r | 230.9647 |
+| spec2017/rate_int_v2/x264_r_2 | 593.5156 |
+| spec2017/rate_int_v2/x264_r_3 | 530.3926 |
+| spec2017/rate_int_v2/xalancbmk_r | 53822.6341 |
+| spec2017/rate_int_v2/xz_r | 281.2712 |
+| spec2017/rate_int_v2/xz_r_2 | 669.0997 |
+| spec2017/rate_int_v2/xz_r_3 | 208.4647 |
+| Avg | 8193.7565 |
+Plotting 'IPCP_USEFUL_NL' → IPCP_USEFUL_NL_absolute.png, IPCP_USEFUL_NL_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_USEFUL_NL_count': 1368.1939515638792, 'final spec2017/rate_int_v2/exchange2_r IPCP_USEFUL_NL_count': 0.0, 'final spec2017/rate_int_v2/gcc_r IPCP_USEFUL_NL_count': 10546.649229573568, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_USEFUL_NL_count': 7719.650941225695, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_NL_count': 13023.521039662191, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_USEFUL_NL_count': 12530.764904381365, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_USEFUL_NL_count': 9306.28069863602, 'final spec2017/rate_int_v2/leela_r IPCP_USEFUL_NL_count': 2385.9987269399744, 'final spec2017/rate_int_v2/mcf_r IPCP_USEFUL_NL_count': 6122.902042589761, 'final spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_NL_count': 31534.41522013353, 'final spec2017/rate_int_v2/perlbench_r IPCP_USEFUL_NL_count': 3353.6058057799996, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_USEFUL_NL_count': 4710.76051366, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_NL_count': 4936.044220050442, 'final spec2017/rate_int_v2/x264_r IPCP_USEFUL_NL_count': 230.96467887512208, 'final spec2017/rate_int_v2/x264_r_2 IPCP_USEFUL_NL_count': 593.5155940503118, 'final spec2017/rate_int_v2/x264_r_3 IPCP_USEFUL_NL_count': 530.3926140439262, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_NL_count': 53822.63413886232, 'final spec2017/rate_int_v2/xz_r IPCP_USEFUL_NL_count': 281.27119188, 'final spec2017/rate_int_v2/xz_r_2 IPCP_USEFUL_NL_count': 669.0996793034909, 'final spec2017/rate_int_v2/xz_r_3 IPCP_USEFUL_NL_count': 208.4647415964365}
+Failed to generate plots for 'IPCP_USEFUL_NL_count': float division by zero
+Using 'IPCP_SHADOW_ISSUE_count' for requested stat 'IPCP_SHADOW_ISSUE'.
+
+Markdown table for IPCP_SHADOW_ISSUE:
+| Workload | final (IPCP_SHADOW_ISSUE) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 0 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 893.7878 |
+| spec2017/rate_int_v2/gcc_r_2 | 3197.2312 |
+| spec2017/rate_int_v2/gcc_r_3 | 0 |
+| spec2017/rate_int_v2/gcc_r_4 | 4548.1671 |
+| spec2017/rate_int_v2/gcc_r_5 | 0 |
+| spec2017/rate_int_v2/leela_r | 248.8547 |
+| spec2017/rate_int_v2/mcf_r | 177410.5725 |
+| spec2017/rate_int_v2/omnetpp_r | 10819.1469 |
+| spec2017/rate_int_v2/perlbench_r | 0 |
+| spec2017/rate_int_v2/perlbench_r_2 | 189.9156 |
+| spec2017/rate_int_v2/perlbench_r_3 | 2826.6838 |
+| spec2017/rate_int_v2/x264_r | 269.3636 |
+| spec2017/rate_int_v2/x264_r_2 | 0 |
+| spec2017/rate_int_v2/x264_r_3 | 38.8639 |
+| spec2017/rate_int_v2/xalancbmk_r | 0 |
+| spec2017/rate_int_v2/xz_r | 61256.4625 |
+| spec2017/rate_int_v2/xz_r_2 | 15273.6821 |
+| spec2017/rate_int_v2/xz_r_3 | 23701.3019 |
+| Avg | 15033.7017 |
+Plotting 'IPCP_SHADOW_ISSUE' → IPCP_SHADOW_ISSUE_absolute.png, IPCP_SHADOW_ISSUE_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r IPCP_SHADOW_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/exchange2_r IPCP_SHADOW_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r IPCP_SHADOW_ISSUE_count': 893.7877665686823, 'final spec2017/rate_int_v2/gcc_r_2 IPCP_SHADOW_ISSUE_count': 3197.231224244918, 'final spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_4 IPCP_SHADOW_ISSUE_count': 4548.1671164027175, 'final spec2017/rate_int_v2/gcc_r_5 IPCP_SHADOW_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/leela_r IPCP_SHADOW_ISSUE_count': 248.85470705709415, 'final spec2017/rate_int_v2/mcf_r IPCP_SHADOW_ISSUE_count': 177410.57247985326, 'final spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_ISSUE_count': 10819.146850808807, 'final spec2017/rate_int_v2/perlbench_r IPCP_SHADOW_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r_2 IPCP_SHADOW_ISSUE_count': 189.91555175, 'final spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_ISSUE_count': 2826.6837855568383, 'final spec2017/rate_int_v2/x264_r IPCP_SHADOW_ISSUE_count': 269.36363976410456, 'final spec2017/rate_int_v2/x264_r_2 IPCP_SHADOW_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/x264_r_3 IPCP_SHADOW_ISSUE_count': 38.86391423863915, 'final spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/xz_r IPCP_SHADOW_ISSUE_count': 61256.46246329, 'final spec2017/rate_int_v2/xz_r_2 IPCP_SHADOW_ISSUE_count': 15273.68214983487, 'final spec2017/rate_int_v2/xz_r_3 IPCP_SHADOW_ISSUE_count': 23701.301880670046}
+Failed to generate plots for 'IPCP_SHADOW_ISSUE_count': float division by zero
+Using 'SPP_ISSUE_NEAR_count' for requested stat 'SPP_ISSUE_NEAR'.
+
+Markdown table for SPP_ISSUE_NEAR:
+| Workload | final (SPP_ISSUE_NEAR) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 194.1455 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 2143.7336 |
+| spec2017/rate_int_v2/gcc_r_2 | 1764.9885 |
+| spec2017/rate_int_v2/gcc_r_3 | 2090.6499 |
+| spec2017/rate_int_v2/gcc_r_4 | 2970.1698 |
+| spec2017/rate_int_v2/gcc_r_5 | 1997.7825 |
+| spec2017/rate_int_v2/leela_r | 1617.289 |
+| spec2017/rate_int_v2/mcf_r | 5734.242 |
+| spec2017/rate_int_v2/omnetpp_r | 8935.9792 |
+| spec2017/rate_int_v2/perlbench_r | 669.5267 |
+| spec2017/rate_int_v2/perlbench_r_2 | 594.7738 |
+| spec2017/rate_int_v2/perlbench_r_3 | 3191.4455 |
+| spec2017/rate_int_v2/x264_r | 879.5737 |
+| spec2017/rate_int_v2/x264_r_2 | 461.772 |
+| spec2017/rate_int_v2/x264_r_3 | 443.4231 |
+| spec2017/rate_int_v2/xalancbmk_r | 12480.7373 |
+| spec2017/rate_int_v2/xz_r | 817.0262 |
+| spec2017/rate_int_v2/xz_r_2 | 1451.8304 |
+| spec2017/rate_int_v2/xz_r_3 | 950.2626 |
+| Avg | 2469.4676 |
+Plotting 'SPP_ISSUE_NEAR' → SPP_ISSUE_NEAR_absolute.png, SPP_ISSUE_NEAR_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r SPP_ISSUE_NEAR_count': 194.14547220290945, 'final spec2017/rate_int_v2/exchange2_r SPP_ISSUE_NEAR_count': 0.0, 'final spec2017/rate_int_v2/gcc_r SPP_ISSUE_NEAR_count': 2143.7335750866987, 'final spec2017/rate_int_v2/gcc_r_2 SPP_ISSUE_NEAR_count': 1764.9885012915968, 'final spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_NEAR_count': 2090.649903172167, 'final spec2017/rate_int_v2/gcc_r_4 SPP_ISSUE_NEAR_count': 2970.169757064725, 'final spec2017/rate_int_v2/gcc_r_5 SPP_ISSUE_NEAR_count': 1997.7825386487048, 'final spec2017/rate_int_v2/leela_r SPP_ISSUE_NEAR_count': 1617.28900580578, 'final spec2017/rate_int_v2/mcf_r SPP_ISSUE_NEAR_count': 5734.241982421487, 'final spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_NEAR_count': 8935.979210895497, 'final spec2017/rate_int_v2/perlbench_r SPP_ISSUE_NEAR_count': 669.5267454799999, 'final spec2017/rate_int_v2/perlbench_r_2 SPP_ISSUE_NEAR_count': 594.77383282, 'final spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_NEAR_count': 3191.445492764455, 'final spec2017/rate_int_v2/x264_r SPP_ISSUE_NEAR_count': 879.5737204746115, 'final spec2017/rate_int_v2/x264_r_2 SPP_ISSUE_NEAR_count': 461.772048605441, 'final spec2017/rate_int_v2/x264_r_3 SPP_ISSUE_NEAR_count': 443.42313543423137, 'final spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_NEAR_count': 12480.7373064054, 'final spec2017/rate_int_v2/xz_r SPP_ISSUE_NEAR_count': 817.02620364, 'final spec2017/rate_int_v2/xz_r_2 SPP_ISSUE_NEAR_count': 1451.8304221773437, 'final spec2017/rate_int_v2/xz_r_3 SPP_ISSUE_NEAR_count': 950.2625567974765}
+Failed to generate plots for 'SPP_ISSUE_NEAR_count': float division by zero
+Using 'SPP_ISSUE_FAR_count' for requested stat 'SPP_ISSUE_FAR'.
+
+Markdown table for SPP_ISSUE_FAR:
+| Workload | final (SPP_ISSUE_FAR) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 0 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 0 |
+| spec2017/rate_int_v2/gcc_r_2 | 0 |
+| spec2017/rate_int_v2/gcc_r_3 | 0 |
+| spec2017/rate_int_v2/gcc_r_4 | 0 |
+| spec2017/rate_int_v2/gcc_r_5 | 0 |
+| spec2017/rate_int_v2/leela_r | 0 |
+| spec2017/rate_int_v2/mcf_r | 0 |
+| spec2017/rate_int_v2/omnetpp_r | 0 |
+| spec2017/rate_int_v2/perlbench_r | 0 |
+| spec2017/rate_int_v2/perlbench_r_2 | 0 |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 |
+| spec2017/rate_int_v2/x264_r | 0 |
+| spec2017/rate_int_v2/x264_r_2 | 0 |
+| spec2017/rate_int_v2/x264_r_3 | 0 |
+| spec2017/rate_int_v2/xalancbmk_r | 0 |
+| spec2017/rate_int_v2/xz_r | 0 |
+| spec2017/rate_int_v2/xz_r_2 | 0 |
+| spec2017/rate_int_v2/xz_r_3 | 0 |
+| Avg | 0 |
+Plotting 'SPP_ISSUE_FAR' → SPP_ISSUE_FAR_absolute.png, SPP_ISSUE_FAR_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/exchange2_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/gcc_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_2 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_4 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_5 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/leela_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/mcf_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r_2 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/x264_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/x264_r_2 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/x264_r_3 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/xz_r SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/xz_r_2 SPP_ISSUE_FAR_count': 0.0, 'final spec2017/rate_int_v2/xz_r_3 SPP_ISSUE_FAR_count': 0.0}
+Failed to generate plots for 'SPP_ISSUE_FAR_count': float division by zero
+Using 'TMP_ISSUE_count' for requested stat 'TMP_ISSUE'.
+
+Markdown table for TMP_ISSUE:
+| Workload | final (TMP_ISSUE) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 0 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 0 |
+| spec2017/rate_int_v2/gcc_r_2 | 0 |
+| spec2017/rate_int_v2/gcc_r_3 | 0 |
+| spec2017/rate_int_v2/gcc_r_4 | 0 |
+| spec2017/rate_int_v2/gcc_r_5 | 0 |
+| spec2017/rate_int_v2/leela_r | 0 |
+| spec2017/rate_int_v2/mcf_r | 0 |
+| spec2017/rate_int_v2/omnetpp_r | 0 |
+| spec2017/rate_int_v2/perlbench_r | 0 |
+| spec2017/rate_int_v2/perlbench_r_2 | 0 |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 |
+| spec2017/rate_int_v2/x264_r | 0 |
+| spec2017/rate_int_v2/x264_r_2 | 0 |
+| spec2017/rate_int_v2/x264_r_3 | 0 |
+| spec2017/rate_int_v2/xalancbmk_r | 0 |
+| spec2017/rate_int_v2/xz_r | 0 |
+| spec2017/rate_int_v2/xz_r_2 | 0 |
+| spec2017/rate_int_v2/xz_r_3 | 0 |
+| Avg | 0 |
+Plotting 'TMP_ISSUE' → TMP_ISSUE_absolute.png, TMP_ISSUE_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/exchange2_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_2 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_4 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r_5 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/leela_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/mcf_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r_2 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/x264_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/x264_r_2 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/x264_r_3 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/xz_r TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/xz_r_2 TMP_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/xz_r_3 TMP_ISSUE_count': 0.0}
+Failed to generate plots for 'TMP_ISSUE_count': float division by zero
+Using 'TMP_META_INSERT_count' for requested stat 'TMP_META_INSERT'.
+
+Markdown table for TMP_META_INSERT:
+| Workload | final (TMP_META_INSERT) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 2670.3529 |
+| spec2017/rate_int_v2/exchange2_r | 0.1836 |
+| spec2017/rate_int_v2/gcc_r | 2001.7559 |
+| spec2017/rate_int_v2/gcc_r_2 | 1107.647 |
+| spec2017/rate_int_v2/gcc_r_3 | 1169.208 |
+| spec2017/rate_int_v2/gcc_r_4 | 8386.3886 |
+| spec2017/rate_int_v2/gcc_r_5 | 2024.4091 |
+| spec2017/rate_int_v2/leela_r | 145.627 |
+| spec2017/rate_int_v2/mcf_r | 48274.1925 |
+| spec2017/rate_int_v2/omnetpp_r | 69498.6566 |
+| spec2017/rate_int_v2/perlbench_r | 6902.752 |
+| spec2017/rate_int_v2/perlbench_r_2 | 199.9985 |
+| spec2017/rate_int_v2/perlbench_r_3 | 14859.2307 |
+| spec2017/rate_int_v2/x264_r | 1308.1156 |
+| spec2017/rate_int_v2/x264_r_2 | 825.1838 |
+| spec2017/rate_int_v2/x264_r_3 | 1006.144 |
+| spec2017/rate_int_v2/xalancbmk_r | 96500.5172 |
+| spec2017/rate_int_v2/xz_r | 37725.0269 |
+| spec2017/rate_int_v2/xz_r_2 | 5041.1675 |
+| spec2017/rate_int_v2/xz_r_3 | 10778.7885 |
+| Avg | 15521.2673 |
+Plotting 'TMP_META_INSERT' → TMP_META_INSERT_absolute.png, TMP_META_INSERT_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r TMP_META_INSERT_count': 2670.352934267059, 'final spec2017/rate_int_v2/exchange2_r TMP_META_INSERT_count': 0.18357762367155248, 'final spec2017/rate_int_v2/gcc_r TMP_META_INSERT_count': 2001.7559094810867, 'final spec2017/rate_int_v2/gcc_r_2 TMP_META_INSERT_count': 1107.646952997677, 'final spec2017/rate_int_v2/gcc_r_3 TMP_META_INSERT_count': 1169.2079989095614, 'final spec2017/rate_int_v2/gcc_r_4 TMP_META_INSERT_count': 8386.388624041103, 'final spec2017/rate_int_v2/gcc_r_5 TMP_META_INSERT_count': 2024.4090631034114, 'final spec2017/rate_int_v2/leela_r TMP_META_INSERT_count': 145.62700447254008, 'final spec2017/rate_int_v2/mcf_r TMP_META_INSERT_count': 48274.19252441205, 'final spec2017/rate_int_v2/omnetpp_r TMP_META_INSERT_count': 69498.65655895928, 'final spec2017/rate_int_v2/perlbench_r TMP_META_INSERT_count': 6902.75199316, 'final spec2017/rate_int_v2/perlbench_r_2 TMP_META_INSERT_count': 199.99846237, 'final spec2017/rate_int_v2/perlbench_r_3 TMP_META_INSERT_count': 14859.230663602306, 'final spec2017/rate_int_v2/x264_r TMP_META_INSERT_count': 1308.115616592953, 'final spec2017/rate_int_v2/x264_r_2 TMP_META_INSERT_count': 825.183847443677, 'final spec2017/rate_int_v2/x264_r_3 TMP_META_INSERT_count': 1006.1440487714406, 'final spec2017/rate_int_v2/xalancbmk_r TMP_META_INSERT_count': 96500.51719827688, 'final spec2017/rate_int_v2/xz_r TMP_META_INSERT_count': 37725.02693144, 'final spec2017/rate_int_v2/xz_r_2 TMP_META_INSERT_count': 5041.167457491428, 'final spec2017/rate_int_v2/xz_r_3 TMP_META_INSERT_count': 10778.788515632259}
+Using 'TMP_L0_ISSUE_count' for requested stat 'TMP_L0_ISSUE'.
+
+Markdown table for TMP_L0_ISSUE:
+| Workload | final (TMP_L0_ISSUE) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 8724.2608 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 148378.2405 |
+| spec2017/rate_int_v2/gcc_r_2 | 128057.3743 |
+| spec2017/rate_int_v2/gcc_r_3 | 179209.2885 |
+| spec2017/rate_int_v2/gcc_r_4 | 228617.6492 |
+| spec2017/rate_int_v2/gcc_r_5 | 155749.8551 |
+| spec2017/rate_int_v2/leela_r | 38929.5622 |
+| spec2017/rate_int_v2/mcf_r | 776639.8989 |
+| spec2017/rate_int_v2/omnetpp_r | 213847.6839 |
+| spec2017/rate_int_v2/perlbench_r | 25171.9596 |
+| spec2017/rate_int_v2/perlbench_r_2 | 101285.0929 |
+| spec2017/rate_int_v2/perlbench_r_3 | 33802.91 |
+| spec2017/rate_int_v2/x264_r | 2457.516 |
+| spec2017/rate_int_v2/x264_r_2 | 11597.9884 |
+| spec2017/rate_int_v2/x264_r_3 | 7435.2019 |
+| spec2017/rate_int_v2/xalancbmk_r | 475859.1043 |
+| spec2017/rate_int_v2/xz_r | 145763.1043 |
+| spec2017/rate_int_v2/xz_r_2 | 103683.5333 |
+| spec2017/rate_int_v2/xz_r_3 | 89750.5715 |
+| Avg | 143748.0398 |
+Plotting 'TMP_L0_ISSUE' → TMP_L0_ISSUE_absolute.png, TMP_L0_ISSUE_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r TMP_L0_ISSUE_count': 8724.260818365217, 'final spec2017/rate_int_v2/exchange2_r TMP_L0_ISSUE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r TMP_L0_ISSUE_count': 148378.2404638936, 'final spec2017/rate_int_v2/gcc_r_2 TMP_L0_ISSUE_count': 128057.37427714236, 'final spec2017/rate_int_v2/gcc_r_3 TMP_L0_ISSUE_count': 179209.28851763005, 'final spec2017/rate_int_v2/gcc_r_4 TMP_L0_ISSUE_count': 228617.64923045554, 'final spec2017/rate_int_v2/gcc_r_5 TMP_L0_ISSUE_count': 155749.85513006223, 'final spec2017/rate_int_v2/leela_r TMP_L0_ISSUE_count': 38929.562240171246, 'final spec2017/rate_int_v2/mcf_r TMP_L0_ISSUE_count': 776639.898933538, 'final spec2017/rate_int_v2/omnetpp_r TMP_L0_ISSUE_count': 213847.6838761523, 'final spec2017/rate_int_v2/perlbench_r TMP_L0_ISSUE_count': 25171.959638579996, 'final spec2017/rate_int_v2/perlbench_r_2 TMP_L0_ISSUE_count': 101285.0928818, 'final spec2017/rate_int_v2/perlbench_r_3 TMP_L0_ISSUE_count': 33802.9100222391, 'final spec2017/rate_int_v2/x264_r TMP_L0_ISSUE_count': 2457.516012468685, 'final spec2017/rate_int_v2/x264_r_2 TMP_L0_ISSUE_count': 11597.988380339768, 'final spec2017/rate_int_v2/x264_r_3 TMP_L0_ISSUE_count': 7435.201864382019, 'final spec2017/rate_int_v2/xalancbmk_r TMP_L0_ISSUE_count': 475859.1043370906, 'final spec2017/rate_int_v2/xz_r TMP_L0_ISSUE_count': 145763.10434445, 'final spec2017/rate_int_v2/xz_r_2 TMP_L0_ISSUE_count': 103683.5332765034, 'final spec2017/rate_int_v2/xz_r_3 TMP_L0_ISSUE_count': 89750.57146249257}
+Failed to generate plots for 'TMP_L0_ISSUE_count': float division by zero
+Using 'DCACHE_PREF_LATE_count' for requested stat 'DCACHE_PREF_LATE'.
+
+Markdown table for DCACHE_PREF_LATE:
+| Workload | final (DCACHE_PREF_LATE) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 206.967 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 4355.7681 |
+| spec2017/rate_int_v2/gcc_r_2 | 5940.999 |
+| spec2017/rate_int_v2/gcc_r_3 | 46857.7708 |
+| spec2017/rate_int_v2/gcc_r_4 | 8318.1994 |
+| spec2017/rate_int_v2/gcc_r_5 | 5392.4445 |
+| spec2017/rate_int_v2/leela_r | 1531.3914 |
+| spec2017/rate_int_v2/mcf_r | 130970.3297 |
+| spec2017/rate_int_v2/omnetpp_r | 13782.5457 |
+| spec2017/rate_int_v2/perlbench_r | 906.9778 |
+| spec2017/rate_int_v2/perlbench_r_2 | 665.1689 |
+| spec2017/rate_int_v2/perlbench_r_3 | 451.1782 |
+| spec2017/rate_int_v2/x264_r | 1245.1242 |
+| spec2017/rate_int_v2/x264_r_2 | 787.4303 |
+| spec2017/rate_int_v2/x264_r_3 | 1069.6628 |
+| spec2017/rate_int_v2/xalancbmk_r | 69343.0448 |
+| spec2017/rate_int_v2/xz_r | 2367.2162 |
+| spec2017/rate_int_v2/xz_r_2 | 4778.1667 |
+| spec2017/rate_int_v2/xz_r_3 | 1858.3802 |
+| Avg | 15041.4383 |
+Plotting 'DCACHE_PREF_LATE' → DCACHE_PREF_LATE_absolute.png, DCACHE_PREF_LATE_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r DCACHE_PREF_LATE_count': 206.96702577934053, 'final spec2017/rate_int_v2/exchange2_r DCACHE_PREF_LATE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r DCACHE_PREF_LATE_count': 4355.768107829653, 'final spec2017/rate_int_v2/gcc_r_2 DCACHE_PREF_LATE_count': 5940.999046620017, 'final spec2017/rate_int_v2/gcc_r_3 DCACHE_PREF_LATE_count': 46857.77082735294, 'final spec2017/rate_int_v2/gcc_r_4 DCACHE_PREF_LATE_count': 8318.199379138103, 'final spec2017/rate_int_v2/gcc_r_5 DCACHE_PREF_LATE_count': 5392.444529065215, 'final spec2017/rate_int_v2/leela_r DCACHE_PREF_LATE_count': 1531.3913674878272, 'final spec2017/rate_int_v2/mcf_r DCACHE_PREF_LATE_count': 130970.32971574075, 'final spec2017/rate_int_v2/omnetpp_r DCACHE_PREF_LATE_count': 13782.545702787877, 'final spec2017/rate_int_v2/perlbench_r DCACHE_PREF_LATE_count': 906.9778181799999, 'final spec2017/rate_int_v2/perlbench_r_2 DCACHE_PREF_LATE_count': 665.16886961, 'final spec2017/rate_int_v2/perlbench_r_3 DCACHE_PREF_LATE_count': 451.178204421782, 'final spec2017/rate_int_v2/x264_r DCACHE_PREF_LATE_count': 1245.1241623546312, 'final spec2017/rate_int_v2/x264_r_2 DCACHE_PREF_LATE_count': 787.4302789286056, 'final spec2017/rate_int_v2/x264_r_3 DCACHE_PREF_LATE_count': 1069.6628299566282, 'final spec2017/rate_int_v2/xalancbmk_r DCACHE_PREF_LATE_count': 69343.04475613023, 'final spec2017/rate_int_v2/xz_r DCACHE_PREF_LATE_count': 2367.21622308, 'final spec2017/rate_int_v2/xz_r_2 DCACHE_PREF_LATE_count': 4778.166700217042, 'final spec2017/rate_int_v2/xz_r_3 DCACHE_PREF_LATE_count': 1858.3801769325905}
+Failed to generate plots for 'DCACHE_PREF_LATE_count': float division by zero
+Using 'MLC_PREF_UNIQUE_HIT_count' for requested stat 'MLC_PREF_UNIQUE_HIT'.
+
+Markdown table for MLC_PREF_UNIQUE_HIT:
+| Workload | final (MLC_PREF_UNIQUE_HIT) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 37.164 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 551.0875 |
+| spec2017/rate_int_v2/gcc_r_2 | 379.5301 |
+| spec2017/rate_int_v2/gcc_r_3 | 476.7875 |
+| spec2017/rate_int_v2/gcc_r_4 | 401.9176 |
+| spec2017/rate_int_v2/gcc_r_5 | 539.2884 |
+| spec2017/rate_int_v2/leela_r | 816.1992 |
+| spec2017/rate_int_v2/mcf_r | 974.3706 |
+| spec2017/rate_int_v2/omnetpp_r | 1201.8715 |
+| spec2017/rate_int_v2/perlbench_r | 231.9066 |
+| spec2017/rate_int_v2/perlbench_r_2 | 132.2439 |
+| spec2017/rate_int_v2/perlbench_r_3 | 1607.133 |
+| spec2017/rate_int_v2/x264_r | 290.5216 |
+| spec2017/rate_int_v2/x264_r_2 | 159.6294 |
+| spec2017/rate_int_v2/x264_r_3 | 164.2935 |
+| spec2017/rate_int_v2/xalancbmk_r | 1674.7891 |
+| spec2017/rate_int_v2/xz_r | 213.9058 |
+| spec2017/rate_int_v2/xz_r_2 | 326.7694 |
+| spec2017/rate_int_v2/xz_r_3 | 255.843 |
+| Avg | 521.7626 |
+Plotting 'MLC_PREF_UNIQUE_HIT' → MLC_PREF_UNIQUE_HIT_absolute.png, MLC_PREF_UNIQUE_HIT_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r MLC_PREF_UNIQUE_HIT_count': 37.16396040327921, 'final spec2017/rate_int_v2/exchange2_r MLC_PREF_UNIQUE_HIT_count': 0.0, 'final spec2017/rate_int_v2/gcc_r MLC_PREF_UNIQUE_HIT_count': 551.0874788955322, 'final spec2017/rate_int_v2/gcc_r_2 MLC_PREF_UNIQUE_HIT_count': 379.53010775509796, 'final spec2017/rate_int_v2/gcc_r_3 MLC_PREF_UNIQUE_HIT_count': 476.7874890696037, 'final spec2017/rate_int_v2/gcc_r_4 MLC_PREF_UNIQUE_HIT_count': 401.9175975804933, 'final spec2017/rate_int_v2/gcc_r_5 MLC_PREF_UNIQUE_HIT_count': 539.2884474269786, 'final spec2017/rate_int_v2/leela_r MLC_PREF_UNIQUE_HIT_count': 816.1991750439835, 'final spec2017/rate_int_v2/mcf_r MLC_PREF_UNIQUE_HIT_count': 974.3705758111299, 'final spec2017/rate_int_v2/omnetpp_r MLC_PREF_UNIQUE_HIT_count': 1201.871525108925, 'final spec2017/rate_int_v2/perlbench_r MLC_PREF_UNIQUE_HIT_count': 231.9066298, 'final spec2017/rate_int_v2/perlbench_r_2 MLC_PREF_UNIQUE_HIT_count': 132.24389417, 'final spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_UNIQUE_HIT_count': 1607.1330220213304, 'final spec2017/rate_int_v2/x264_r MLC_PREF_UNIQUE_HIT_count': 290.5216459841656, 'final spec2017/rate_int_v2/x264_r_2 MLC_PREF_UNIQUE_HIT_count': 159.62937786258757, 'final spec2017/rate_int_v2/x264_r_3 MLC_PREF_UNIQUE_HIT_count': 164.29349424293494, 'final spec2017/rate_int_v2/xalancbmk_r MLC_PREF_UNIQUE_HIT_count': 1674.7890752698675, 'final spec2017/rate_int_v2/xz_r MLC_PREF_UNIQUE_HIT_count': 213.90583643, 'final spec2017/rate_int_v2/xz_r_2 MLC_PREF_UNIQUE_HIT_count': 326.7693502049923, 'final spec2017/rate_int_v2/xz_r_3 MLC_PREF_UNIQUE_HIT_count': 255.84299584489247}
+Failed to generate plots for 'MLC_PREF_UNIQUE_HIT_count': float division by zero
+Using 'MLC_PREF_LATE_count' for requested stat 'MLC_PREF_LATE'.
+
+Markdown table for MLC_PREF_LATE:
+| Workload | final (MLC_PREF_LATE) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 0 |
+| spec2017/rate_int_v2/exchange2_r | 0 |
+| spec2017/rate_int_v2/gcc_r | 102.9004 |
+| spec2017/rate_int_v2/gcc_r_2 | 54.3715 |
+| spec2017/rate_int_v2/gcc_r_3 | 225.7362 |
+| spec2017/rate_int_v2/gcc_r_4 | 119.3387 |
+| spec2017/rate_int_v2/gcc_r_5 | 210.1487 |
+| spec2017/rate_int_v2/leela_r | 0.324 |
+| spec2017/rate_int_v2/mcf_r | 455.7252 |
+| spec2017/rate_int_v2/omnetpp_r | 376.273 |
+| spec2017/rate_int_v2/perlbench_r | 48.4401 |
+| spec2017/rate_int_v2/perlbench_r_2 | 8.1776 |
+| spec2017/rate_int_v2/perlbench_r_3 | 11.6791 |
+| spec2017/rate_int_v2/x264_r | 31.2995 |
+| spec2017/rate_int_v2/x264_r_2 | 1.2231 |
+| spec2017/rate_int_v2/x264_r_3 | 7.6387 |
+| spec2017/rate_int_v2/xalancbmk_r | 2874.7588 |
+| spec2017/rate_int_v2/xz_r | 107.06 |
+| spec2017/rate_int_v2/xz_r_2 | 14.7442 |
+| spec2017/rate_int_v2/xz_r_3 | 35.5883 |
+| Avg | 234.2713 |
+Plotting 'MLC_PREF_LATE' → MLC_PREF_LATE_absolute.png, MLC_PREF_LATE_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r MLC_PREF_LATE_count': 0.0, 'final spec2017/rate_int_v2/exchange2_r MLC_PREF_LATE_count': 0.0, 'final spec2017/rate_int_v2/gcc_r MLC_PREF_LATE_count': 102.90042521594435, 'final spec2017/rate_int_v2/gcc_r_2 MLC_PREF_LATE_count': 54.37148776691964, 'final spec2017/rate_int_v2/gcc_r_3 MLC_PREF_LATE_count': 225.73619250353232, 'final spec2017/rate_int_v2/gcc_r_4 MLC_PREF_LATE_count': 119.3386607511418, 'final spec2017/rate_int_v2/gcc_r_5 MLC_PREF_LATE_count': 210.14869265562385, 'final spec2017/rate_int_v2/leela_r MLC_PREF_LATE_count': 0.32402956648059134, 'final spec2017/rate_int_v2/mcf_r MLC_PREF_LATE_count': 455.7251735119548, 'final spec2017/rate_int_v2/omnetpp_r MLC_PREF_LATE_count': 376.2729775936152, 'final spec2017/rate_int_v2/perlbench_r MLC_PREF_LATE_count': 48.44006657999999, 'final spec2017/rate_int_v2/perlbench_r_2 MLC_PREF_LATE_count': 8.17762567, 'final spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_LATE_count': 11.679055526790556, 'final spec2017/rate_int_v2/x264_r MLC_PREF_LATE_count': 31.2994741987952, 'final spec2017/rate_int_v2/x264_r_2 MLC_PREF_LATE_count': 1.2231237244624746, 'final spec2017/rate_int_v2/x264_r_3 MLC_PREF_LATE_count': 7.6386924363869255, 'final spec2017/rate_int_v2/xalancbmk_r MLC_PREF_LATE_count': 2874.758760963239, 'final spec2017/rate_int_v2/xz_r MLC_PREF_LATE_count': 107.05996791, 'final spec2017/rate_int_v2/xz_r_2 MLC_PREF_LATE_count': 14.744247909153195, 'final spec2017/rate_int_v2/xz_r_3 MLC_PREF_LATE_count': 35.588309106677755}
+Failed to generate plots for 'MLC_PREF_LATE_count': float division by zero
+
+Markdown table for Periodic_Instructions:
+| Workload | final (Periodic_Instructions) |
+| --- | --- |
+| spec2017/rate_int_v2/deepsjeng_r | 9999997.46 |
+| spec2017/rate_int_v2/exchange2_r | 9999995.3672 |
+| spec2017/rate_int_v2/gcc_r | 9999995.0262 |
+| spec2017/rate_int_v2/gcc_r_2 | 9999998.5847 |
+| spec2017/rate_int_v2/gcc_r_3 | 9999996.6252 |
+| spec2017/rate_int_v2/gcc_r_4 | 9999996.6409 |
+| spec2017/rate_int_v2/gcc_r_5 | 9999997.573 |
+| spec2017/rate_int_v2/leela_r | 9999997.7389 |
+| spec2017/rate_int_v2/mcf_r | 9999995.6336 |
+| spec2017/rate_int_v2/omnetpp_r | 9999997.6866 |
+| spec2017/rate_int_v2/perlbench_r | 9999994.3096 |
+| spec2017/rate_int_v2/perlbench_r_2 | 9999998.4824 |
+| spec2017/rate_int_v2/perlbench_r_3 | 9999998.0147 |
+| spec2017/rate_int_v2/x264_r | 9999997 |
+| spec2017/rate_int_v2/x264_r_2 | 9999994.3927 |
+| spec2017/rate_int_v2/x264_r_3 | 9999997.4165 |
+| spec2017/rate_int_v2/xalancbmk_r | 9999997.1623 |
+| spec2017/rate_int_v2/xz_r | 9999996.8774 |
+| spec2017/rate_int_v2/xz_r_2 | 9999994.3757 |
+| spec2017/rate_int_v2/xz_r_3 | 9999995.1908 |
+| Avg | 9999996.5779 |
+Plotting 'Periodic_Instructions' → Periodic_Instructions_absolute.png, Periodic_Instructions_speedup_vs_final.png
+{'final spec2017/rate_int_v2/deepsjeng_r Periodic_Instructions': 9999997.46004021, 'final spec2017/rate_int_v2/exchange2_r Periodic_Instructions': 9999995.367155248, 'final spec2017/rate_int_v2/gcc_r Periodic_Instructions': 9999995.02618979, 'final spec2017/rate_int_v2/gcc_r_2 Periodic_Instructions': 9999998.58468049, 'final spec2017/rate_int_v2/gcc_r_3 Periodic_Instructions': 9999996.625163483, 'final spec2017/rate_int_v2/gcc_r_4 Periodic_Instructions': 9999996.640903113, 'final spec2017/rate_int_v2/gcc_r_5 Periodic_Instructions': 9999997.572954759, 'final spec2017/rate_int_v2/leela_r Periodic_Instructions': 9999997.738891454, 'final spec2017/rate_int_v2/mcf_r Periodic_Instructions': 9999995.633599233, 'final spec2017/rate_int_v2/omnetpp_r Periodic_Instructions': 9999997.68661825, 'final spec2017/rate_int_v2/perlbench_r Periodic_Instructions': 9999994.309595779, 'final spec2017/rate_int_v2/perlbench_r_2 Periodic_Instructions': 9999998.48237487, 'final spec2017/rate_int_v2/perlbench_r_3 Periodic_Instructions': 9999998.01471107, 'final spec2017/rate_int_v2/x264_r Periodic_Instructions': 9999997.0, 'final spec2017/rate_int_v2/x264_r_2 Periodic_Instructions': 9999994.392693438, 'final spec2017/rate_int_v2/x264_r_3 Periodic_Instructions': 9999997.416457744, 'final spec2017/rate_int_v2/xalancbmk_r Periodic_Instructions': 9999997.162298702, 'final spec2017/rate_int_v2/xz_r Periodic_Instructions': 9999996.87742589, 'final spec2017/rate_int_v2/xz_r_2 Periodic_Instructions': 9999994.37574766, 'final spec2017/rate_int_v2/xz_r_3 Periodic_Instructions': 9999995.190816673}
+Wrote aggregates → aggregates.json

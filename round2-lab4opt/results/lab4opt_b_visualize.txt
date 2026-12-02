@@ -1,0 +1,922 @@
+INFO: Calculate distribution stats for 601 groups
+Took: 0.11143112182617188 seconds
+INFO: Postprocess took: 0.1125030517578125 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_b/collected_stats.csv
+   No existing status hash found; proceeding with stat loading.
+   Status hash is not current (or missing). Stat recollect required.
+No collected stats found at /path/to/sci-root/simulations/lab4opt_b/collected_stats.csv. Attempting to collect now...
+Refreshing collected stats via stat_collector.py...
+Stat collection completed successfully.
+Using stats file: /path/to/sci-root/simulations/lab4opt_b/collected_stats.csv
+Workloads: 6; Configurations: 4; Speedup baseline: l2
+
+Markdown table for IPC:
+| Workload | l2 (IPC) | l4 (IPC) | gs2 (IPC) | cs2 (IPC) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 1.8846 | 1.8562 | 1.9043 | 1.8788 | -1.5% | 1.05% | -0.31% |
+| spec2017/rate_int_v2/mcf_r | 0.9464 | 0.9547 | 0.9417 | 0.943 | 0.88% | -0.49% | -0.36% |
+| spec2017/rate_int_v2/omnetpp_r | 0.9806 | 0.9801 | 0.98 | 0.9801 | -0.04% | -0.06% | -0.05% |
+| spec2017/rate_int_v2/perlbench_r_3 | 2.3547 | 2.355 | 2.3555 | 2.3553 | 0.01% | 0.03% | 0.02% |
+| spec2017/rate_int_v2/xalancbmk_r | 1.3021 | 1.3039 | 1.304 | 1.306 | 0.14% | 0.14% | 0.3% |
+| spec2017/rate_int_v2/xz_r | 0.8064 | 0.8058 | 0.8059 | 0.8064 | -0.07% | -0.06% | 0.01% |
+| Avg | 1.3791 | 1.376 | 1.3819 | 1.3783 | -0.23% | 0.2% | -0.06% |
+Plotting 'IPC' → IPC_absolute.png, IPC_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPC': 1.8845584703880454, 'l2 spec2017/rate_int_v2/mcf_r IPC': 0.9463920914331208, 'l2 spec2017/rate_int_v2/omnetpp_r IPC': 0.9805700184329733, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPC': 2.354727564167406, 'l2 spec2017/rate_int_v2/xalancbmk_r IPC': 1.3020907652071825, 'l2 spec2017/rate_int_v2/xz_r IPC': 0.8063531294343376, 'l4 spec2017/rate_int_v2/gcc_r_3 IPC': 1.8562230294977802, 'l4 spec2017/rate_int_v2/mcf_r IPC': 0.9547036317277061, 'l4 spec2017/rate_int_v2/omnetpp_r IPC': 0.9801396385783012, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPC': 2.355022982355071, 'l4 spec2017/rate_int_v2/xalancbmk_r IPC': 1.303885933589775, 'l4 spec2017/rate_int_v2/xz_r IPC': 0.8057776285782142, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPC': 1.9043028793371044, 'gs2 spec2017/rate_int_v2/mcf_r IPC': 0.9417111632251133, 'gs2 spec2017/rate_int_v2/omnetpp_r IPC': 0.9800281172603302, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPC': 2.3555262973063993, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPC': 1.303967239687268, 'gs2 spec2017/rate_int_v2/xz_r IPC': 0.8058861846699237, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPC': 1.8787556852848606, 'cs2 spec2017/rate_int_v2/mcf_r IPC': 0.9429916523306399, 'cs2 spec2017/rate_int_v2/omnetpp_r IPC': 0.980118741192889, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPC': 2.3552524593544866, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPC': 1.306025514346033, 'cs2 spec2017/rate_int_v2/xz_r IPC': 0.8064094946203043}
+Using 'DCACHE_MISS_count' for requested stat 'DCACHE_MISS'.
+
+Markdown table for DCACHE_MISS:
+| Workload | l2 (DCACHE_MISS) | l4 (DCACHE_MISS) | gs2 (DCACHE_MISS) | cs2 (DCACHE_MISS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 292670.8402 | 295917.3993 | 295841.6259 | 308942.9625 | 1.11% | 1.08% | 5.56% |
+| spec2017/rate_int_v2/mcf_r | 572995.669 | 560292.9393 | 577901.5625 | 584628.9387 | -2.22% | 0.86% | 2.03% |
+| spec2017/rate_int_v2/omnetpp_r | 312480.3602 | 313875.6255 | 312788.3579 | 313025.1379 | 0.45% | 0.1% | 0.17% |
+| spec2017/rate_int_v2/perlbench_r_3 | 41384.7811 | 41538.8436 | 41194.4576 | 41336.5831 | 0.37% | -0.46% | -0.12% |
+| spec2017/rate_int_v2/xalancbmk_r | 716636.8873 | 666511.2499 | 720232.2738 | 692171.9249 | -6.99% | 0.5% | -3.41% |
+| spec2017/rate_int_v2/xz_r | 135893.7477 | 136275.2349 | 135850.8483 | 135486.5299 | 0.28% | -0.03% | -0.3% |
+| Avg | 345343.7143 | 335735.2154 | 347301.521 | 345932.0128 | -2.78% | 0.57% | 0.17% |
+Plotting 'DCACHE_MISS' → DCACHE_MISS_absolute.png, DCACHE_MISS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 DCACHE_MISS_count': 292670.84024052025, 'l2 spec2017/rate_int_v2/mcf_r DCACHE_MISS_count': 572995.6690365401, 'l2 spec2017/rate_int_v2/omnetpp_r DCACHE_MISS_count': 312480.3601917555, 'l2 spec2017/rate_int_v2/perlbench_r_3 DCACHE_MISS_count': 41384.78107038781, 'l2 spec2017/rate_int_v2/xalancbmk_r DCACHE_MISS_count': 716636.8873436614, 'l2 spec2017/rate_int_v2/xz_r DCACHE_MISS_count': 135893.74773424, 'l4 spec2017/rate_int_v2/gcc_r_3 DCACHE_MISS_count': 295917.3992842998, 'l4 spec2017/rate_int_v2/mcf_r DCACHE_MISS_count': 560292.9392570021, 'l4 spec2017/rate_int_v2/omnetpp_r DCACHE_MISS_count': 313875.62549007067, 'l4 spec2017/rate_int_v2/perlbench_r_3 DCACHE_MISS_count': 41538.84364467843, 'l4 spec2017/rate_int_v2/xalancbmk_r DCACHE_MISS_count': 666511.2499488762, 'l4 spec2017/rate_int_v2/xz_r DCACHE_MISS_count': 136275.23491382, 'gs2 spec2017/rate_int_v2/gcc_r_3 DCACHE_MISS_count': 295841.6258726377, 'gs2 spec2017/rate_int_v2/mcf_r DCACHE_MISS_count': 577901.5625033883, 'gs2 spec2017/rate_int_v2/omnetpp_r DCACHE_MISS_count': 312788.35785508086, 'gs2 spec2017/rate_int_v2/perlbench_r_3 DCACHE_MISS_count': 41194.457615674575, 'gs2 spec2017/rate_int_v2/xalancbmk_r DCACHE_MISS_count': 720232.2738394429, 'gs2 spec2017/rate_int_v2/xz_r DCACHE_MISS_count': 135850.84826859, 'cs2 spec2017/rate_int_v2/gcc_r_3 DCACHE_MISS_count': 308942.96254546347, 'cs2 spec2017/rate_int_v2/mcf_r DCACHE_MISS_count': 584628.9387441572, 'cs2 spec2017/rate_int_v2/omnetpp_r DCACHE_MISS_count': 313025.13788667036, 'cs2 spec2017/rate_int_v2/perlbench_r_3 DCACHE_MISS_count': 41336.58307810583, 'cs2 spec2017/rate_int_v2/xalancbmk_r DCACHE_MISS_count': 692171.9249468613, 'cs2 spec2017/rate_int_v2/xz_r DCACHE_MISS_count': 135486.52986389}
+Using 'MLC_MISS_count' for requested stat 'MLC_MISS'.
+
+Markdown table for MLC_MISS:
+| Workload | l2 (MLC_MISS) | l4 (MLC_MISS) | gs2 (MLC_MISS) | cs2 (MLC_MISS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 8609.3882 | 9575.5677 | 8336.8695 | 8750.5 | 11.22% | -3.17% | 1.64% |
+| spec2017/rate_int_v2/mcf_r | 51014.9542 | 50314.7123 | 53358.5218 | 49795.6414 | -1.37% | 4.59% | -2.39% |
+| spec2017/rate_int_v2/omnetpp_r | 76645.1364 | 76835.8405 | 76609.8936 | 76853.4337 | 0.25% | -0.05% | 0.27% |
+| spec2017/rate_int_v2/perlbench_r_3 | 12007.5963 | 12016.1967 | 11993.9077 | 12007.4919 | 0.07% | -0.11% | -0% |
+| spec2017/rate_int_v2/xalancbmk_r | 75597.8723 | 73333.5257 | 75641.1646 | 74783.6656 | -3% | 0.06% | -1.08% |
+| spec2017/rate_int_v2/xz_r | 47091.8274 | 47104.3214 | 47284.3227 | 47105.688 | 0.03% | 0.41% | 0.03% |
+| Avg | 45161.1292 | 44863.3607 | 45537.4466 | 44882.7368 | -0.66% | 0.83% | -0.62% |
+Plotting 'MLC_MISS' → MLC_MISS_absolute.png, MLC_MISS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 MLC_MISS_count': 8609.388235276345, 'l2 spec2017/rate_int_v2/mcf_r MLC_MISS_count': 51014.95422940467, 'l2 spec2017/rate_int_v2/omnetpp_r MLC_MISS_count': 76645.1363951374, 'l2 spec2017/rate_int_v2/perlbench_r_3 MLC_MISS_count': 12007.596282845963, 'l2 spec2017/rate_int_v2/xalancbmk_r MLC_MISS_count': 75597.87233731041, 'l2 spec2017/rate_int_v2/xz_r MLC_MISS_count': 47091.82743497, 'l4 spec2017/rate_int_v2/gcc_r_3 MLC_MISS_count': 9575.567733832999, 'l4 spec2017/rate_int_v2/mcf_r MLC_MISS_count': 50314.71228512293, 'l4 spec2017/rate_int_v2/omnetpp_r MLC_MISS_count': 76835.84054416392, 'l4 spec2017/rate_int_v2/perlbench_r_3 MLC_MISS_count': 12016.196706471967, 'l4 spec2017/rate_int_v2/xalancbmk_r MLC_MISS_count': 73333.5256776126, 'l4 spec2017/rate_int_v2/xz_r MLC_MISS_count': 47104.32141006, 'gs2 spec2017/rate_int_v2/gcc_r_3 MLC_MISS_count': 8336.869488429795, 'gs2 spec2017/rate_int_v2/mcf_r MLC_MISS_count': 53358.52183170347, 'gs2 spec2017/rate_int_v2/omnetpp_r MLC_MISS_count': 76609.89355334706, 'gs2 spec2017/rate_int_v2/perlbench_r_3 MLC_MISS_count': 11993.907667909078, 'gs2 spec2017/rate_int_v2/xalancbmk_r MLC_MISS_count': 75641.16457352217, 'gs2 spec2017/rate_int_v2/xz_r MLC_MISS_count': 47284.32270652, 'cs2 spec2017/rate_int_v2/gcc_r_3 MLC_MISS_count': 8750.499969286338, 'cs2 spec2017/rate_int_v2/mcf_r MLC_MISS_count': 49795.64140099235, 'cs2 spec2017/rate_int_v2/omnetpp_r MLC_MISS_count': 76853.43374907541, 'cs2 spec2017/rate_int_v2/perlbench_r_3 MLC_MISS_count': 12007.49191826492, 'cs2 spec2017/rate_int_v2/xalancbmk_r MLC_MISS_count': 74783.66558895199, 'cs2 spec2017/rate_int_v2/xz_r MLC_MISS_count': 47105.68796725}
+Using 'L1_MISS_count' for requested stat 'L1_MISS'.
+
+Markdown table for L1_MISS:
+| Workload | l2 (L1_MISS) | l4 (L1_MISS) | gs2 (L1_MISS) | cs2 (L1_MISS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 5026.282 | 5055.8432 | 4814.6533 | 4956.7263 | 0.59% | -4.21% | -1.38% |
+| spec2017/rate_int_v2/mcf_r | 49988.7736 | 46234.8143 | 51530.3422 | 52824.9823 | -7.51% | 3.08% | 5.67% |
+| spec2017/rate_int_v2/omnetpp_r | 64171.4374 | 64145.4199 | 64028.4569 | 64127.5853 | -0.04% | -0.22% | -0.07% |
+| spec2017/rate_int_v2/perlbench_r_3 | 10368.2147 | 10374.2257 | 10366.0979 | 10365.9012 | 0.06% | -0.02% | -0.02% |
+| spec2017/rate_int_v2/xalancbmk_r | 63782.869 | 63431.6187 | 63747.0577 | 63802.787 | -0.55% | -0.06% | 0.03% |
+| spec2017/rate_int_v2/xz_r | 38742.2518 | 38729.2772 | 38792.0142 | 38743.8808 | -0.03% | 0.13% | 0% |
+| Avg | 38679.9714 | 37995.1998 | 38879.7704 | 39136.9771 | -1.77% | 0.52% | 1.18% |
+Plotting 'L1_MISS' → L1_MISS_absolute.png, L1_MISS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 L1_MISS_count': 5026.28204549038, 'l2 spec2017/rate_int_v2/mcf_r L1_MISS_count': 49988.773578920875, 'l2 spec2017/rate_int_v2/omnetpp_r L1_MISS_count': 64171.437424258955, 'l2 spec2017/rate_int_v2/perlbench_r_3 L1_MISS_count': 10368.214728302148, 'l2 spec2017/rate_int_v2/xalancbmk_r L1_MISS_count': 63782.868998371036, 'l2 spec2017/rate_int_v2/xz_r L1_MISS_count': 38742.25178809, 'l4 spec2017/rate_int_v2/gcc_r_3 L1_MISS_count': 5055.843244245684, 'l4 spec2017/rate_int_v2/mcf_r L1_MISS_count': 46234.81429607581, 'l4 spec2017/rate_int_v2/omnetpp_r L1_MISS_count': 64145.41989348293, 'l4 spec2017/rate_int_v2/perlbench_r_3 L1_MISS_count': 10374.225749912257, 'l4 spec2017/rate_int_v2/xalancbmk_r L1_MISS_count': 63431.61868461834, 'l4 spec2017/rate_int_v2/xz_r L1_MISS_count': 38729.27716332, 'gs2 spec2017/rate_int_v2/gcc_r_3 L1_MISS_count': 4814.653268590251, 'gs2 spec2017/rate_int_v2/mcf_r L1_MISS_count': 51530.34221795397, 'gs2 spec2017/rate_int_v2/omnetpp_r L1_MISS_count': 64028.456874854615, 'gs2 spec2017/rate_int_v2/perlbench_r_3 L1_MISS_count': 10366.09793943098, 'gs2 spec2017/rate_int_v2/xalancbmk_r L1_MISS_count': 63747.05765643435, 'gs2 spec2017/rate_int_v2/xz_r L1_MISS_count': 38792.01424979, 'cs2 spec2017/rate_int_v2/gcc_r_3 L1_MISS_count': 4956.726279775896, 'cs2 spec2017/rate_int_v2/mcf_r L1_MISS_count': 52824.982279732976, 'cs2 spec2017/rate_int_v2/omnetpp_r L1_MISS_count': 64127.58534974569, 'cs2 spec2017/rate_int_v2/perlbench_r_3 L1_MISS_count': 10365.901222269013, 'cs2 spec2017/rate_int_v2/xalancbmk_r L1_MISS_count': 63802.78696897843, 'cs2 spec2017/rate_int_v2/xz_r L1_MISS_count': 38743.8807987}
+
+Markdown table for Periodic_Instructions:
+| Workload | l2 (Periodic_Instructions) | l4 (Periodic_Instructions) | gs2 (Periodic_Instructions) | cs2 (Periodic_Instructions) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 9999996.6252 | 9999998.4551 | 9999996.6252 | 9999996.6252 | 0% | 0% | 0% |
+| spec2017/rate_int_v2/mcf_r | 9999995.042 | 9999995.6336 | 9999995.042 | 9999995.6336 | 0% | 0% | 0% |
+| spec2017/rate_int_v2/omnetpp_r | 9999997.6866 | 9999997.5299 | 9999997.5299 | 9999997.6866 | -0% | -0% | 0% |
+| spec2017/rate_int_v2/perlbench_r_3 | 9999998.0147 | 9999998.0147 | 9999998.0147 | 9999998.0147 | 0% | 0% | 0% |
+| spec2017/rate_int_v2/xalancbmk_r | 9999997.1623 | 9999997.1623 | 9999997.1623 | 9999997.1623 | 0% | 0% | 0% |
+| spec2017/rate_int_v2/xz_r | 9999996.8774 | 9999996.8774 | 9999996.8774 | 9999996.8774 | 0% | 0% | 0% |
+| Avg | 9999996.9014 | 9999997.2788 | 9999996.8753 | 9999997 | 0% | -0% | 0% |
+Plotting 'Periodic_Instructions' → Periodic_Instructions_absolute.png, Periodic_Instructions_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 Periodic_Instructions': 9999996.625163483, 'l2 spec2017/rate_int_v2/mcf_r Periodic_Instructions': 9999995.041999038, 'l2 spec2017/rate_int_v2/omnetpp_r Periodic_Instructions': 9999997.68661825, 'l2 spec2017/rate_int_v2/perlbench_r_3 Periodic_Instructions': 9999998.01471107, 'l2 spec2017/rate_int_v2/xalancbmk_r Periodic_Instructions': 9999997.162298702, 'l2 spec2017/rate_int_v2/xz_r Periodic_Instructions': 9999996.87742589, 'l4 spec2017/rate_int_v2/gcc_r_3 Periodic_Instructions': 9999998.455094032, 'l4 spec2017/rate_int_v2/mcf_r Periodic_Instructions': 9999995.633599233, 'l4 spec2017/rate_int_v2/omnetpp_r Periodic_Instructions': 9999997.529927375, 'l4 spec2017/rate_int_v2/perlbench_r_3 Periodic_Instructions': 9999998.01471107, 'l4 spec2017/rate_int_v2/xalancbmk_r Periodic_Instructions': 9999997.162298702, 'l4 spec2017/rate_int_v2/xz_r Periodic_Instructions': 9999996.87742589, 'gs2 spec2017/rate_int_v2/gcc_r_3 Periodic_Instructions': 9999996.625163483, 'gs2 spec2017/rate_int_v2/mcf_r Periodic_Instructions': 9999995.041999038, 'gs2 spec2017/rate_int_v2/omnetpp_r Periodic_Instructions': 9999997.529927375, 'gs2 spec2017/rate_int_v2/perlbench_r_3 Periodic_Instructions': 9999998.01471107, 'gs2 spec2017/rate_int_v2/xalancbmk_r Periodic_Instructions': 9999997.162298702, 'gs2 spec2017/rate_int_v2/xz_r Periodic_Instructions': 9999996.87742589, 'cs2 spec2017/rate_int_v2/gcc_r_3 Periodic_Instructions': 9999996.625163483, 'cs2 spec2017/rate_int_v2/mcf_r Periodic_Instructions': 9999995.633599233, 'cs2 spec2017/rate_int_v2/omnetpp_r Periodic_Instructions': 9999997.68661825, 'cs2 spec2017/rate_int_v2/perlbench_r_3 Periodic_Instructions': 9999998.01471107, 'cs2 spec2017/rate_int_v2/xalancbmk_r Periodic_Instructions': 9999997.162298702, 'cs2 spec2017/rate_int_v2/xz_r Periodic_Instructions': 9999996.87742589}
+Using 'PREF_DCACHE_TOTAL_USED_count' for requested stat 'PREF_DCACHE_TOTAL_USED'.
+
+Markdown table for PREF_DCACHE_TOTAL_USED:
+| Workload | l2 (PREF_DCACHE_TOTAL_USED) | l4 (PREF_DCACHE_TOTAL_USED) | gs2 (PREF_DCACHE_TOTAL_USED) | cs2 (PREF_DCACHE_TOTAL_USED) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 92989.5872 | 93483.3266 | 92646.2053 | 88844.8525 | 0.53% | -0.37% | -4.46% |
+| spec2017/rate_int_v2/mcf_r | 216897.23 | 219407.6239 | 215455.8999 | 215409.6917 | 1.16% | -0.66% | -0.69% |
+| spec2017/rate_int_v2/omnetpp_r | 46107.5129 | 45749.8652 | 46092.8598 | 45889.9391 | -0.78% | -0.03% | -0.47% |
+| spec2017/rate_int_v2/perlbench_r_3 | 9732.8761 | 9663.2041 | 9781.0553 | 9767.2417 | -0.72% | 0.5% | 0.35% |
+| spec2017/rate_int_v2/xalancbmk_r | 146736.1406 | 148572.7729 | 146397.5011 | 147482.268 | 1.25% | -0.23% | 0.51% |
+| spec2017/rate_int_v2/xz_r | 21737.1638 | 21605.0793 | 21526.4242 | 21765.6218 | -0.61% | -0.97% | 0.13% |
+| Avg | 89033.4184 | 89746.9787 | 88649.9909 | 88193.2691 | 0.8% | -0.43% | -0.94% |
+Plotting 'PREF_DCACHE_TOTAL_USED' → PREF_DCACHE_TOTAL_USED_absolute.png, PREF_DCACHE_TOTAL_USED_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_DCACHE_TOTAL_USED_count': 92989.58717963769, 'l2 spec2017/rate_int_v2/mcf_r PREF_DCACHE_TOTAL_USED_count': 216897.23002362362, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_DCACHE_TOTAL_USED_count': 46107.512901398455, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_DCACHE_TOTAL_USED_count': 9732.87611099876, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_DCACHE_TOTAL_USED_count': 146736.1405597396, 'l2 spec2017/rate_int_v2/xz_r PREF_DCACHE_TOTAL_USED_count': 21737.16382555, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_DCACHE_TOTAL_USED_count': 93483.32655018281, 'l4 spec2017/rate_int_v2/mcf_r PREF_DCACHE_TOTAL_USED_count': 219407.62392069513, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_DCACHE_TOTAL_USED_count': 45749.86518433926, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_DCACHE_TOTAL_USED_count': 9663.20407050204, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_DCACHE_TOTAL_USED_count': 148572.7729459077, 'l4 spec2017/rate_int_v2/xz_r PREF_DCACHE_TOTAL_USED_count': 21605.07932414, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_DCACHE_TOTAL_USED_count': 92646.20531818317, 'gs2 spec2017/rate_int_v2/mcf_r PREF_DCACHE_TOTAL_USED_count': 215455.89993258865, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_DCACHE_TOTAL_USED_count': 46092.85984173543, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DCACHE_TOTAL_USED_count': 9781.055262120553, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_DCACHE_TOTAL_USED_count': 146397.5010741996, 'gs2 spec2017/rate_int_v2/xz_r PREF_DCACHE_TOTAL_USED_count': 21526.42419584, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_DCACHE_TOTAL_USED_count': 88844.852510561, 'cs2 spec2017/rate_int_v2/mcf_r PREF_DCACHE_TOTAL_USED_count': 215409.69168579375, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_DCACHE_TOTAL_USED_count': 45889.93914708262, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DCACHE_TOTAL_USED_count': 9767.241694392416, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_DCACHE_TOTAL_USED_count': 147482.26796555007, 'cs2 spec2017/rate_int_v2/xz_r PREF_DCACHE_TOTAL_USED_count': 21765.62177679}
+Using 'DCACHE_PREF_LATE_count' for requested stat 'DCACHE_PREF_LATE'.
+
+Markdown table for DCACHE_PREF_LATE:
+| Workload | l2 (DCACHE_PREF_LATE) | l4 (DCACHE_PREF_LATE) | gs2 (DCACHE_PREF_LATE) | cs2 (DCACHE_PREF_LATE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 40556.8788 | 38288.1209 | 42189.8326 | 44629.438 | -5.59% | 4.03% | 10.04% |
+| spec2017/rate_int_v2/mcf_r | 125647.1703 | 120421.5796 | 127081.9308 | 129891.4286 | -4.16% | 1.14% | 3.38% |
+| spec2017/rate_int_v2/omnetpp_r | 14184.827 | 13897.88 | 14098.7073 | 14003.5156 | -2.02% | -0.61% | -1.28% |
+| spec2017/rate_int_v2/perlbench_r_3 | 455.6972 | 451.7525 | 456.3101 | 457.8209 | -0.87% | 0.13% | 0.47% |
+| spec2017/rate_int_v2/xalancbmk_r | 68051.27 | 68299.9906 | 68728.1168 | 68328.5066 | 0.37% | 0.99% | 0.41% |
+| spec2017/rate_int_v2/xz_r | 2204.2947 | 2169.7828 | 2333.6289 | 2236.5745 | -1.57% | 5.87% | 1.46% |
+| Avg | 41850.023 | 40588.1844 | 42481.4211 | 43257.8807 | -3.02% | 1.51% | 3.36% |
+Plotting 'DCACHE_PREF_LATE' → DCACHE_PREF_LATE_absolute.png, DCACHE_PREF_LATE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 DCACHE_PREF_LATE_count': 40556.878813906376, 'l2 spec2017/rate_int_v2/mcf_r DCACHE_PREF_LATE_count': 125647.17029646573, 'l2 spec2017/rate_int_v2/omnetpp_r DCACHE_PREF_LATE_count': 14184.827028914437, 'l2 spec2017/rate_int_v2/perlbench_r_3 DCACHE_PREF_LATE_count': 455.69723755697237, 'l2 spec2017/rate_int_v2/xalancbmk_r DCACHE_PREF_LATE_count': 68051.26998757712, 'l2 spec2017/rate_int_v2/xz_r DCACHE_PREF_LATE_count': 2204.29469445, 'l4 spec2017/rate_int_v2/gcc_r_3 DCACHE_PREF_LATE_count': 38288.12085856246, 'l4 spec2017/rate_int_v2/mcf_r DCACHE_PREF_LATE_count': 120421.57963204398, 'l4 spec2017/rate_int_v2/omnetpp_r DCACHE_PREF_LATE_count': 13897.880038097584, 'l4 spec2017/rate_int_v2/perlbench_r_3 DCACHE_PREF_LATE_count': 451.7524830775248, 'l4 spec2017/rate_int_v2/xalancbmk_r DCACHE_PREF_LATE_count': 68299.9905847767, 'l4 spec2017/rate_int_v2/xz_r DCACHE_PREF_LATE_count': 2169.78283159, 'gs2 spec2017/rate_int_v2/gcc_r_3 DCACHE_PREF_LATE_count': 42189.83261858586, 'gs2 spec2017/rate_int_v2/mcf_r DCACHE_PREF_LATE_count': 127081.93083029012, 'gs2 spec2017/rate_int_v2/omnetpp_r DCACHE_PREF_LATE_count': 14098.707319411375, 'gs2 spec2017/rate_int_v2/perlbench_r_3 DCACHE_PREF_LATE_count': 456.310101063101, 'gs2 spec2017/rate_int_v2/xalancbmk_r DCACHE_PREF_LATE_count': 68728.11684893203, 'gs2 spec2017/rate_int_v2/xz_r DCACHE_PREF_LATE_count': 2333.62885792, 'cs2 spec2017/rate_int_v2/gcc_r_3 DCACHE_PREF_LATE_count': 44629.437983805656, 'cs2 spec2017/rate_int_v2/mcf_r DCACHE_PREF_LATE_count': 129891.42861444905, 'cs2 spec2017/rate_int_v2/omnetpp_r DCACHE_PREF_LATE_count': 14003.515566984577, 'cs2 spec2017/rate_int_v2/perlbench_r_3 DCACHE_PREF_LATE_count': 457.8208867682088, 'cs2 spec2017/rate_int_v2/xalancbmk_r DCACHE_PREF_LATE_count': 68328.50662564169, 'cs2 spec2017/rate_int_v2/xz_r DCACHE_PREF_LATE_count': 2236.57446963}
+Using 'MLC_PREF_HIT_count' for requested stat 'MLC_PREF_HIT'.
+
+Markdown table for MLC_PREF_HIT:
+| Workload | l2 (MLC_PREF_HIT) | l4 (MLC_PREF_HIT) | gs2 (MLC_PREF_HIT) | cs2 (MLC_PREF_HIT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 596.3296 | 902.2902 | 517.1524 | 612.9209 | 51.31% | -13.28% | 2.78% |
+| spec2017/rate_int_v2/mcf_r | 971.4731 | 1043.6117 | 968.7941 | 1001.1384 | 7.43% | -0.28% | 3.05% |
+| spec2017/rate_int_v2/omnetpp_r | 1239.472 | 1235.3153 | 1276.1304 | 1271.5177 | -0.34% | 2.96% | 2.59% |
+| spec2017/rate_int_v2/perlbench_r_3 | 1611.1951 | 1616.2483 | 1610.6935 | 1608.7128 | 0.31% | -0.03% | -0.15% |
+| spec2017/rate_int_v2/xalancbmk_r | 1641.0591 | 1571.2864 | 1692.5843 | 1558.5725 | -4.25% | 3.14% | -5.03% |
+| spec2017/rate_int_v2/xz_r | 195.9906 | 189.7849 | 225.1904 | 198.7023 | -3.17% | 14.9% | 1.38% |
+| Avg | 1042.5866 | 1093.0895 | 1048.4242 | 1041.9274 | 4.84% | 0.56% | -0.06% |
+Plotting 'MLC_PREF_HIT' → MLC_PREF_HIT_absolute.png, MLC_PREF_HIT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_HIT_count': 596.3295748875942, 'l2 spec2017/rate_int_v2/mcf_r MLC_PREF_HIT_count': 971.4730611651198, 'l2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_HIT_count': 1239.4719924438648, 'l2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_HIT_count': 1611.1950527719505, 'l2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_HIT_count': 1641.0590768421175, 'l2 spec2017/rate_int_v2/xz_r MLC_PREF_HIT_count': 195.99063898000003, 'l4 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_HIT_count': 902.2902436379167, 'l4 spec2017/rate_int_v2/mcf_r MLC_PREF_HIT_count': 1043.6116629476796, 'l4 spec2017/rate_int_v2/omnetpp_r MLC_PREF_HIT_count': 1235.3153015691198, 'l4 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_HIT_count': 1616.2483331024835, 'l4 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_HIT_count': 1571.2863853913163, 'l4 spec2017/rate_int_v2/xz_r MLC_PREF_HIT_count': 189.78488757, 'gs2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_HIT_count': 517.1523689272872, 'gs2 spec2017/rate_int_v2/mcf_r MLC_PREF_HIT_count': 968.7941429664487, 'gs2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_HIT_count': 1276.1303947107053, 'gs2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_HIT_count': 1610.6934892969348, 'gs2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_HIT_count': 1692.5842870859065, 'gs2 spec2017/rate_int_v2/xz_r MLC_PREF_HIT_count': 225.19042228, 'cs2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_HIT_count': 612.9209458862322, 'cs2 spec2017/rate_int_v2/mcf_r MLC_PREF_HIT_count': 1001.1384409266587, 'cs2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_HIT_count': 1271.517739203561, 'cs2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_HIT_count': 1608.712789517128, 'cs2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_HIT_count': 1558.5724824389265, 'cs2 spec2017/rate_int_v2/xz_r MLC_PREF_HIT_count': 198.70229284}
+Using 'MLC_PREF_UNIQUE_HIT_count' for requested stat 'MLC_PREF_UNIQUE_HIT'.
+
+Markdown table for MLC_PREF_UNIQUE_HIT:
+| Workload | l2 (MLC_PREF_UNIQUE_HIT) | l4 (MLC_PREF_UNIQUE_HIT) | gs2 (MLC_PREF_UNIQUE_HIT) | cs2 (MLC_PREF_UNIQUE_HIT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 578.0869 | 879.5152 | 500.0083 | 592.1511 | 52.14% | -13.51% | 2.43% |
+| spec2017/rate_int_v2/mcf_r | 971.4731 | 1043.6117 | 968.7941 | 1000.5468 | 7.43% | -0.28% | 2.99% |
+| spec2017/rate_int_v2/omnetpp_r | 1130.8311 | 1131.9878 | 1178.1761 | 1160.3469 | 0.1% | 4.19% | 2.61% |
+| spec2017/rate_int_v2/perlbench_r_3 | 1609.1951 | 1614.2483 | 1608.6935 | 1606.6981 | 0.31% | -0.03% | -0.16% |
+| spec2017/rate_int_v2/xalancbmk_r | 1569.2091 | 1458.3665 | 1645.4153 | 1489.577 | -7.06% | 4.86% | -5.07% |
+| spec2017/rate_int_v2/xz_r | 195.9906 | 189.7849 | 225.1904 | 198.7023 | -3.17% | 14.9% | 1.38% |
+| Avg | 1009.131 | 1052.9191 | 1021.0463 | 1008.0037 | 4.34% | 1.18% | -0.11% |
+Plotting 'MLC_PREF_UNIQUE_HIT' → MLC_PREF_UNIQUE_HIT_absolute.png, MLC_PREF_UNIQUE_HIT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_UNIQUE_HIT_count': 578.0868914214684, 'l2 spec2017/rate_int_v2/mcf_r MLC_PREF_UNIQUE_HIT_count': 971.4730611651198, 'l2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_UNIQUE_HIT_count': 1130.8311209530507, 'l2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_UNIQUE_HIT_count': 1609.1950527719505, 'l2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_UNIQUE_HIT_count': 1569.209101742193, 'l2 spec2017/rate_int_v2/xz_r MLC_PREF_UNIQUE_HIT_count': 195.99063898000003, 'l4 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_UNIQUE_HIT_count': 879.5152258012105, 'l4 spec2017/rate_int_v2/mcf_r MLC_PREF_UNIQUE_HIT_count': 1043.6116629476796, 'l4 spec2017/rate_int_v2/omnetpp_r MLC_PREF_UNIQUE_HIT_count': 1131.9878118277954, 'l4 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_UNIQUE_HIT_count': 1614.2483331024832, 'l4 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_UNIQUE_HIT_count': 1458.3665203523192, 'l4 spec2017/rate_int_v2/xz_r MLC_PREF_UNIQUE_HIT_count': 189.78488757, 'gs2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_UNIQUE_HIT_count': 500.00834780505994, 'gs2 spec2017/rate_int_v2/mcf_r MLC_PREF_UNIQUE_HIT_count': 968.7941429664487, 'gs2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_UNIQUE_HIT_count': 1178.1761414704015, 'gs2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_UNIQUE_HIT_count': 1608.693489296935, 'gs2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_UNIQUE_HIT_count': 1645.4153122178802, 'gs2 spec2017/rate_int_v2/xz_r MLC_PREF_UNIQUE_HIT_count': 225.19042228, 'cs2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_UNIQUE_HIT_count': 592.1510572675406, 'cs2 spec2017/rate_int_v2/mcf_r MLC_PREF_UNIQUE_HIT_count': 1000.5468407345004, 'cs2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_UNIQUE_HIT_count': 1160.346940336981, 'cs2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_UNIQUE_HIT_count': 1606.6980784469808, 'cs2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_UNIQUE_HIT_count': 1489.5769812368867, 'cs2 spec2017/rate_int_v2/xz_r MLC_PREF_UNIQUE_HIT_count': 198.70229284}/path/to/CSE220-project/scarab-infra/scarab_stats/scarab_stats.py:1759: RuntimeWarning: More than 20 figures have been opened. Figures created through the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly closed and may consume too much memory. (To control this warning, see the rcParam `figure.max_open_warning`). Consider using `matplotlib.pyplot.close()`.
+  fig, ax = plt.subplots(figsize=(6+len(benchmarks_to_plot)*((bar_spacing+bar_width)*len(configs)), 5))
+
+Using 'MLC_PREF_LATE_count' for requested stat 'MLC_PREF_LATE'.
+
+Markdown table for MLC_PREF_LATE:
+| Workload | l2 (MLC_PREF_LATE) | l4 (MLC_PREF_LATE) | gs2 (MLC_PREF_LATE) | cs2 (MLC_PREF_LATE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 189.4658 | 390.6115 | 231.1515 | 251.0186 | 106.16% | 22% | 32.49% |
+| spec2017/rate_int_v2/mcf_r | 519.216 | 464.9032 | 552.403 | 491.1704 | -10.46% | 6.39% | -5.4% |
+| spec2017/rate_int_v2/omnetpp_r | 339.4438 | 367.6005 | 370.4068 | 372.3328 | 8.29% | 9.12% | 9.69% |
+| spec2017/rate_int_v2/perlbench_r_3 | 12.5756 | 12.8901 | 11.948 | 12.6197 | 2.5% | -4.99% | 0.35% |
+| spec2017/rate_int_v2/xalancbmk_r | 2820.3423 | 2335.1889 | 2907.4332 | 2588.1764 | -17.2% | 3.09% | -8.23% |
+| spec2017/rate_int_v2/xz_r | 102.2582 | 105.6836 | 108.6447 | 106.3483 | 3.35% | 6.25% | 4% |
+| Avg | 663.8836 | 612.813 | 696.9979 | 636.9444 | -7.69% | 4.99% | -4.06% |
+Plotting 'MLC_PREF_LATE' → MLC_PREF_LATE_absolute.png, MLC_PREF_LATE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_LATE_count': 189.46575139224504, 'l2 spec2017/rate_int_v2/mcf_r MLC_PREF_LATE_count': 519.2160149229795, 'l2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_LATE_count': 339.443776460195, 'l2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_LATE_count': 12.575590635755907, 'l2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_LATE_count': 2820.342277362815, 'l2 spec2017/rate_int_v2/xz_r MLC_PREF_LATE_count': 102.25815022, 'l4 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_LATE_count': 390.61147676328153, 'l4 spec2017/rate_int_v2/mcf_r MLC_PREF_LATE_count': 464.90319562206105, 'l4 spec2017/rate_int_v2/omnetpp_r MLC_PREF_LATE_count': 367.6004673349398, 'l4 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_LATE_count': 12.890071468900715, 'l4 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_LATE_count': 2335.1888748165525, 'l4 spec2017/rate_int_v2/xz_r MLC_PREF_LATE_count': 105.6836338, 'gs2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_LATE_count': 231.15145970056946, 'gs2 spec2017/rate_int_v2/mcf_r MLC_PREF_LATE_count': 552.4030296620368, 'gs2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_LATE_count': 370.40679508851207, 'gs2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_LATE_count': 11.94801605948016, 'gs2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_LATE_count': 2907.433217933868, 'gs2 spec2017/rate_int_v2/xz_r MLC_PREF_LATE_count': 108.64473792, 'cs2 spec2017/rate_int_v2/gcc_r_3 MLC_PREF_LATE_count': 251.01860136783858, 'cs2 spec2017/rate_int_v2/mcf_r MLC_PREF_LATE_count': 491.1703572047893, 'cs2 spec2017/rate_int_v2/omnetpp_r MLC_PREF_LATE_count': 372.33283234514624, 'cs2 spec2017/rate_int_v2/perlbench_r_3 MLC_PREF_LATE_count': 12.619723846197239, 'cs2 spec2017/rate_int_v2/xalancbmk_r MLC_PREF_LATE_count': 2588.1764381867188, 'cs2 spec2017/rate_int_v2/xz_r MLC_PREF_LATE_count': 106.34829749}
+Using 'PREF_DL0REQ_QUEUE_SENTREQ_count' for requested stat 'PREF_DL0REQ_QUEUE_SENTREQ'.
+
+Markdown table for PREF_DL0REQ_QUEUE_SENTREQ:
+| Workload | l2 (PREF_DL0REQ_QUEUE_SENTREQ) | l4 (PREF_DL0REQ_QUEUE_SENTREQ) | gs2 (PREF_DL0REQ_QUEUE_SENTREQ) | cs2 (PREF_DL0REQ_QUEUE_SENTREQ) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 228640.325 | 228809.2891 | 229057.5028 | 227749.8658 | 0.07% | 0.18% | -0.39% |
+| spec2017/rate_int_v2/mcf_r | 760748.6089 | 759344.5835 | 761363.3655 | 766666.0195 | -0.18% | 0.08% | 0.78% |
+| spec2017/rate_int_v2/omnetpp_r | 225395.314 | 223806.4545 | 224924.6537 | 223683.3965 | -0.7% | -0.21% | -0.76% |
+| spec2017/rate_int_v2/perlbench_r_3 | 34634.1908 | 34672.8247 | 34611.7541 | 34623.3671 | 0.11% | -0.06% | -0.03% |
+| spec2017/rate_int_v2/xalancbmk_r | 462552.9885 | 466648.7863 | 460215.6056 | 461489.1994 | 0.89% | -0.51% | -0.23% |
+| spec2017/rate_int_v2/xz_r | 107377.7962 | 107220.7073 | 106344.6036 | 107360.3387 | -0.15% | -0.96% | -0.02% |
+| Avg | 303224.8706 | 303417.1075 | 302752.9142 | 303595.3645 | 0.06% | -0.16% | 0.12% |
+Plotting 'PREF_DL0REQ_QUEUE_SENTREQ' → PREF_DL0REQ_QUEUE_SENTREQ_absolute.png, PREF_DL0REQ_QUEUE_SENTREQ_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 228640.32496113767, 'l2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_SENTREQ_count': 760748.6089119448, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_SENTREQ_count': 225395.31403957235, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 34634.1907561019, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_SENTREQ_count': 462552.98847716406, 'l2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_SENTREQ_count': 107377.79622916, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 228809.28914528035, 'l4 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_SENTREQ_count': 759344.5834939323, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_SENTREQ_count': 223806.45445023628, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 34672.824658358244, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_SENTREQ_count': 466648.7862529515, 'l4 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_SENTREQ_count': 107220.70726921, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 229057.50275300886, 'gs2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_SENTREQ_count': 761363.3655437103, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_SENTREQ_count': 224924.6537174859, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 34611.75408704754, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_SENTREQ_count': 460215.60558686545, 'gs2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_SENTREQ_count': 106344.60363863001, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 227749.86577165034, 'cs2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_SENTREQ_count': 766666.0195205348, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_SENTREQ_count': 223683.39651530437, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_SENTREQ_count': 34623.367130023675, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_SENTREQ_count': 461489.19944226474, 'cs2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_SENTREQ_count': 107360.33868951}
+Using 'PREF_UMLC_REQ_QUEUE_SENTREQ_count' for requested stat 'PREF_UMLC_REQ_QUEUE_SENTREQ'.
+
+Markdown table for PREF_UMLC_REQ_QUEUE_SENTREQ:
+| Workload | l2 (PREF_UMLC_REQ_QUEUE_SENTREQ) | l4 (PREF_UMLC_REQ_QUEUE_SENTREQ) | gs2 (PREF_UMLC_REQ_QUEUE_SENTREQ) | cs2 (PREF_UMLC_REQ_QUEUE_SENTREQ) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 2027.0059 | 2927.2319 | 1885.0026 | 2111.5239 | 44.41% | -7.01% | 4.17% |
+| spec2017/rate_int_v2/mcf_r | 4105.0641 | 3703.8429 | 5163.8296 | 4392.8697 | -9.77% | 25.79% | 7.01% |
+| spec2017/rate_int_v2/omnetpp_r | 7732.932 | 7662.8298 | 7814.5709 | 7758.2312 | -0.91% | 1.06% | 0.33% |
+| spec2017/rate_int_v2/perlbench_r_3 | 3099.701 | 3115.8636 | 3094.5099 | 3098.6216 | 0.52% | -0.17% | -0.03% |
+| spec2017/rate_int_v2/xalancbmk_r | 10655.9536 | 10075.428 | 10930.9128 | 10488.2415 | -5.45% | 2.58% | -1.57% |
+| spec2017/rate_int_v2/xz_r | 511.4631 | 547.6504 | 721.2497 | 532.8961 | 7.08% | 41.02% | 4.19% |
+| Avg | 4688.6866 | 4672.1411 | 4935.0126 | 4730.3973 | -0.35% | 5.25% | 0.89% |
+Plotting 'PREF_UMLC_REQ_QUEUE_SENTREQ' → PREF_UMLC_REQ_QUEUE_SENTREQ_absolute.png, PREF_UMLC_REQ_QUEUE_SENTREQ_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 2027.0059171251605, 'l2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 4105.0641372507, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 7732.93196117124, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 3099.7010258670102, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 10655.953559585316, 'l2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 511.46305966, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 2927.231883343934, 'l4 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 3703.8428503222594, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 7662.829782444203, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 3115.863641038636, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 10075.428000857912, 'l4 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 547.65040581, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 1885.0026098693215, 'gs2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 5163.829648572644, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 7814.570912842423, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 3094.5099321750995, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 10930.91278409073, 'gs2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 721.24972036, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 2111.523869144549, 'cs2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 4392.869744935885, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 7758.231234928893, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_SENTREQ_count': 3098.6215693862155, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 10488.241499855081, 'cs2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_SENTREQ_count': 532.89612004}
+Using 'PREF_UL1REQ_QUEUE_SENTREQ_count' for requested stat 'PREF_UL1REQ_QUEUE_SENTREQ'.
+
+Markdown table for PREF_UL1REQ_QUEUE_SENTREQ:
+| Workload | l2 (PREF_UL1REQ_QUEUE_SENTREQ) | l4 (PREF_UL1REQ_QUEUE_SENTREQ) | gs2 (PREF_UL1REQ_QUEUE_SENTREQ) | cs2 (PREF_UL1REQ_QUEUE_SENTREQ) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 20831.5097 | 9868.3491 | 24661.9696 | 25724.0668 | -52.63% | 18.39% | 23.49% |
+| spec2017/rate_int_v2/mcf_r | 103019.9658 | 90163.806 | 107685.7591 | 114760.9975 | -12.48% | 4.53% | 11.4% |
+| spec2017/rate_int_v2/omnetpp_r | 15240.7484 | 15115.6973 | 15165.8452 | 15222.1956 | -0.82% | -0.49% | -0.12% |
+| spec2017/rate_int_v2/perlbench_r_3 | 1981.5156 | 1980.9777 | 1979.586 | 1981.6508 | -0.03% | -0.1% | 0.01% |
+| spec2017/rate_int_v2/xalancbmk_r | 53537.7411 | 50969.803 | 53720.9531 | 52756.7359 | -4.8% | 0.34% | -1.46% |
+| spec2017/rate_int_v2/xz_r | 581.4342 | 577.8246 | 627.9942 | 572.5811 | -0.62% | 8.01% | -1.52% |
+| Avg | 32532.1525 | 28112.7429 | 33973.6845 | 35169.7046 | -13.58% | 4.43% | 8.11% |
+Plotting 'PREF_UL1REQ_QUEUE_SENTREQ' → PREF_UL1REQ_QUEUE_SENTREQ_absolute.png, PREF_UL1REQ_QUEUE_SENTREQ_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 20831.509714569085, 'l2 spec2017/rate_int_v2/mcf_r PREF_UL1REQ_QUEUE_SENTREQ_count': 103019.96578092608, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_UL1REQ_QUEUE_SENTREQ_count': 15240.748392821672, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 1981.515611665156, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_UL1REQ_QUEUE_SENTREQ_count': 53537.741116016645, 'l2 spec2017/rate_int_v2/xz_r PREF_UL1REQ_QUEUE_SENTREQ_count': 581.43416466, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 9868.349127221541, 'l4 spec2017/rate_int_v2/mcf_r PREF_UL1REQ_QUEUE_SENTREQ_count': 90163.80599294875, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_UL1REQ_QUEUE_SENTREQ_count': 15115.697303458153, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 1980.977690599777, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_UL1REQ_QUEUE_SENTREQ_count': 50969.80296242636, 'l4 spec2017/rate_int_v2/xz_r PREF_UL1REQ_QUEUE_SENTREQ_count': 577.82460199, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 24661.969627636634, 'gs2 spec2017/rate_int_v2/mcf_r PREF_UL1REQ_QUEUE_SENTREQ_count': 107685.75911220662, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_UL1REQ_QUEUE_SENTREQ_count': 15165.845228944887, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 1979.5859805458597, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_UL1REQ_QUEUE_SENTREQ_count': 53720.9530917761, 'gs2 spec2017/rate_int_v2/xz_r PREF_UL1REQ_QUEUE_SENTREQ_count': 627.99424021, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 25724.066848521757, 'cs2 spec2017/rate_int_v2/mcf_r PREF_UL1REQ_QUEUE_SENTREQ_count': 114760.99747011418, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_UL1REQ_QUEUE_SENTREQ_count': 15222.195592066058, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UL1REQ_QUEUE_SENTREQ_count': 1981.6507854765077, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_UL1REQ_QUEUE_SENTREQ_count': 52756.73590138738, 'cs2 spec2017/rate_int_v2/xz_r PREF_UL1REQ_QUEUE_SENTREQ_count': 572.58105476}
+Using 'PREF_DL0REQ_QUEUE_FULL_count' for requested stat 'PREF_DL0REQ_QUEUE_FULL'.
+
+Markdown table for PREF_DL0REQ_QUEUE_FULL:
+| Workload | l2 (PREF_DL0REQ_QUEUE_FULL) | l4 (PREF_DL0REQ_QUEUE_FULL) | gs2 (PREF_DL0REQ_QUEUE_FULL) | cs2 (PREF_DL0REQ_QUEUE_FULL) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 783.6454 | 718.697 | 582.8892 | 622.2138 | -8.29% | -25.62% | -20.6% |
+| spec2017/rate_int_v2/mcf_r | 16307.2392 | 19912.017 | 13887.2285 | 13017.2789 | 22.11% | -14.84% | -20.17% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 2.0234 | 0.8244 | 1.7237 | 0.8244 | -59.26% | -14.81% | -59.26% |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 2848.818 | 3438.5897 | 2411.9736 | 2273.3862 | 20.7% | -15.33% | -20.2% |
+Plotting 'PREF_DL0REQ_QUEUE_FULL' → PREF_DL0REQ_QUEUE_FULL_absolute.png, PREF_DL0REQ_QUEUE_FULL_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_FULL_count': 783.6453878375216, 'l2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_FULL_count': 16307.239217615665, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_FULL_count': 2.0234459002344587, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_FULL_count': 718.6969843277968, 'l4 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_FULL_count': 19912.017035065634, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_FULL_count': 0.8243668482436683, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_FULL_count': 582.8891758989789, 'gs2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_FULL_count': 13887.22851681042, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_FULL_count': 1.723676137236761, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_QUEUE_FULL_count': 622.2138214205627, 'cs2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_QUEUE_FULL_count': 13017.27894377793, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_QUEUE_FULL_count': 0.8243668482436683, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_QUEUE_FULL_count': 0.0}
+Failed to generate plots for 'PREF_DL0REQ_QUEUE_FULL_count': float division by zero
+Using 'PREF_UMLC_REQ_QUEUE_FULL_count' for requested stat 'PREF_UMLC_REQ_QUEUE_FULL'.
+
+Markdown table for PREF_UMLC_REQ_QUEUE_FULL:
+| Workload | l2 (PREF_UMLC_REQ_QUEUE_FULL) | l4 (PREF_UMLC_REQ_QUEUE_FULL) | gs2 (PREF_UMLC_REQ_QUEUE_FULL) | cs2 (PREF_UMLC_REQ_QUEUE_FULL) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 18.4396 | 23.863 | 31.0942 | 13.0162 | 29.41% | 68.63% | -29.41% |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 3.0733 | 3.9772 | 5.1824 | 2.1694 | 29.41% | 68.63% | -29.41% |
+Plotting 'PREF_UMLC_REQ_QUEUE_FULL' → PREF_UMLC_REQ_QUEUE_FULL_absolute.png, PREF_UMLC_REQ_QUEUE_FULL_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 18.439606208219036, 'l2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 23.863019798871694, 'l4 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 31.094237919741904, 'gs2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 13.016192617566377, 'cs2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_QUEUE_FULL_count': 0.0}
+Failed to generate plots for 'PREF_UMLC_REQ_QUEUE_FULL_count': float division by zero
+Using 'PREF_DL0REQ_SEND_QUEUE_STALL_count' for requested stat 'PREF_DL0REQ_SEND_QUEUE_STALL'.
+
+Markdown table for PREF_DL0REQ_SEND_QUEUE_STALL:
+| Workload | l2 (PREF_DL0REQ_SEND_QUEUE_STALL) | l4 (PREF_DL0REQ_SEND_QUEUE_STALL) | gs2 (PREF_DL0REQ_SEND_QUEUE_STALL) | cs2 (PREF_DL0REQ_SEND_QUEUE_STALL) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 1280.1781 | 1242.6897 | 502.393 | 392.4556 | -2.93% | -60.76% | -69.34% |
+| spec2017/rate_int_v2/mcf_r | 1244150.1774 | 1347206.6022 | 1226071.9635 | 1131629.8136 | 8.28% | -1.45% | -9.04% |
+| spec2017/rate_int_v2/omnetpp_r | 620.7495 | 0 | 43.8521 | 3.4472 | -100% | -92.94% | -99.44% |
+| spec2017/rate_int_v2/perlbench_r_3 | 33.1246 | 62.8767 | 81.5374 | 29.6023 | 89.82% | 146.15% | -10.63% |
+| spec2017/rate_int_v2/xalancbmk_r | 1848.695 | 1233.0463 | 1461.9551 | 1640.6815 | -33.3% | -20.92% | -11.25% |
+| spec2017/rate_int_v2/xz_r | 4.8645 | 21.7031 | 10.8515 | 0 | 346.15% | 123.08% | -100% |
+| Avg | 207989.6315 | 224961.153 | 204695.4254 | 188949.3334 | 8.16% | -1.58% | -9.15% |
+Plotting 'PREF_DL0REQ_SEND_QUEUE_STALL' → PREF_DL0REQ_SEND_QUEUE_STALL_absolute.png, PREF_DL0REQ_SEND_QUEUE_STALL_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 1280.1780924776774, 'l2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1244150.1774181079, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 620.749478931164, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 33.124558811245585, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1848.6950176262785, 'l2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 4.86448781, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 1242.6897134380054, 'l4 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1347206.602161351, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 62.87670778876707, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1233.0463194987237, 'l4 spec2017/rate_int_v2/xz_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 21.70309946, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 502.3930395460138, 'gs2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1226071.9635060618, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 43.85207451326835, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 81.53737553537374, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1461.9551349671196, 'gs2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 10.85154973, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 392.455597511806, 'cs2 spec2017/rate_int_v2/mcf_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1131629.8135897957, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 3.447199244386469, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_DL0REQ_SEND_QUEUE_STALL_count': 29.602264096022637, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 1640.6815136231573, 'cs2 spec2017/rate_int_v2/xz_r PREF_DL0REQ_SEND_QUEUE_STALL_count': 0.0}
+Using 'PREF_UMLC_REQ_SEND_QUEUE_STALL_count' for requested stat 'PREF_UMLC_REQ_SEND_QUEUE_STALL'.
+
+Markdown table for PREF_UMLC_REQ_SEND_QUEUE_STALL:
+| Workload | l2 (PREF_UMLC_REQ_SEND_QUEUE_STALL) | l4 (PREF_UMLC_REQ_SEND_QUEUE_STALL) | gs2 (PREF_UMLC_REQ_SEND_QUEUE_STALL) | cs2 (PREF_UMLC_REQ_SEND_QUEUE_STALL) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 671.0153 | 578.5193 | 602.6472 | 720.5967 | -13.78% | -10.19% | 7.39% |
+| spec2017/rate_int_v2/mcf_r | 15656.723 | 20716.3801 | 21448.7403 | 15518.9452 | 32.32% | 36.99% | -0.88% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 19.5864 | 22.7202 | 0 | inf | inf | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 35.9724 | 35.0731 | 90.6054 | 34.8482 | -2.5% | 151.88% | -3.13% |
+| spec2017/rate_int_v2/xalancbmk_r | 60.059 | 84.1667 | 95.6052 | 120.5118 | 40.14% | 59.19% | 100.66% |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 2737.2949 | 3572.2876 | 3710.0531 | 2732.4837 | 30.5% | 35.54% | -0.18% |
+Plotting 'PREF_UMLC_REQ_SEND_QUEUE_STALL' → PREF_UMLC_REQ_SEND_QUEUE_STALL_absolute.png, PREF_UMLC_REQ_SEND_QUEUE_STALL_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 671.0152960613, 'l2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 15656.722961417521, 'l2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 35.97237155972371, 'l2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 60.05897616037362, 'l2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 578.519272256056, 'l4 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 20716.380075192643, 'l4 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 19.586359343104938, 'l4 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 35.07306227073062, 'l4 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 84.16671945016171, 'l4 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 602.6472017101016, 'gs2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 21448.74026998814, 'gs2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 22.720176838001727, 'gs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 90.6054108660541, 'gs2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 95.60524694528164, 'gs2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 720.5967173199637, 'cs2 spec2017/rate_int_v2/mcf_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 15518.945244985754, 'cs2 spec2017/rate_int_v2/omnetpp_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 34.84823494848234, 'cs2 spec2017/rate_int_v2/xalancbmk_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 120.51177995976744, 'cs2 spec2017/rate_int_v2/xz_r PREF_UMLC_REQ_SEND_QUEUE_STALL_count': 0.0}
+Failed to generate plots for 'PREF_UMLC_REQ_SEND_QUEUE_STALL_count': float division by zero
+Using 'IPCP_ISSUE_GS_count' for requested stat 'IPCP_ISSUE_GS'.
+
+Markdown table for IPCP_ISSUE_GS:
+| Workload | l2 (IPCP_ISSUE_GS) | l4 (IPCP_ISSUE_GS) | gs2 (IPCP_ISSUE_GS) | cs2 (IPCP_ISSUE_GS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 174659.5177 | 172466.1607 | 175184.2735 | 173612.7621 | -1.26% | 0.3% | -0.6% |
+| spec2017/rate_int_v2/mcf_r | 155758.6849 | 158858.6719 | 156632.6338 | 150614.8663 | 1.99% | 0.56% | -3.3% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 1679.7084 | 1650.8622 | 1723.7407 | 1717.7184 | -1.72% | 2.62% | 2.26% |
+| spec2017/rate_int_v2/xalancbmk_r | 50963.8322 | 52587.7372 | 51552.5629 | 51172.7237 | 3.19% | 1.16% | 0.41% |
+| spec2017/rate_int_v2/xz_r | 7188.0682 | 7158.7648 | 7171.8523 | 7409.5327 | -0.41% | -0.23% | 3.08% |
+| Avg | 65041.6352 | 65453.6995 | 65377.5105 | 64087.9339 | 0.63% | 0.52% | -1.47% |
+Plotting 'IPCP_ISSUE_GS' → IPCP_ISSUE_GS_absolute.png, IPCP_ISSUE_GS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_GS_count': 174659.51765073068, 'l2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_GS_count': 155758.68491926842, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_GS_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_GS_count': 1679.708398247084, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_GS_count': 50963.83217385807, 'l2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_GS_count': 7188.06816679, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_GS_count': 172466.16066461292, 'l4 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_GS_count': 158858.67187179363, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_GS_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_GS_count': 1650.8621611786218, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_GS_count': 52587.73723589148, 'l4 spec2017/rate_int_v2/xz_r IPCP_ISSUE_GS_count': 7158.76478835, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_GS_count': 175184.2735372092, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_GS_count': 156632.63380278816, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_GS_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_GS_count': 1723.740687987407, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_GS_count': 51552.562871357215, 'gs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_GS_count': 7171.852293110001, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_GS_count': 173612.76214183163, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_GS_count': 150614.86634538346, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_GS_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_GS_count': 1717.7183527271834, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_GS_count': 51172.72373783385, 'cs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_GS_count': 7409.53273718}
+Failed to generate plots for 'IPCP_ISSUE_GS_count': float division by zero
+Using 'IPCP_ISSUE_CS_count' for requested stat 'IPCP_ISSUE_CS'.
+
+Markdown table for IPCP_ISSUE_CS:
+| Workload | l2 (IPCP_ISSUE_CS) | l4 (IPCP_ISSUE_CS) | gs2 (IPCP_ISSUE_CS) | cs2 (IPCP_ISSUE_CS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 72610.5054 | 69007.3384 | 76554.6844 | 74120.3924 | -4.96% | 5.43% | 2.08% |
+| spec2017/rate_int_v2/mcf_r | 65348.0881 | 64867.7615 | 60743.9804 | 72029.5611 | -0.74% | -7.05% | 10.22% |
+| spec2017/rate_int_v2/omnetpp_r | 1310.7148 | 1660.3294 | 1470.1533 | 1314.9314 | 26.67% | 12.16% | 0.32% |
+| spec2017/rate_int_v2/perlbench_r_3 | 1686.0326 | 1661.7409 | 1743.7274 | 1744.9322 | -1.44% | 3.42% | 3.49% |
+| spec2017/rate_int_v2/xalancbmk_r | 23194.421 | 24564.6938 | 22095.3352 | 23755.8827 | 5.91% | -4.74% | 2.42% |
+| spec2017/rate_int_v2/xz_r | 8801.7758 | 7849.3261 | 6987.2859 | 8619.9669 | -10.82% | -20.62% | -2.07% |
+| Avg | 28825.2563 | 28268.5317 | 28265.8611 | 30264.2778 | -1.93% | -1.94% | 4.99% |
+Plotting 'IPCP_ISSUE_CS' → IPCP_ISSUE_CS_absolute.png, IPCP_ISSUE_CS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CS_count': 72610.50535174282, 'l2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CS_count': 65348.08812368694, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CS_count': 1310.7148342341802, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CS_count': 1686.0326488903265, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CS_count': 23194.420951741224, 'l2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CS_count': 8801.77576085, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CS_count': 69007.33840957911, 'l4 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CS_count': 64867.76148943573, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CS_count': 1660.329409560955, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CS_count': 1661.7409240074094, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CS_count': 24564.69376288463, 'l4 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CS_count': 7849.32613895, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CS_count': 76554.68442145342, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CS_count': 60743.98043151909, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CS_count': 1470.1532680905534, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CS_count': 1743.7273733672737, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CS_count': 22095.335188682973, 'gs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CS_count': 6987.28593451, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CS_count': 74120.3924124805, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CS_count': 72029.56108318227, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CS_count': 1314.9313798604558, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CS_count': 1744.9322313693224, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CS_count': 23755.882746701714, 'cs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CS_count': 8619.96690356}
+Using 'IPCP_ISSUE_CPLX_count' for requested stat 'IPCP_ISSUE_CPLX'.
+
+Markdown table for IPCP_ISSUE_CPLX:
+| Workload | l2 (IPCP_ISSUE_CPLX) | l4 (IPCP_ISSUE_CPLX) | gs2 (IPCP_ISSUE_CPLX) | cs2 (IPCP_ISSUE_CPLX) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 35233.8592 | 36731.6641 | 34029.3256 | 35158.1854 | 4.25% | -3.42% | -0.21% |
+| spec2017/rate_int_v2/mcf_r | 188057.851 | 187412.8242 | 189994.3317 | 185568.2307 | -0.34% | 1.03% | -1.32% |
+| spec2017/rate_int_v2/omnetpp_r | 35062.3378 | 33791.4636 | 34506.5036 | 34776.456 | -3.62% | -1.59% | -0.82% |
+| spec2017/rate_int_v2/perlbench_r_3 | 6954.135 | 6984.777 | 6941.2884 | 6899.7516 | 0.44% | -0.18% | -0.78% |
+| spec2017/rate_int_v2/xalancbmk_r | 105594.3807 | 105510.2604 | 103987.6672 | 103562.5275 | -0.08% | -1.52% | -1.92% |
+| spec2017/rate_int_v2/xz_r | 21696.1981 | 21957.0443 | 21150.6945 | 21742.3686 | 1.2% | -2.51% | 0.21% |
+| Avg | 65433.127 | 65398.0056 | 65101.6352 | 64617.9199 | -0.05% | -0.51% | -1.25% |
+Plotting 'IPCP_ISSUE_CPLX' → IPCP_ISSUE_CPLX_absolute.png, IPCP_ISSUE_CPLX_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CPLX_count': 35233.85923691378, 'l2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CPLX_count': 188057.85100472387, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CPLX_count': 35062.3377580939, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CPLX_count': 6954.13497617135, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CPLX_count': 105594.38068721567, 'l2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CPLX_count': 21696.19810658, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CPLX_count': 36731.66413301498, 'l4 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CPLX_count': 187412.82415402745, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CPLX_count': 33791.46364391092, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CPLX_count': 6984.77701805777, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CPLX_count': 105510.26042173491, 'l4 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CPLX_count': 21957.04425876, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CPLX_count': 34029.32561700408, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CPLX_count': 189994.33171131177, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CPLX_count': 34506.50363121173, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CPLX_count': 6941.288403132884, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CPLX_count': 103987.66715701816, 'gs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CPLX_count': 21150.69449897, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_CPLX_count': 35158.18539696853, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_CPLX_count': 185568.23067475774, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_CPLX_count': 34776.455964632405, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_CPLX_count': 6899.751557597516, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_CPLX_count': 103562.52746299475, 'cs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_CPLX_count': 21742.3686242}
+Using 'IPCP_ISSUE_NL_count' for requested stat 'IPCP_ISSUE_NL'.
+
+Markdown table for IPCP_ISSUE_NL:
+| Workload | l2 (IPCP_ISSUE_NL) | l4 (IPCP_ISSUE_NL) | gs2 (IPCP_ISSUE_NL) | cs2 (IPCP_ISSUE_NL) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 32319.6442 | 32780.711 | 32012.2463 | 32280.2182 | 1.43% | -0.95% | -0.12% |
+| spec2017/rate_int_v2/mcf_r | 30092.4718 | 32019.8876 | 30434.5947 | 33948.542 | 6.4% | 1.14% | 12.81% |
+| spec2017/rate_int_v2/omnetpp_r | 114356.4205 | 112177.9418 | 114204.2409 | 112348.5014 | -1.9% | -0.13% | -1.76% |
+| spec2017/rate_int_v2/perlbench_r_3 | 16289.6221 | 16248.7099 | 16277.0248 | 16376.5639 | -0.25% | -0.08% | 0.53% |
+| spec2017/rate_int_v2/xalancbmk_r | 133396.395 | 133654.2362 | 133167.3587 | 133513.4459 | 0.19% | -0.17% | 0.09% |
+| spec2017/rate_int_v2/xz_r | 831.1531 | 833.287 | 831.8199 | 827.4187 | 0.26% | 0.08% | -0.45% |
+| Avg | 54547.6178 | 54619.1289 | 54487.8809 | 54882.4484 | 0.13% | -0.11% | 0.61% |
+Plotting 'IPCP_ISSUE_NL' → IPCP_ISSUE_NL_absolute.png, IPCP_ISSUE_NL_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_NL_count': 32319.644188871694, 'l2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_NL_count': 30092.471822144635, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_NL_count': 114356.4204747937, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_NL_count': 16289.622125756221, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_NL_count': 133396.3950430622, 'l2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_NL_count': 831.15309385, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_NL_count': 32780.710968875544, 'l4 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_NL_count': 32019.887648049982, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_NL_count': 112177.94180123718, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_NL_count': 16248.709878067099, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_NL_count': 133654.23619851476, 'l4 spec2017/rate_int_v2/xz_r IPCP_ISSUE_NL_count': 833.2870050500001, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_NL_count': 32012.246323443145, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_NL_count': 30434.594746688665, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_NL_count': 114204.24091053913, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_NL_count': 16277.024765510247, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_NL_count': 133167.35867050383, 'gs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_NL_count': 831.8199411, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ISSUE_NL_count': 32280.218161220724, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_ISSUE_NL_count': 33948.54200351347, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_ISSUE_NL_count': 112348.50144756117, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ISSUE_NL_count': 16376.56393698564, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ISSUE_NL_count': 133513.44586157906, 'cs2 spec2017/rate_int_v2/xz_r IPCP_ISSUE_NL_count': 827.41874925}
+Using 'IPCP_USEFUL_GS_count' for requested stat 'IPCP_USEFUL_GS'.
+
+Markdown table for IPCP_USEFUL_GS:
+| Workload | l2 (IPCP_USEFUL_GS) | l4 (IPCP_USEFUL_GS) | gs2 (IPCP_USEFUL_GS) | cs2 (IPCP_USEFUL_GS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 63570.9444 | 62710.8692 | 63966.0454 | 63630.7024 | -1.35% | 0.62% | 0.09% |
+| spec2017/rate_int_v2/mcf_r | 110667.5647 | 112928.9161 | 111386.417 | 107223.8395 | 2.04% | 0.65% | -3.11% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 469.8573 | 444.866 | 477.807 | 474.4654 | -5.32% | 1.69% | 0.98% |
+| spec2017/rate_int_v2/xalancbmk_r | 32562.0395 | 33812.4495 | 32760.975 | 33150.4743 | 3.84% | 0.61% | 1.81% |
+| spec2017/rate_int_v2/xz_r | 2796.7221 | 2731.8425 | 2795.0039 | 2879.4002 | -2.32% | -0.06% | 2.96% |
+| Avg | 35011.188 | 35438.1572 | 35231.0414 | 34559.8136 | 1.22% | 0.63% | -1.29% |
+Plotting 'IPCP_USEFUL_GS' → IPCP_USEFUL_GS_absolute.png, IPCP_USEFUL_GS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_GS_count': 63570.944442677894, 'l2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_GS_count': 110667.56469494675, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_GS_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_GS_count': 469.8572513785725, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_GS_count': 32562.03946005029, 'l2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_GS_count': 2796.72206428, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_GS_count': 62710.86922736977, 'l4 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_GS_count': 112928.91607660468, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_GS_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_GS_count': 444.8659806486598, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_GS_count': 33812.44950740814, 'l4 spec2017/rate_int_v2/xz_r IPCP_USEFUL_GS_count': 2731.84247909, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_GS_count': 63966.0454116531, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_GS_count': 111386.41700806374, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_GS_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_GS_count': 477.8069917080699, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_GS_count': 32760.97498172437, 'gs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_GS_count': 2795.00392482, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_GS_count': 63630.7023534072, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_GS_count': 107223.83954231827, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_GS_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_GS_count': 474.465391104654, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_GS_count': 33150.4742963545, 'cs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_GS_count': 2879.4002001}
+Failed to generate plots for 'IPCP_USEFUL_GS_count': float division by zero
+Using 'IPCP_USEFUL_CS_count' for requested stat 'IPCP_USEFUL_CS'.
+
+Markdown table for IPCP_USEFUL_CS:
+| Workload | l2 (IPCP_USEFUL_CS) | l4 (IPCP_USEFUL_CS) | gs2 (IPCP_USEFUL_CS) | cs2 (IPCP_USEFUL_CS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 27491.1288 | 25472.3919 | 29553.5821 | 27748.6345 | -7.34% | 7.5% | 0.94% |
+| spec2017/rate_int_v2/mcf_r | 39867.4248 | 37762.127 | 37278.5687 | 44928.2199 | -5.28% | -6.49% | 12.69% |
+| spec2017/rate_int_v2/omnetpp_r | 274.1392 | 240.0934 | 469.4983 | 268.236 | -12.42% | 71.26% | -2.15% |
+| spec2017/rate_int_v2/perlbench_r_3 | 755.5282 | 693.8557 | 841.2799 | 764.6536 | -8.16% | 11.35% | 1.21% |
+| spec2017/rate_int_v2/xalancbmk_r | 8567.4098 | 9283.6168 | 9105.014 | 9194.6683 | 8.36% | 6.27% | 7.32% |
+| spec2017/rate_int_v2/xz_r | 2930.321 | 2777.5334 | 2661.8178 | 2932.2719 | -5.21% | -9.16% | 0.07% |
+| Avg | 13314.3253 | 12704.9364 | 13318.2935 | 14306.114 | -4.58% | 0.03% | 7.45% |
+Plotting 'IPCP_USEFUL_CS' → IPCP_USEFUL_CS_absolute.png, IPCP_USEFUL_CS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CS_count': 27491.12879299404, 'l2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CS_count': 39867.42476067309, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CS_count': 274.1391600987185, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CS_count': 755.5282273452823, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CS_count': 8567.40975155171, 'l2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CS_count': 2930.32100771, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CS_count': 25472.391896086512, 'l4 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CS_count': 37762.12704187736, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CS_count': 240.0934133390224, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CS_count': 693.8557234385572, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CS_count': 9283.61676706541, 'l4 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CS_count': 2777.53336602, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CS_count': 29553.582061262656, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CS_count': 37278.568674175534, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CS_count': 469.4982886079043, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CS_count': 841.2798760527987, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CS_count': 9105.014023902606, 'gs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CS_count': 2661.81779537, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CS_count': 27748.63447977283, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CS_count': 44928.21990567668, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CS_count': 268.23599622193234, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CS_count': 764.653600826536, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CS_count': 9194.668344989335, 'cs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CS_count': 2932.27189906}
+Using 'IPCP_USEFUL_CPLX_count' for requested stat 'IPCP_USEFUL_CPLX'.
+
+Markdown table for IPCP_USEFUL_CPLX:
+| Workload | l2 (IPCP_USEFUL_CPLX) | l4 (IPCP_USEFUL_CPLX) | gs2 (IPCP_USEFUL_CPLX) | cs2 (IPCP_USEFUL_CPLX) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 8715.9003 | 9307.4063 | 8338.4993 | 8712.3578 | 6.79% | -4.33% | -0.04% |
+| spec2017/rate_int_v2/mcf_r | 111751.9368 | 111201.3124 | 113422.738 | 110968.6218 | -0.49% | 1.5% | -0.7% |
+| spec2017/rate_int_v2/omnetpp_r | 7511.9889 | 7439.0171 | 7351.4045 | 7468.9801 | -0.97% | -2.14% | -0.57% |
+| spec2017/rate_int_v2/perlbench_r_3 | 533.6964 | 550.1435 | 520.1544 | 520.5003 | 3.08% | -2.54% | -2.47% |
+| spec2017/rate_int_v2/xalancbmk_r | 29657.8679 | 29710.5114 | 29321.4578 | 29366.6842 | 0.18% | -1.13% | -0.98% |
+| spec2017/rate_int_v2/xz_r | 3470.9171 | 3524.8399 | 3597.824 | 3475.369 | 1.55% | 3.66% | 0.13% |
+| Avg | 26940.3845 | 26955.5384 | 27092.013 | 26752.0855 | 0.06% | 0.56% | -0.7% |
+Plotting 'IPCP_USEFUL_CPLX' → IPCP_USEFUL_CPLX_absolute.png, IPCP_USEFUL_CPLX_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CPLX_count': 8715.900304015298, 'l2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CPLX_count': 111751.93677272761, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CPLX_count': 7511.988897937288, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CPLX_count': 533.696407906964, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CPLX_count': 29657.867859138143, 'l2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CPLX_count': 3470.91705428, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CPLX_count': 9307.406290133502, 'l4 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CPLX_count': 111201.31244939317, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CPLX_count': 7439.017113920958, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CPLX_count': 550.1435192614351, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CPLX_count': 29710.511424845594, 'l4 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CPLX_count': 3524.83986165, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CPLX_count': 8338.499321241483, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CPLX_count': 113422.73800562532, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CPLX_count': 7351.404458413813, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CPLX_count': 520.1543723415438, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CPLX_count': 29321.45778359429, 'gs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CPLX_count': 3597.8240481499997, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_CPLX_count': 8712.357811378353, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_CPLX_count': 110968.62184559755, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_CPLX_count': 7468.980132549275, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_CPLX_count': 520.5002688450027, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_CPLX_count': 29366.684150946574, 'cs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_CPLX_count': 3475.36899659}
+Using 'IPCP_USEFUL_NL_count' for requested stat 'IPCP_USEFUL_NL'.
+
+Markdown table for IPCP_USEFUL_NL:
+| Workload | l2 (IPCP_USEFUL_NL) | l4 (IPCP_USEFUL_NL) | gs2 (IPCP_USEFUL_NL) | cs2 (IPCP_USEFUL_NL) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 13279.6083 | 13497.7774 | 13051.1727 | 13214.5224 | 1.64% | -1.72% | -0.49% |
+| spec2017/rate_int_v2/mcf_r | 6738.6686 | 7253.7528 | 6772.7434 | 7440.202 | 7.64% | 0.51% | 10.41% |
+| spec2017/rate_int_v2/omnetpp_r | 33072.6164 | 32459.682 | 32988.1498 | 32535.4285 | -1.85% | -0.26% | -1.62% |
+| spec2017/rate_int_v2/perlbench_r_3 | 4960.2926 | 4965.0342 | 4960.9604 | 4986.0295 | 0.1% | 0.01% | 0.52% |
+| spec2017/rate_int_v2/xalancbmk_r | 54203.7324 | 53973.2656 | 53926.1758 | 53915.0211 | -0.43% | -0.51% | -0.53% |
+| spec2017/rate_int_v2/xz_r | 288.7932 | 283.4597 | 288.3365 | 269.2551 | -1.85% | -0.16% | -6.77% |
+| Avg | 18757.2853 | 18738.8286 | 18664.5898 | 18726.7431 | -0.1% | -0.49% | -0.16% |
+Plotting 'IPCP_USEFUL_NL' → IPCP_USEFUL_NL_absolute.png, IPCP_USEFUL_NL_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_NL_count': 13279.60833605078, 'l2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_NL_count': 6738.668648637543, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_NL_count': 33072.61640720277, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_NL_count': 4960.292573942926, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_NL_count': 54203.73241549915, 'l2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_NL_count': 288.79321013000003, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_NL_count': 13497.777399126211, 'l4 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_NL_count': 7253.752831876175, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_NL_count': 32459.682021413188, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_NL_count': 4965.034207140342, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_NL_count': 53973.26561544487, 'l4 spec2017/rate_int_v2/xz_r IPCP_USEFUL_NL_count': 283.45966235, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_NL_count': 13051.172652151348, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_NL_count': 6772.74344389487, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_NL_count': 32988.14975736273, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_NL_count': 4960.960374129603, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_NL_count': 53926.17580652194, 'gs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_NL_count': 288.33654649, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_USEFUL_NL_count': 13214.522445838633, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_USEFUL_NL_count': 7440.201959525041, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_USEFUL_NL_count': 32535.428494415228, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_USEFUL_NL_count': 4986.0295201002955, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_USEFUL_NL_count': 53915.021147032, 'cs2 spec2017/rate_int_v2/xz_r IPCP_USEFUL_NL_count': 269.25505182}
+Using 'IPCP_SHADOW_ISSUE_count' for requested stat 'IPCP_SHADOW_ISSUE'.
+
+Markdown table for IPCP_SHADOW_ISSUE:
+| Workload | l2 (IPCP_SHADOW_ISSUE) | l4 (IPCP_SHADOW_ISSUE) | gs2 (IPCP_SHADOW_ISSUE) | cs2 (IPCP_SHADOW_ISSUE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 169851.7471 | 170832.1804 | 169539.3257 | 164319.8742 | 0.58% | -0.18% | -3.26% |
+| spec2017/rate_int_v2/omnetpp_r | 5246.1942 | 7836.8398 | 5677.9684 | 7405.0655 | 49.38% | 8.23% | 41.15% |
+| spec2017/rate_int_v2/perlbench_r_3 | 2638.77 | 2697.5827 | 2616.2688 | 2541.9442 | 2.23% | -0.85% | -3.67% |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 59573.6215 | 59656.3124 | 59514.1041 | 59580.3795 | 0.14% | -0.1% | 0.01% |
+| Avg | 39551.7221 | 40170.4859 | 39557.9445 | 38974.5439 | 1.56% | 0.02% | -1.46% |
+Plotting 'IPCP_SHADOW_ISSUE' → IPCP_SHADOW_ISSUE_absolute.png, IPCP_SHADOW_ISSUE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_ISSUE_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_ISSUE_count': 169851.7471119133, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_ISSUE_count': 5246.194177045138, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_ISSUE_count': 2638.7700267177006, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_ISSUE_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r IPCP_SHADOW_ISSUE_count': 59573.62151871, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_ISSUE_count': 170832.1804054859, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_ISSUE_count': 7836.839809828991, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_ISSUE_count': 2697.582729865828, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r IPCP_SHADOW_ISSUE_count': 59656.31240507, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_ISSUE_count': 169539.32565266316, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_ISSUE_count': 5677.96844917578, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_ISSUE_count': 2616.268754982688, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_SHADOW_ISSUE_count': 59514.104082770005, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_ISSUE_count': 164319.8742061025, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_ISSUE_count': 7405.065537698349, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_ISSUE_count': 2541.9442349494425, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_SHADOW_ISSUE_count': 59580.37953165}
+Failed to generate plots for 'IPCP_SHADOW_ISSUE_count': float division by zero
+Using 'IPCP_ATTEMPT_count' for requested stat 'IPCP_ATTEMPT'.
+
+Markdown table for IPCP_ATTEMPT:
+| Workload | l2 (IPCP_ATTEMPT) | l4 (IPCP_ATTEMPT) | gs2 (IPCP_ATTEMPT) | cs2 (IPCP_ATTEMPT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 315555.527 | 311665.6206 | 318310.2236 | 315736.0375 | -1.23% | 0.87% | 0.06% |
+| spec2017/rate_int_v2/mcf_r | 451970.1375 | 458474.1075 | 448351.4683 | 452417.136 | 1.44% | -0.8% | 0.1% |
+| spec2017/rate_int_v2/omnetpp_r | 150729.4731 | 147629.7349 | 150180.8978 | 148439.8888 | -2.06% | -0.36% | -1.52% |
+| spec2017/rate_int_v2/perlbench_r_3 | 26611.5216 | 26546.9143 | 26687.5049 | 26739.7904 | -0.24% | 0.29% | 0.48% |
+| spec2017/rate_int_v2/xalancbmk_r | 313149.0289 | 316316.9276 | 310802.9239 | 312004.5798 | 1.01% | -0.75% | -0.37% |
+| spec2017/rate_int_v2/xz_r | 38517.1951 | 37798.4222 | 36141.6527 | 38599.287 | -1.87% | -6.17% | 0.21% |
+| Avg | 216088.8139 | 216405.2879 | 215079.1119 | 215656.1199 | 0.15% | -0.47% | -0.2% |
+Plotting 'IPCP_ATTEMPT' → IPCP_ATTEMPT_absolute.png, IPCP_ATTEMPT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_ATTEMPT_count': 315555.52704038797, 'l2 spec2017/rate_int_v2/mcf_r IPCP_ATTEMPT_count': 451970.1375470535, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_ATTEMPT_count': 150729.47306712178, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ATTEMPT_count': 26611.521594965216, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_ATTEMPT_count': 313149.0288558771, 'l2 spec2017/rate_int_v2/xz_r IPCP_ATTEMPT_count': 38517.19512807, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_ATTEMPT_count': 311665.6206421292, 'l4 spec2017/rate_int_v2/mcf_r IPCP_ATTEMPT_count': 458474.10748522286, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_ATTEMPT_count': 147629.73485470907, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_ATTEMPT_count': 26546.914348159145, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_ATTEMPT_count': 316316.9276190258, 'l4 spec2017/rate_int_v2/xz_r IPCP_ATTEMPT_count': 37798.422191109996, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ATTEMPT_count': 318310.2235601001, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_ATTEMPT_count': 448351.46833618055, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_ATTEMPT_count': 150180.8978098414, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ATTEMPT_count': 26687.50490613505, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ATTEMPT_count': 310802.9238875622, 'gs2 spec2017/rate_int_v2/xz_r IPCP_ATTEMPT_count': 36141.652667689996, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_ATTEMPT_count': 315736.0375473963, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_ATTEMPT_count': 452417.1359637871, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_ATTEMPT_count': 148439.88879205403, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_ATTEMPT_count': 26739.790445527906, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_ATTEMPT_count': 312004.5798091094, 'cs2 spec2017/rate_int_v2/xz_r IPCP_ATTEMPT_count': 38599.28701419}
+Using 'IPCP_Q_MATCH_count' for requested stat 'IPCP_Q_MATCH'.
+
+Markdown table for IPCP_Q_MATCH:
+| Workload | l2 (IPCP_Q_MATCH) | l4 (IPCP_Q_MATCH) | gs2 (IPCP_Q_MATCH) | cs2 (IPCP_Q_MATCH) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 32608.3896 | 31240.8555 | 33419.4095 | 33544.7769 | -4.19% | 2.49% | 2.87% |
+| spec2017/rate_int_v2/mcf_r | 24638.6368 | 24373.1941 | 24442.7193 | 24358.0865 | -1.08% | -0.8% | -1.14% |
+| spec2017/rate_int_v2/omnetpp_r | 361.3027 | 348.0862 | 359.146 | 353.7129 | -3.66% | -0.6% | -2.1% |
+| spec2017/rate_int_v2/perlbench_r_3 | 47.5178 | 36.9756 | 56.1693 | 48.0221 | -22.19% | 18.21% | 1.06% |
+| spec2017/rate_int_v2/xalancbmk_r | 4949.4705 | 4841.4233 | 4720.2866 | 4903.5372 | -2.18% | -4.63% | -0.93% |
+| spec2017/rate_int_v2/xz_r | 50.6161 | 46.6226 | 45.5405 | 51.1971 | -7.89% | -10.03% | 1.15% |
+| Avg | 10442.6556 | 10147.8595 | 10507.2119 | 10543.2221 | -2.82% | 0.62% | 0.96% |
+Plotting 'IPCP_Q_MATCH' → IPCP_Q_MATCH_absolute.png, IPCP_Q_MATCH_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_MATCH_count': 32608.38959427972, 'l2 spec2017/rate_int_v2/mcf_r IPCP_Q_MATCH_count': 24638.63682578659, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_Q_MATCH_count': 361.3026965418464, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_MATCH_count': 47.517786235177866, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_MATCH_count': 4949.470510843265, 'l2 spec2017/rate_int_v2/xz_r IPCP_Q_MATCH_count': 50.61611335, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_MATCH_count': 31240.855486387074, 'l4 spec2017/rate_int_v2/mcf_r IPCP_Q_MATCH_count': 24373.194132341185, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_Q_MATCH_count': 348.0861509155705, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_MATCH_count': 36.97561319975613, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_MATCH_count': 4841.423308623775, 'l4 spec2017/rate_int_v2/xz_r IPCP_Q_MATCH_count': 46.62258239, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_MATCH_count': 33419.40948859403, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_Q_MATCH_count': 24442.7193133486, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_Q_MATCH_count': 359.14600566710146, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_MATCH_count': 56.16929411169294, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_MATCH_count': 4720.2866112218135, 'gs2 spec2017/rate_int_v2/xz_r IPCP_Q_MATCH_count': 45.54050515, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_MATCH_count': 33544.77687240093, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_Q_MATCH_count': 24358.08650720025, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_Q_MATCH_count': 353.7129144145499, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_MATCH_count': 48.02212389022124, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_MATCH_count': 4903.537163650187, 'cs2 spec2017/rate_int_v2/xz_r IPCP_Q_MATCH_count': 51.19709881}
+Using 'IPCP_Q_REJECT_count' for requested stat 'IPCP_Q_REJECT'.
+
+Markdown table for IPCP_Q_REJECT:
+| Workload | l2 (IPCP_Q_REJECT) | l4 (IPCP_Q_REJECT) | gs2 (IPCP_Q_REJECT) | cs2 (IPCP_Q_REJECT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 732.0006 | 679.7465 | 529.6937 | 564.4794 | -7.14% | -27.64% | -22.89% |
+| spec2017/rate_int_v2/mcf_r | 12713.0417 | 15314.9623 | 10545.9276 | 10255.9359 | 20.47% | -17.05% | -19.33% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 2.0234 | 0.8244 | 1.7237 | 0.8244 | -59.26% | -14.81% | -59.26% |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 2241.1776 | 2665.9222 | 1846.2242 | 1803.5399 | 18.95% | -17.62% | -19.53% |
+Plotting 'IPCP_Q_REJECT' → IPCP_Q_REJECT_absolute.png, IPCP_Q_REJECT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_REJECT_count': 732.0006121289991, 'l2 spec2017/rate_int_v2/mcf_r IPCP_Q_REJECT_count': 12713.041677229668, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_REJECT_count': 2.0234459002344587, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r IPCP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_REJECT_count': 679.7464660466381, 'l4 spec2017/rate_int_v2/mcf_r IPCP_Q_REJECT_count': 15314.962321916055, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_REJECT_count': 0.8243668482436683, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r IPCP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_REJECT_count': 529.6936609902314, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_Q_REJECT_count': 10545.927643872856, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_REJECT_count': 1.723676137236761, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_Q_REJECT_count': 564.4794348949445, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_Q_REJECT_count': 10255.935856950147, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_Q_REJECT_count': 0.8243668482436683, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_Q_REJECT_count': 0.0}
+Failed to generate plots for 'IPCP_Q_REJECT_count': float division by zero
+Using 'IPCP_RR_FILTER_count' for requested stat 'IPCP_RR_FILTER'.
+
+Markdown table for IPCP_RR_FILTER:
+| Workload | l2 (IPCP_RR_FILTER) | l4 (IPCP_RR_FILTER) | gs2 (IPCP_RR_FILTER) | cs2 (IPCP_RR_FILTER) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 6552785.1721 | 6373969.8222 | 6674317.2683 | 6730925.5237 | -2.73% | 1.85% | 2.72% |
+| spec2017/rate_int_v2/mcf_r | 8097333.6911 | 8039332.3912 | 8090107.9939 | 7949955.5498 | -0.72% | -0.09% | -1.82% |
+| spec2017/rate_int_v2/omnetpp_r | 617718.9306 | 615812.1768 | 614350.2214 | 616458.1834 | -0.31% | -0.55% | -0.2% |
+| spec2017/rate_int_v2/perlbench_r_3 | 284217.1186 | 282723.668 | 286678.0637 | 286750.2389 | -0.53% | 0.87% | 0.89% |
+| spec2017/rate_int_v2/xalancbmk_r | 3103815.2834 | 3141445.1458 | 3190964.5264 | 3178098.2211 | 1.21% | 2.81% | 2.39% |
+| spec2017/rate_int_v2/xz_r | 502846.993 | 461519.006 | 478178.1725 | 506187.8672 | -8.22% | -4.91% | 0.66% |
+| Avg | 3193119.5314 | 3152467.035 | 3222432.7077 | 3211395.9307 | -1.27% | 0.92% | 0.57% |
+Plotting 'IPCP_RR_FILTER' → IPCP_RR_FILTER_absolute.png, IPCP_RR_FILTER_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_FILTER_count': 6552785.172053814, 'l2 spec2017/rate_int_v2/mcf_r IPCP_RR_FILTER_count': 8097333.691075938, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_FILTER_count': 617718.9305690135, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_FILTER_count': 284217.11856131116, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_FILTER_count': 3103815.2833735268, 'l2 spec2017/rate_int_v2/xz_r IPCP_RR_FILTER_count': 502846.99304192, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_FILTER_count': 6373969.822200698, 'l4 spec2017/rate_int_v2/mcf_r IPCP_RR_FILTER_count': 8039332.391229537, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_RR_FILTER_count': 615812.176833588, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_FILTER_count': 282723.6680268767, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_FILTER_count': 3141445.145766075, 'l4 spec2017/rate_int_v2/xz_r IPCP_RR_FILTER_count': 461519.00601460005, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_FILTER_count': 6674317.268321418, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_RR_FILTER_count': 8090107.993898639, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_FILTER_count': 614350.2214062945, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_FILTER_count': 286678.0636626306, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_FILTER_count': 3190964.526445461, 'gs2 spec2017/rate_int_v2/xz_r IPCP_RR_FILTER_count': 478178.17245593003, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_FILTER_count': 6730925.52369266, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_RR_FILTER_count': 7949955.549780678, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_FILTER_count': 616458.183426757, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_FILTER_count': 286750.23887227237, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_FILTER_count': 3178098.221140392, 'cs2 spec2017/rate_int_v2/xz_r IPCP_RR_FILTER_count': 506187.86723298}
+Using 'IPCP_RR_SUPPRESS_REJ_count' for requested stat 'IPCP_RR_SUPPRESS_REJ'.
+
+Markdown table for IPCP_RR_SUPPRESS_REJ:
+| Workload | l2 (IPCP_RR_SUPPRESS_REJ) | l4 (IPCP_RR_SUPPRESS_REJ) | gs2 (IPCP_RR_SUPPRESS_REJ) | cs2 (IPCP_RR_SUPPRESS_REJ) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'IPCP_RR_SUPPRESS_REJ' → IPCP_RR_SUPPRESS_REJ_absolute.png, IPCP_RR_SUPPRESS_REJ_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_REJ_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_REJ_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_REJ_count': 0.0}
+Failed to generate plots for 'IPCP_RR_SUPPRESS_REJ_count': float division by zero
+Using 'IPCP_RR_SUPPRESS_SHADOW_count' for requested stat 'IPCP_RR_SUPPRESS_SHADOW'.
+
+Markdown table for IPCP_RR_SUPPRESS_SHADOW:
+| Workload | l2 (IPCP_RR_SUPPRESS_SHADOW) | l4 (IPCP_RR_SUPPRESS_SHADOW) | gs2 (IPCP_RR_SUPPRESS_SHADOW) | cs2 (IPCP_RR_SUPPRESS_SHADOW) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'IPCP_RR_SUPPRESS_SHADOW' → IPCP_RR_SUPPRESS_SHADOW_absolute.png, IPCP_RR_SUPPRESS_SHADOW_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_RR_SUPPRESS_SHADOW_count': 0.0}
+Failed to generate plots for 'IPCP_RR_SUPPRESS_SHADOW_count': float division by zero
+Using 'IPCP_SHADOW_DUP_count' for requested stat 'IPCP_SHADOW_DUP'.
+
+Markdown table for IPCP_SHADOW_DUP:
+| Workload | l2 (IPCP_SHADOW_DUP) | l4 (IPCP_SHADOW_DUP) | gs2 (IPCP_SHADOW_DUP) | cs2 (IPCP_SHADOW_DUP) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 15021.5001 | 15126.485 | 14975.497 | 14307.3046 | 0.7% | -0.31% | -4.75% |
+| spec2017/rate_int_v2/omnetpp_r | 3165.6708 | 5404.9612 | 3818.0948 | 4541.9513 | 70.74% | 20.61% | 43.48% |
+| spec2017/rate_int_v2/perlbench_r_3 | 1795.8946 | 1830.5353 | 1752.9951 | 1725.4053 | 1.93% | -2.39% | -3.93% |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 14027.8415 | 14096.7635 | 13974.6931 | 14021.0151 | 0.49% | -0.38% | -0.05% |
+| Avg | 5668.4845 | 6076.4575 | 5753.5467 | 5765.946 | 7.2% | 1.5% | 1.72% |
+Plotting 'IPCP_SHADOW_DUP' → IPCP_SHADOW_DUP_absolute.png, IPCP_SHADOW_DUP_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_DUP_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_DUP_count': 15021.500091711321, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_DUP_count': 3165.6708428384004, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_DUP_count': 1795.8946246589464, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_DUP_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r IPCP_SHADOW_DUP_count': 14027.84150042, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_DUP_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_DUP_count': 15126.48498920793, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_DUP_count': 5404.961186752328, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_DUP_count': 1830.535303445353, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_DUP_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r IPCP_SHADOW_DUP_count': 14096.763537679999, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_DUP_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_DUP_count': 14975.496998286839, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_DUP_count': 3818.09475184787, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_DUP_count': 1752.9950985599512, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_DUP_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_SHADOW_DUP_count': 13974.69311862, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_SHADOW_DUP_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_SHADOW_DUP_count': 14307.304589217121, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_SHADOW_DUP_count': 4541.951335254823, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_SHADOW_DUP_count': 1725.4053185740534, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_SHADOW_DUP_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_SHADOW_DUP_count': 14021.01505674}
+Failed to generate plots for 'IPCP_SHADOW_DUP_count': float division by zero
+Using 'IPCP_DIR_VICTIM_count' for requested stat 'IPCP_DIR_VICTIM'.
+
+Markdown table for IPCP_DIR_VICTIM:
+| Workload | l2 (IPCP_DIR_VICTIM) | l4 (IPCP_DIR_VICTIM) | gs2 (IPCP_DIR_VICTIM) | cs2 (IPCP_DIR_VICTIM) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 21.7244 | 21.0013 | 22.1884 | 22.7251 | -3.33% | 2.14% | 4.61% |
+| spec2017/rate_int_v2/mcf_r | 15.7585 | 14.742 | 17.2409 | 14.7352 | -6.45% | 9.41% | -6.49% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 1.1655 | 0.9862 | 0.9862 | 1.6138 | -15.38% | -15.38% | 38.46% |
+| spec2017/rate_int_v2/xalancbmk_r | 1.1026 | 0.7351 | 1.1026 | 0.3675 | -33.33% | 0% | -66.67% |
+| spec2017/rate_int_v2/xz_r | 3.8002 | 3.041 | 3.1744 | 3.3078 | -19.98% | -16.47% | -12.96% |
+| Avg | 7.2585 | 6.7509 | 7.4488 | 7.1249 | -6.99% | 2.62% | -1.84% |
+Plotting 'IPCP_DIR_VICTIM' → IPCP_DIR_VICTIM_absolute.png, IPCP_DIR_VICTIM_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_DIR_VICTIM_count': 21.724429670698136, 'l2 spec2017/rate_int_v2/mcf_r IPCP_DIR_VICTIM_count': 15.758498745297908, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_DIR_VICTIM_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_DIR_VICTIM_count': 1.1654956416549564, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_DIR_VICTIM_count': 1.102620778823079, 'l2 spec2017/rate_int_v2/xz_r IPCP_DIR_VICTIM_count': 3.8002167, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_DIR_VICTIM_count': 21.001307858611113, 'l4 spec2017/rate_int_v2/mcf_r IPCP_DIR_VICTIM_count': 14.742041238361947, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_DIR_VICTIM_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_DIR_VICTIM_count': 0.9861886198618863, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_DIR_VICTIM_count': 0.7350805192153861, 'l4 spec2017/rate_int_v2/xz_r IPCP_DIR_VICTIM_count': 3.04103862, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_DIR_VICTIM_count': 22.188374110378977, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_DIR_VICTIM_count': 17.240925194664744, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_DIR_VICTIM_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_DIR_VICTIM_count': 0.9861886198618863, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_DIR_VICTIM_count': 1.102620778823079, 'gs2 spec2017/rate_int_v2/xz_r IPCP_DIR_VICTIM_count': 3.17440807, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_DIR_VICTIM_count': 22.72513368483602, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_DIR_VICTIM_count': 14.735189300419746, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_DIR_VICTIM_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_DIR_VICTIM_count': 1.613763196137632, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_DIR_VICTIM_count': 0.36754025960769304, 'cs2 spec2017/rate_int_v2/xz_r IPCP_DIR_VICTIM_count': 3.30777752}
+Failed to generate plots for 'IPCP_DIR_VICTIM_count': float division by zero
+Using 'IPCP_LATE_GS_count' for requested stat 'IPCP_LATE_GS'.
+
+Markdown table for IPCP_LATE_GS:
+| Workload | l2 (IPCP_LATE_GS) | l4 (IPCP_LATE_GS) | gs2 (IPCP_LATE_GS) | cs2 (IPCP_LATE_GS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 28284.7787 | 27615.7134 | 27178.8831 | 32987.6743 | -2.37% | -3.91% | 16.63% |
+| spec2017/rate_int_v2/mcf_r | 33948.2308 | 31916.7066 | 34550.5054 | 35685.8694 | -5.98% | 1.77% | 5.12% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 35.2058 | 39.7634 | 33.6817 | 29.0344 | 12.95% | -4.33% | -17.53% |
+| spec2017/rate_int_v2/xalancbmk_r | 508.8379 | 1076.6386 | 597.9658 | 686.0407 | 111.59% | 17.52% | 34.83% |
+| spec2017/rate_int_v2/xz_r | 152.919 | 156.5556 | 158.3337 | 170.8299 | 2.38% | 3.54% | 11.71% |
+| Avg | 10488.3287 | 10134.2296 | 10419.8949 | 11593.2415 | -3.38% | -0.65% | 10.53% |
+Plotting 'IPCP_LATE_GS' → IPCP_LATE_GS_absolute.png, IPCP_LATE_GS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_GS_count': 28284.778709202154, 'l2 spec2017/rate_int_v2/mcf_r IPCP_LATE_GS_count': 33948.230764764034, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_GS_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_GS_count': 35.20579473205795, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_GS_count': 508.8379174395999, 'l2 spec2017/rate_int_v2/xz_r IPCP_LATE_GS_count': 152.918982, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_GS_count': 27615.713355160136, 'l4 spec2017/rate_int_v2/mcf_r IPCP_LATE_GS_count': 31916.706595697924, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_GS_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_GS_count': 39.76341271763413, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_GS_count': 1076.6386277511378, 'l4 spec2017/rate_int_v2/xz_r IPCP_LATE_GS_count': 156.55558597, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_GS_count': 27178.883138526362, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_LATE_GS_count': 34550.505364639874, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_GS_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_GS_count': 33.68168504681685, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_GS_count': 597.9657627509453, 'gs2 spec2017/rate_int_v2/xz_r IPCP_LATE_GS_count': 158.33367024, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_GS_count': 32987.674278099206, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_LATE_GS_count': 35685.869431423256, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_GS_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_GS_count': 29.034413550344137, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_GS_count': 686.0407316986402, 'cs2 spec2017/rate_int_v2/xz_r IPCP_LATE_GS_count': 170.82985315}
+Failed to generate plots for 'IPCP_LATE_GS_count': float division by zero
+Using 'IPCP_LATE_CS_count' for requested stat 'IPCP_LATE_CS'.
+
+Markdown table for IPCP_LATE_CS:
+| Workload | l2 (IPCP_LATE_CS) | l4 (IPCP_LATE_CS) | gs2 (IPCP_LATE_CS) | cs2 (IPCP_LATE_CS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 9030.7325 | 7144.474 | 12229.708 | 8733.4296 | -20.89% | 35.42% | -3.29% |
+| spec2017/rate_int_v2/mcf_r | 15572.9472 | 13111.1309 | 16147.7826 | 17995.6336 | -15.81% | 3.69% | 15.56% |
+| spec2017/rate_int_v2/omnetpp_r | 72.0827 | 97.1937 | 94.2764 | 72.926 | 34.84% | 30.79% | 1.17% |
+| spec2017/rate_int_v2/perlbench_r_3 | 26.3039 | 28.8731 | 27.1205 | 29.9209 | 9.77% | 3.1% | 13.75% |
+| spec2017/rate_int_v2/xalancbmk_r | 382.3773 | 236.512 | 1291.607 | 378.5378 | -38.15% | 237.78% | -1% |
+| spec2017/rate_int_v2/xz_r | 83.9675 | 91.7838 | 105.4178 | 77.325 | 9.31% | 25.55% | -7.91% |
+| Avg | 4194.7352 | 3451.6612 | 4982.652 | 4547.9622 | -17.71% | 18.78% | 8.42% |
+Plotting 'IPCP_LATE_CS' → IPCP_LATE_CS_absolute.png, IPCP_LATE_CS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_CS_count': 9030.732451382199, 'l2 spec2017/rate_int_v2/mcf_r IPCP_LATE_CS_count': 15572.947184237652, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_CS_count': 72.08272813137901, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_CS_count': 26.303936593039367, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_CS_count': 382.37728475992554, 'l2 spec2017/rate_int_v2/xz_r IPCP_LATE_CS_count': 83.96748382, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_CS_count': 7144.474026074181, 'l4 spec2017/rate_int_v2/mcf_r IPCP_LATE_CS_count': 13111.130921358535, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_CS_count': 97.19367224642775, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_CS_count': 28.873079178730794, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_CS_count': 236.51195184050877, 'l4 spec2017/rate_int_v2/xz_r IPCP_LATE_CS_count': 91.78384058, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_CS_count': 12229.708037810284, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_LATE_CS_count': 16147.782558550593, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_CS_count': 94.27640037780677, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_CS_count': 27.12052782120528, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_CS_count': 1291.6069865496531, 'gs2 spec2017/rate_int_v2/xz_r IPCP_LATE_CS_count': 105.41776006, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LATE_CS_count': 8733.42963517214, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_LATE_CS_count': 17995.633641313234, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_LATE_CS_count': 72.92603725663417, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LATE_CS_count': 29.920886259208867, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LATE_CS_count': 378.53780615385415, 'cs2 spec2017/rate_int_v2/xz_r IPCP_LATE_CS_count': 77.32495256}
+Using 'IPCP_LEAD_UP_count' for requested stat 'IPCP_LEAD_UP'.
+
+Markdown table for IPCP_LEAD_UP:
+| Workload | l2 (IPCP_LEAD_UP) | l4 (IPCP_LEAD_UP) | gs2 (IPCP_LEAD_UP) | cs2 (IPCP_LEAD_UP) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'IPCP_LEAD_UP' → IPCP_LEAD_UP_absolute.png, IPCP_LEAD_UP_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_UP_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_UP_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_UP_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_UP_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_UP_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r IPCP_LEAD_UP_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_UP_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r IPCP_LEAD_UP_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_UP_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_UP_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_UP_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r IPCP_LEAD_UP_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_UP_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_UP_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_UP_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_UP_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_UP_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_UP_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_UP_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_UP_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_UP_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_UP_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_UP_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_UP_count': 0.0}
+Failed to generate plots for 'IPCP_LEAD_UP_count': float division by zero
+Using 'IPCP_LEAD_DOWN_count' for requested stat 'IPCP_LEAD_DOWN'.
+
+Markdown table for IPCP_LEAD_DOWN:
+| Workload | l2 (IPCP_LEAD_DOWN) | l4 (IPCP_LEAD_DOWN) | gs2 (IPCP_LEAD_DOWN) | cs2 (IPCP_LEAD_DOWN) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'IPCP_LEAD_DOWN' → IPCP_LEAD_DOWN_absolute.png, IPCP_LEAD_DOWN_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_DOWN_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_DOWN_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_DOWN_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_DOWN_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_DOWN_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r IPCP_LEAD_DOWN_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_DOWN_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r IPCP_LEAD_DOWN_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_DOWN_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_DOWN_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_DOWN_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r IPCP_LEAD_DOWN_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_DOWN_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_DOWN_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_DOWN_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_DOWN_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_DOWN_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_DOWN_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_DOWN_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_DOWN_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_DOWN_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_DOWN_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_DOWN_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_DOWN_count': 0.0}
+Failed to generate plots for 'IPCP_LEAD_DOWN_count': float division by zero
+Using 'IPCP_LEAD_GS_SUM_count' for requested stat 'IPCP_LEAD_GS_SUM'.
+
+Markdown table for IPCP_LEAD_GS_SUM:
+| Workload | l2 (IPCP_LEAD_GS_SUM) | l4 (IPCP_LEAD_GS_SUM) | gs2 (IPCP_LEAD_GS_SUM) | cs2 (IPCP_LEAD_GS_SUM) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 1154489.5279 | 2315201.5409 | 1150877.5816 | 0 | 100.54% | -0.31% | -100% |
+| spec2017/rate_int_v2/mcf_r | 899769.1187 | 1839531.3217 | 893877.8641 | 0 | 104.44% | -0.65% | -100% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 17272.0511 | 33994.4296 | 17418.518 | 0 | 96.82% | 0.85% | -100% |
+| spec2017/rate_int_v2/xalancbmk_r | 386097.6183 | 774713.763 | 385851.4146 | 0 | 100.65% | -0.06% | -100% |
+| spec2017/rate_int_v2/xz_r | 48432.792 | 96800.4289 | 48446.0059 | 0 | 99.87% | 0.03% | -100% |
+| Avg | 417676.8513 | 843373.5807 | 416078.564 | 0 | 101.92% | -0.38% | -100% |
+Plotting 'IPCP_LEAD_GS_SUM' → IPCP_LEAD_GS_SUM_absolute.png, IPCP_LEAD_GS_SUM_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_GS_SUM_count': 1154489.5278585823, 'l2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_GS_SUM_count': 899769.1186823335, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_GS_SUM_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_GS_SUM_count': 17272.05112650051, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_GS_SUM_count': 386097.6183249778, 'l2 spec2017/rate_int_v2/xz_r IPCP_LEAD_GS_SUM_count': 48432.7920053, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_GS_SUM_count': 2315201.5408649957, 'l4 spec2017/rate_int_v2/mcf_r IPCP_LEAD_GS_SUM_count': 1839531.3216691012, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_GS_SUM_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_GS_SUM_count': 33994.429609864295, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_GS_SUM_count': 774713.7629562725, 'l4 spec2017/rate_int_v2/xz_r IPCP_LEAD_GS_SUM_count': 96800.42894888, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_GS_SUM_count': 1150877.5816359255, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_GS_SUM_count': 893877.8641327786, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_GS_SUM_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_GS_SUM_count': 17418.51799870518, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_GS_SUM_count': 385851.41458182875, 'gs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_GS_SUM_count': 48446.00589182, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_GS_SUM_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_GS_SUM_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_GS_SUM_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_GS_SUM_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_GS_SUM_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_GS_SUM_count': 0.0}
+Failed to generate plots for 'IPCP_LEAD_GS_SUM_count': float division by zero
+Using 'IPCP_LEAD_CS_SUM_count' for requested stat 'IPCP_LEAD_CS_SUM'.
+
+Markdown table for IPCP_LEAD_CS_SUM:
+| Workload | l2 (IPCP_LEAD_CS_SUM) | l4 (IPCP_LEAD_CS_SUM) | gs2 (IPCP_LEAD_CS_SUM) | cs2 (IPCP_LEAD_CS_SUM) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 376580.1469 | 751218.5282 | 0 | 376399.2341 | 99.48% | -100% | -0.05% |
+| spec2017/rate_int_v2/mcf_r | 195882.0283 | 368063.484 | 0 | 211452.5113 | 87.9% | -100% | 7.95% |
+| spec2017/rate_int_v2/omnetpp_r | 19283.7773 | 38582.0052 | 0 | 19314.1364 | 100.07% | -100% | 0.16% |
+| spec2017/rate_int_v2/perlbench_r_3 | 6585.6977 | 13381.1646 | 0 | 6643.8631 | 103.19% | -100% | 0.88% |
+| spec2017/rate_int_v2/xalancbmk_r | 56858.441 | 118306.95 | 0 | 57857.9602 | 108.07% | -100% | 1.76% |
+| spec2017/rate_int_v2/xz_r | 75207.3118 | 150454.2955 | 0 | 75247.1789 | 100.05% | -100% | 0.05% |
+| Avg | 121732.9005 | 240001.0712 | 0 | 124485.814 | 97.15% | -100% | 2.26% |
+Plotting 'IPCP_LEAD_CS_SUM' → IPCP_LEAD_CS_SUM_absolute.png, IPCP_LEAD_CS_SUM_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_CS_SUM_count': 376580.14690808457, 'l2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_CS_SUM_count': 195882.02827679933, 'l2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_CS_SUM_count': 19283.777278059766, 'l2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_CS_SUM_count': 6585.697664296977, 'l2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_CS_SUM_count': 56858.440988631606, 'l2 spec2017/rate_int_v2/xz_r IPCP_LEAD_CS_SUM_count': 75207.311831, 'l4 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_CS_SUM_count': 751218.528172103, 'l4 spec2017/rate_int_v2/mcf_r IPCP_LEAD_CS_SUM_count': 368063.48398543324, 'l4 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_CS_SUM_count': 38582.00517814811, 'l4 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_CS_SUM_count': 13381.164600691645, 'l4 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_CS_SUM_count': 118306.95000837017, 'l4 spec2017/rate_int_v2/xz_r IPCP_LEAD_CS_SUM_count': 150454.29551632, 'gs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_CS_SUM_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_CS_SUM_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_CS_SUM_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_CS_SUM_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_CS_SUM_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_CS_SUM_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 IPCP_LEAD_CS_SUM_count': 376399.23412886466, 'cs2 spec2017/rate_int_v2/mcf_r IPCP_LEAD_CS_SUM_count': 211452.51130578504, 'cs2 spec2017/rate_int_v2/omnetpp_r IPCP_LEAD_CS_SUM_count': 19314.13640656895, 'cs2 spec2017/rate_int_v2/perlbench_r_3 IPCP_LEAD_CS_SUM_count': 6643.863080358631, 'cs2 spec2017/rate_int_v2/xalancbmk_r IPCP_LEAD_CS_SUM_count': 57857.96021967656, 'cs2 spec2017/rate_int_v2/xz_r IPCP_LEAD_CS_SUM_count': 75247.17887314}
+Using 'SPP_ISSUE_NEAR_count' for requested stat 'SPP_ISSUE_NEAR'.
+
+Markdown table for SPP_ISSUE_NEAR:
+| Workload | l2 (SPP_ISSUE_NEAR) | l4 (SPP_ISSUE_NEAR) | gs2 (SPP_ISSUE_NEAR) | cs2 (SPP_ISSUE_NEAR) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 2326.5545 | 3286.3715 | 2160.8407 | 2425.0594 | 41.25% | -7.12% | 4.23% |
+| spec2017/rate_int_v2/mcf_r | 4262.9794 | 3877.689 | 5345.974 | 4621.5375 | -9.04% | 25.4% | 8.41% |
+| spec2017/rate_int_v2/omnetpp_r | 8645.9461 | 8613.3456 | 8750.1466 | 8740.3967 | -0.38% | 1.21% | 1.09% |
+| spec2017/rate_int_v2/perlbench_r_3 | 3205.2438 | 3234.9667 | 3195.222 | 3203.9023 | 0.93% | -0.31% | -0.04% |
+| spec2017/rate_int_v2/xalancbmk_r | 11999.2054 | 11597.9025 | 12326.1221 | 11849.6126 | -3.34% | 2.72% | -1.25% |
+| spec2017/rate_int_v2/xz_r | 595.9573 | 658.8579 | 842.7144 | 630.4276 | 10.55% | 41.41% | 5.78% |
+| Avg | 5172.6477 | 5211.5222 | 5436.8366 | 5245.156 | 0.75% | 5.11% | 1.4% |
+Plotting 'SPP_ISSUE_NEAR' → SPP_ISSUE_NEAR_absolute.png, SPP_ISSUE_NEAR_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_NEAR_count': 2326.554546037342, 'l2 spec2017/rate_int_v2/mcf_r SPP_ISSUE_NEAR_count': 4262.979389800112, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_NEAR_count': 8645.946069163074, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_NEAR_count': 3205.2438109024383, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_NEAR_count': 11999.205352050662, 'l2 spec2017/rate_int_v2/xz_r SPP_ISSUE_NEAR_count': 595.95728737, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_NEAR_count': 3286.37148052933, 'l4 spec2017/rate_int_v2/mcf_r SPP_ISSUE_NEAR_count': 3877.6890247862307, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_NEAR_count': 8613.345601828134, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_NEAR_count': 3234.9667275396673, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_NEAR_count': 11597.902473252543, 'l4 spec2017/rate_int_v2/xz_r SPP_ISSUE_NEAR_count': 658.85786411, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_NEAR_count': 2160.8406898339535, 'gs2 spec2017/rate_int_v2/mcf_r SPP_ISSUE_NEAR_count': 5345.973971588669, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_NEAR_count': 8750.146586977884, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_NEAR_count': 3195.2220369422203, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_NEAR_count': 12326.122050985236, 'gs2 spec2017/rate_int_v2/xz_r SPP_ISSUE_NEAR_count': 842.7143689999999, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_NEAR_count': 2425.0594235641497, 'cs2 spec2017/rate_int_v2/mcf_r SPP_ISSUE_NEAR_count': 4621.537477187827, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_NEAR_count': 8740.396691191652, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_NEAR_count': 3203.9023293390233, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_NEAR_count': 11849.612610634313, 'cs2 spec2017/rate_int_v2/xz_r SPP_ISSUE_NEAR_count': 630.42764264}
+Using 'SPP_ISSUE_FAR_count' for requested stat 'SPP_ISSUE_FAR'.
+
+Markdown table for SPP_ISSUE_FAR:
+| Workload | l2 (SPP_ISSUE_FAR) | l4 (SPP_ISSUE_FAR) | gs2 (SPP_ISSUE_FAR) | cs2 (SPP_ISSUE_FAR) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'SPP_ISSUE_FAR' → SPP_ISSUE_FAR_absolute.png, SPP_ISSUE_FAR_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_FAR_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r SPP_ISSUE_FAR_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_FAR_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_FAR_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_FAR_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r SPP_ISSUE_FAR_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_FAR_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r SPP_ISSUE_FAR_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_FAR_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_FAR_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_FAR_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r SPP_ISSUE_FAR_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_FAR_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r SPP_ISSUE_FAR_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_FAR_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_FAR_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_FAR_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r SPP_ISSUE_FAR_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_ISSUE_FAR_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r SPP_ISSUE_FAR_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_ISSUE_FAR_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_ISSUE_FAR_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_ISSUE_FAR_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r SPP_ISSUE_FAR_count': 0.0}
+Failed to generate plots for 'SPP_ISSUE_FAR_count': float division by zero
+Using 'SPP_ATTEMPT_count' for requested stat 'SPP_ATTEMPT'.
+
+Markdown table for SPP_ATTEMPT:
+| Workload | l2 (SPP_ATTEMPT) | l4 (SPP_ATTEMPT) | gs2 (SPP_ATTEMPT) | cs2 (SPP_ATTEMPT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 2344.9942 | 3310.2345 | 2191.9349 | 2438.0756 | 41.16% | -6.53% | 3.97% |
+| spec2017/rate_int_v2/mcf_r | 4262.9794 | 3877.689 | 5345.974 | 4621.5375 | -9.04% | 25.4% | 8.41% |
+| spec2017/rate_int_v2/omnetpp_r | 8645.9461 | 8613.3456 | 8750.1466 | 8740.3967 | -0.38% | 1.21% | 1.09% |
+| spec2017/rate_int_v2/perlbench_r_3 | 3205.2438 | 3234.9667 | 3195.222 | 3203.9023 | 0.93% | -0.31% | -0.04% |
+| spec2017/rate_int_v2/xalancbmk_r | 11999.2054 | 11597.9025 | 12326.1221 | 11849.6126 | -3.34% | 2.72% | -1.25% |
+| spec2017/rate_int_v2/xz_r | 595.9573 | 658.8579 | 842.7144 | 630.4276 | 10.55% | 41.41% | 5.78% |
+| Avg | 5175.721 | 5215.4994 | 5442.019 | 5247.3254 | 0.77% | 5.15% | 1.38% |
+Plotting 'SPP_ATTEMPT' → SPP_ATTEMPT_absolute.png, SPP_ATTEMPT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_ATTEMPT_count': 2344.994152245561, 'l2 spec2017/rate_int_v2/mcf_r SPP_ATTEMPT_count': 4262.979389800112, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_ATTEMPT_count': 8645.946069163074, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_ATTEMPT_count': 3205.2438109024383, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_ATTEMPT_count': 11999.205352050662, 'l2 spec2017/rate_int_v2/xz_r SPP_ATTEMPT_count': 595.95728737, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_ATTEMPT_count': 3310.234500328201, 'l4 spec2017/rate_int_v2/mcf_r SPP_ATTEMPT_count': 3877.6890247862307, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_ATTEMPT_count': 8613.345601828134, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_ATTEMPT_count': 3234.9667275396673, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_ATTEMPT_count': 11597.902473252543, 'l4 spec2017/rate_int_v2/xz_r SPP_ATTEMPT_count': 658.85786411, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_ATTEMPT_count': 2191.9349277536953, 'gs2 spec2017/rate_int_v2/mcf_r SPP_ATTEMPT_count': 5345.973971588669, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_ATTEMPT_count': 8750.146586977884, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_ATTEMPT_count': 3195.2220369422203, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_ATTEMPT_count': 12326.122050985236, 'gs2 spec2017/rate_int_v2/xz_r SPP_ATTEMPT_count': 842.7143689999999, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_ATTEMPT_count': 2438.075616181716, 'cs2 spec2017/rate_int_v2/mcf_r SPP_ATTEMPT_count': 4621.537477187827, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_ATTEMPT_count': 8740.396691191652, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_ATTEMPT_count': 3203.9023293390233, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_ATTEMPT_count': 11849.612610634313, 'cs2 spec2017/rate_int_v2/xz_r SPP_ATTEMPT_count': 630.42764264}
+Using 'SPP_Q_MATCH_count' for requested stat 'SPP_Q_MATCH'.
+
+Markdown table for SPP_Q_MATCH:
+| Workload | l2 (SPP_Q_MATCH) | l4 (SPP_Q_MATCH) | gs2 (SPP_Q_MATCH) | cs2 (SPP_Q_MATCH) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'SPP_Q_MATCH' → SPP_Q_MATCH_absolute.png, SPP_Q_MATCH_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_Q_MATCH_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r SPP_Q_MATCH_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_Q_MATCH_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_MATCH_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_Q_MATCH_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r SPP_Q_MATCH_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_Q_MATCH_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r SPP_Q_MATCH_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_Q_MATCH_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_MATCH_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_Q_MATCH_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r SPP_Q_MATCH_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_Q_MATCH_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r SPP_Q_MATCH_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_Q_MATCH_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_MATCH_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_Q_MATCH_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r SPP_Q_MATCH_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_Q_MATCH_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r SPP_Q_MATCH_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_Q_MATCH_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_MATCH_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_Q_MATCH_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r SPP_Q_MATCH_count': 0.0}
+Failed to generate plots for 'SPP_Q_MATCH_count': float division by zero
+Using 'SPP_Q_REJECT_count' for requested stat 'SPP_Q_REJECT'.
+
+Markdown table for SPP_Q_REJECT:
+| Workload | l2 (SPP_Q_REJECT) | l4 (SPP_Q_REJECT) | gs2 (SPP_Q_REJECT) | cs2 (SPP_Q_REJECT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 18.4396 | 23.863 | 31.0942 | 13.0162 | 29.41% | 68.63% | -29.41% |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 3.0733 | 3.9772 | 5.1824 | 2.1694 | 29.41% | 68.63% | -29.41% |
+Plotting 'SPP_Q_REJECT' → SPP_Q_REJECT_absolute.png, SPP_Q_REJECT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_Q_REJECT_count': 18.439606208219036, 'l2 spec2017/rate_int_v2/mcf_r SPP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r SPP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_Q_REJECT_count': 23.863019798871694, 'l4 spec2017/rate_int_v2/mcf_r SPP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r SPP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_Q_REJECT_count': 31.094237919741904, 'gs2 spec2017/rate_int_v2/mcf_r SPP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r SPP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_Q_REJECT_count': 13.016192617566377, 'cs2 spec2017/rate_int_v2/mcf_r SPP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r SPP_Q_REJECT_count': 0.0}
+Failed to generate plots for 'SPP_Q_REJECT_count': float division by zero
+Using 'SPP_FILTER_HIT_count' for requested stat 'SPP_FILTER_HIT'.
+
+Markdown table for SPP_FILTER_HIT:
+| Workload | l2 (SPP_FILTER_HIT) | l4 (SPP_FILTER_HIT) | gs2 (SPP_FILTER_HIT) | cs2 (SPP_FILTER_HIT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 1516.6286 | 1561.9406 | 1616.714 | 1550.7005 | 2.99% | 6.6% | 2.25% |
+| spec2017/rate_int_v2/mcf_r | 908.6128 | 1666.4719 | 625.0703 | 1063.7524 | 83.41% | -31.21% | 17.07% |
+| spec2017/rate_int_v2/omnetpp_r | 588.87 | 590.1323 | 652.5372 | 653.8048 | 0.21% | 10.81% | 11.03% |
+| spec2017/rate_int_v2/perlbench_r_3 | 268.301 | 268.4076 | 276.0523 | 261.9834 | 0.04% | 2.89% | -2.35% |
+| spec2017/rate_int_v2/xalancbmk_r | 5807.2944 | 6229.0781 | 6197.2309 | 5889.5349 | 7.26% | 6.71% | 1.42% |
+| spec2017/rate_int_v2/xz_r | 208.5604 | 211.5895 | 212.3244 | 218.3158 | 1.45% | 1.8% | 4.68% |
+| Avg | 1549.7112 | 1754.6033 | 1596.6549 | 1606.3486 | 13.22% | 3.03% | 3.65% |
+Plotting 'SPP_FILTER_HIT' → SPP_FILTER_HIT_absolute.png, SPP_FILTER_HIT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_HIT_count': 1516.6285865022314, 'l2 spec2017/rate_int_v2/mcf_r SPP_FILTER_HIT_count': 908.6127709550975, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_HIT_count': 588.8700221443636, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_HIT_count': 268.30104476301045, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_HIT_count': 5807.294391535081, 'l2 spec2017/rate_int_v2/xz_r SPP_FILTER_HIT_count': 208.56038323, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_HIT_count': 1561.9405615237035, 'l4 spec2017/rate_int_v2/mcf_r SPP_FILTER_HIT_count': 1666.4718945363034, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_HIT_count': 590.1323145303355, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_HIT_count': 268.40763660407634, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_HIT_count': 6229.0780953176945, 'l4 spec2017/rate_int_v2/xz_r SPP_FILTER_HIT_count': 211.58952645, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_HIT_count': 1616.713982298746, 'gs2 spec2017/rate_int_v2/mcf_r SPP_FILTER_HIT_count': 625.0703371531868, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_HIT_count': 652.5371897992173, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_HIT_count': 276.0523124805231, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_HIT_count': 6197.23088799928, 'gs2 spec2017/rate_int_v2/xz_r SPP_FILTER_HIT_count': 212.32442936, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_HIT_count': 1550.7004973810056, 'cs2 spec2017/rate_int_v2/mcf_r SPP_FILTER_HIT_count': 1063.7523710715845, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_HIT_count': 653.8048247890109, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_HIT_count': 261.9833930498339, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_HIT_count': 5889.534882077089, 'cs2 spec2017/rate_int_v2/xz_r SPP_FILTER_HIT_count': 218.31577676}
+Using 'SPP_FILTER_STALE_count' for requested stat 'SPP_FILTER_STALE'.
+
+Markdown table for SPP_FILTER_STALE:
+| Workload | l2 (SPP_FILTER_STALE) | l4 (SPP_FILTER_STALE) | gs2 (SPP_FILTER_STALE) | cs2 (SPP_FILTER_STALE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'SPP_FILTER_STALE' → SPP_FILTER_STALE_absolute.png, SPP_FILTER_STALE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r SPP_FILTER_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r SPP_FILTER_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r SPP_FILTER_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r SPP_FILTER_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r SPP_FILTER_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r SPP_FILTER_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_FILTER_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r SPP_FILTER_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_FILTER_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_FILTER_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_FILTER_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r SPP_FILTER_STALE_count': 0.0}
+Failed to generate plots for 'SPP_FILTER_STALE_count': float division by zero
+Using 'SPP_REJECT_CREDIT_count' for requested stat 'SPP_REJECT_CREDIT'.
+
+Markdown table for SPP_REJECT_CREDIT:
+| Workload | l2 (SPP_REJECT_CREDIT) | l4 (SPP_REJECT_CREDIT) | gs2 (SPP_REJECT_CREDIT) | cs2 (SPP_REJECT_CREDIT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'SPP_REJECT_CREDIT' → SPP_REJECT_CREDIT_absolute.png, SPP_REJECT_CREDIT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 SPP_REJECT_CREDIT_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r SPP_REJECT_CREDIT_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r SPP_REJECT_CREDIT_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 SPP_REJECT_CREDIT_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r SPP_REJECT_CREDIT_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r SPP_REJECT_CREDIT_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 SPP_REJECT_CREDIT_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r SPP_REJECT_CREDIT_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r SPP_REJECT_CREDIT_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 SPP_REJECT_CREDIT_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r SPP_REJECT_CREDIT_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r SPP_REJECT_CREDIT_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 SPP_REJECT_CREDIT_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r SPP_REJECT_CREDIT_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r SPP_REJECT_CREDIT_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 SPP_REJECT_CREDIT_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r SPP_REJECT_CREDIT_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r SPP_REJECT_CREDIT_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 SPP_REJECT_CREDIT_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r SPP_REJECT_CREDIT_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r SPP_REJECT_CREDIT_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 SPP_REJECT_CREDIT_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r SPP_REJECT_CREDIT_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r SPP_REJECT_CREDIT_count': 0.0}
+Failed to generate plots for 'SPP_REJECT_CREDIT_count': float division by zero
+Using 'TMP_L0_ISSUE_count' for requested stat 'TMP_L0_ISSUE'.
+
+Markdown table for TMP_L0_ISSUE:
+| Workload | l2 (TMP_L0_ISSUE) | l4 (TMP_L0_ISSUE) | gs2 (TMP_L0_ISSUE) | cs2 (TMP_L0_ISSUE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 179991.1659 | 180887.6083 | 179441.9852 | 180031.2859 | 0.5% | -0.31% | 0.02% |
+| spec2017/rate_int_v2/mcf_r | 776434.7834 | 776590.0048 | 776990.676 | 776854.8746 | 0.02% | 0.07% | 0.05% |
+| spec2017/rate_int_v2/omnetpp_r | 214331.6956 | 214781.4154 | 214417.7341 | 214249.8947 | 0.21% | 0.04% | -0.04% |
+| spec2017/rate_int_v2/perlbench_r_3 | 33871.4905 | 33901.8264 | 33770.9129 | 33901.0088 | 0.09% | -0.3% | 0.09% |
+| spec2017/rate_int_v2/xalancbmk_r | 475825.8916 | 476114.2318 | 474202.4911 | 475425.2453 | 0.06% | -0.34% | -0.08% |
+| spec2017/rate_int_v2/xz_r | 145766.908 | 145836.028 | 145584.4453 | 145822.4568 | 0.05% | -0.13% | 0.04% |
+| Avg | 304370.3225 | 304685.1858 | 304068.0408 | 304380.7943 | 0.1% | -0.1% | 0% |
+Plotting 'TMP_L0_ISSUE' → TMP_L0_ISSUE_absolute.png, TMP_L0_ISSUE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_L0_ISSUE_count': 179991.16592192434, 'l2 spec2017/rate_int_v2/mcf_r TMP_L0_ISSUE_count': 776434.7833694437, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_L0_ISSUE_count': 214331.69564746946, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_L0_ISSUE_count': 33871.490479564905, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_L0_ISSUE_count': 475825.8915618227, 'l2 spec2017/rate_int_v2/xz_r TMP_L0_ISSUE_count': 145766.90796384, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_L0_ISSUE_count': 180887.6082547406, 'l4 spec2017/rate_int_v2/mcf_r TMP_L0_ISSUE_count': 776590.0048270454, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_L0_ISSUE_count': 214781.41540745238, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_L0_ISSUE_count': 33901.82640273826, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_L0_ISSUE_count': 476114.2318345301, 'l4 spec2017/rate_int_v2/xz_r TMP_L0_ISSUE_count': 145836.02795505, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_L0_ISSUE_count': 179441.98518332036, 'gs2 spec2017/rate_int_v2/mcf_r TMP_L0_ISSUE_count': 776990.6760053516, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_L0_ISSUE_count': 214417.7341318057, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_L0_ISSUE_count': 33770.91292113913, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_L0_ISSUE_count': 474202.49110159336, 'gs2 spec2017/rate_int_v2/xz_r TMP_L0_ISSUE_count': 145584.44530236, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_L0_ISSUE_count': 180031.28591039227, 'cs2 spec2017/rate_int_v2/mcf_r TMP_L0_ISSUE_count': 776854.8746169519, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_L0_ISSUE_count': 214249.8946623197, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_L0_ISSUE_count': 33901.008757250085, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_L0_ISSUE_count': 475425.24526912026, 'cs2 spec2017/rate_int_v2/xz_r TMP_L0_ISSUE_count': 145822.45683585}
+Using 'TMP_META_INSERT_count' for requested stat 'TMP_META_INSERT'.
+
+Markdown table for TMP_META_INSERT:
+| Workload | l2 (TMP_META_INSERT) | l4 (TMP_META_INSERT) | gs2 (TMP_META_INSERT) | cs2 (TMP_META_INSERT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 1163.9173 | 1158.2609 | 1164.3068 | 1159.9841 | -0.49% | 0.03% | -0.34% |
+| spec2017/rate_int_v2/mcf_r | 46624.8012 | 45379.1752 | 47010.8091 | 47323.7734 | -2.67% | 0.83% | 1.5% |
+| spec2017/rate_int_v2/omnetpp_r | 69464.6196 | 69437.5738 | 69454.3714 | 69470.5227 | -0.04% | -0.01% | 0.01% |
+| spec2017/rate_int_v2/perlbench_r_3 | 14859.6789 | 14859.2895 | 14859.3203 | 14860.5299 | -0% | -0% | 0.01% |
+| spec2017/rate_int_v2/xalancbmk_r | 96673.6103 | 96605.9655 | 96606.5573 | 96567.1482 | -0.07% | -0.07% | -0.11% |
+| spec2017/rate_int_v2/xz_r | 37763.4772 | 37779.0689 | 37738.507 | 37743.2045 | 0.04% | -0.07% | -0.05% |
+| Avg | 44425.0174 | 44203.2223 | 44472.312 | 44520.8605 | -0.5% | 0.11% | 0.22% |
+Plotting 'TMP_META_INSERT' → TMP_META_INSERT_absolute.png, TMP_META_INSERT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_META_INSERT_count': 1163.91734221493, 'l2 spec2017/rate_int_v2/mcf_r TMP_META_INSERT_count': 46624.801201186994, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_META_INSERT_count': 69464.61957758761, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_META_INSERT_count': 14859.678931156788, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_META_INSERT_count': 96673.61026375878, 'l2 spec2017/rate_int_v2/xz_r TMP_META_INSERT_count': 37763.47718342, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_META_INSERT_count': 1158.2609010167525, 'l4 spec2017/rate_int_v2/mcf_r TMP_META_INSERT_count': 45379.175229405366, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_META_INSERT_count': 69437.57383082791, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_META_INSERT_count': 14859.289507882895, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_META_INSERT_count': 96605.9655159767, 'l4 spec2017/rate_int_v2/xz_r TMP_META_INSERT_count': 37779.0689234, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_META_INSERT_count': 1164.3067622028448, 'gs2 spec2017/rate_int_v2/mcf_r TMP_META_INSERT_count': 47010.809092118085, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_META_INSERT_count': 69454.37139319346, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_META_INSERT_count': 14859.320317113203, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_META_INSERT_count': 96606.5572620017, 'gs2 spec2017/rate_int_v2/xz_r TMP_META_INSERT_count': 37738.50695003, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_META_INSERT_count': 1159.9841229985043, 'cs2 spec2017/rate_int_v2/mcf_r TMP_META_INSERT_count': 47323.77338029446, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_META_INSERT_count': 69470.52274146439, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_META_INSERT_count': 14860.5299459653, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_META_INSERT_count': 96567.14823871052, 'cs2 spec2017/rate_int_v2/xz_r TMP_META_INSERT_count': 37743.20454149}
+Using 'TMP_ATTEMPT_count' for requested stat 'TMP_ATTEMPT'.
+
+Markdown table for TMP_ATTEMPT:
+| Workload | l2 (TMP_ATTEMPT) | l4 (TMP_ATTEMPT) | gs2 (TMP_ATTEMPT) | cs2 (TMP_ATTEMPT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 180042.8107 | 180926.5588 | 179495.1807 | 180089.0203 | 0.49% | -0.3% | 0.03% |
+| spec2017/rate_int_v2/mcf_r | 780028.9809 | 781187.0595 | 780331.9769 | 779616.2177 | 0.15% | 0.04% | -0.05% |
+| spec2017/rate_int_v2/omnetpp_r | 214331.6956 | 214781.4154 | 214417.7341 | 214249.8947 | 0.21% | 0.04% | -0.04% |
+| spec2017/rate_int_v2/perlbench_r_3 | 33871.4905 | 33901.8264 | 33770.9129 | 33901.0088 | 0.09% | -0.3% | 0.09% |
+| spec2017/rate_int_v2/xalancbmk_r | 475825.8916 | 476114.2318 | 474202.4911 | 475425.2453 | 0.06% | -0.34% | -0.08% |
+| spec2017/rate_int_v2/xz_r | 145766.908 | 145836.028 | 145584.4453 | 145822.4568 | 0.05% | -0.13% | 0.04% |
+| Avg | 304977.9629 | 305457.8533 | 304633.7902 | 304850.6406 | 0.16% | -0.11% | -0.04% |
+Plotting 'TMP_ATTEMPT' → TMP_ATTEMPT_absolute.png, TMP_ATTEMPT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_ATTEMPT_count': 180042.81069763284, 'l2 spec2017/rate_int_v2/mcf_r TMP_ATTEMPT_count': 780028.9809098298, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_ATTEMPT_count': 214331.69564746946, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_ATTEMPT_count': 33871.490479564905, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_ATTEMPT_count': 475825.8915618227, 'l2 spec2017/rate_int_v2/xz_r TMP_ATTEMPT_count': 145766.90796384, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_ATTEMPT_count': 180926.55877302174, 'l4 spec2017/rate_int_v2/mcf_r TMP_ATTEMPT_count': 781187.059540195, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_ATTEMPT_count': 214781.41540745238, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_ATTEMPT_count': 33901.82640273826, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_ATTEMPT_count': 476114.2318345301, 'l4 spec2017/rate_int_v2/xz_r TMP_ATTEMPT_count': 145836.02795505, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_ATTEMPT_count': 179495.1806982291, 'gs2 spec2017/rate_int_v2/mcf_r TMP_ATTEMPT_count': 780331.9768782891, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_ATTEMPT_count': 214417.7341318057, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ATTEMPT_count': 33770.91292113913, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_ATTEMPT_count': 474202.49110159336, 'gs2 spec2017/rate_int_v2/xz_r TMP_ATTEMPT_count': 145584.44530236, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_ATTEMPT_count': 180089.02029691788, 'cs2 spec2017/rate_int_v2/mcf_r TMP_ATTEMPT_count': 779616.2177037797, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_ATTEMPT_count': 214249.8946623197, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ATTEMPT_count': 33901.008757250085, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_ATTEMPT_count': 475425.24526912026, 'cs2 spec2017/rate_int_v2/xz_r TMP_ATTEMPT_count': 145822.45683585}
+Using 'TMP_Q_MATCH_count' for requested stat 'TMP_Q_MATCH'.
+
+Markdown table for TMP_Q_MATCH:
+| Workload | l2 (TMP_Q_MATCH) | l4 (TMP_Q_MATCH) | gs2 (TMP_Q_MATCH) | cs2 (TMP_Q_MATCH) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 39053.3158 | 39595.8857 | 39039.947 | 39097.8997 | 1.39% | -0.03% | 0.11% |
+| spec2017/rate_int_v2/mcf_r | 157585.0047 | 161821.5331 | 156240.3808 | 153716.4517 | 2.69% | -0.85% | -2.45% |
+| spec2017/rate_int_v2/omnetpp_r | 41189.503 | 41530.4218 | 41334.1931 | 41202.1527 | 0.83% | 0.35% | 0.03% |
+| spec2017/rate_int_v2/perlbench_r_3 | 8073.2293 | 8084.9665 | 8029.2864 | 8096.6875 | 0.15% | -0.54% | 0.29% |
+| spec2017/rate_int_v2/xalancbmk_r | 194046.2621 | 193989.1064 | 192118.011 | 193498.0991 | -0.03% | -0.99% | -0.28% |
+| spec2017/rate_int_v2/xz_r | 36368.9207 | 36362.1814 | 36310.8454 | 36424.1274 | -0.02% | -0.16% | 0.15% |
+| Avg | 79386.0393 | 80230.6825 | 78845.4439 | 78672.5697 | 1.06% | -0.68% | -0.9% |
+Plotting 'TMP_Q_MATCH' → TMP_Q_MATCH_absolute.png, TMP_Q_MATCH_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_Q_MATCH_count': 39053.31579370059, 'l2 spec2017/rate_int_v2/mcf_r TMP_Q_MATCH_count': 157585.0046630727, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_Q_MATCH_count': 41189.503049900944, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_MATCH_count': 8073.229293142293, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_Q_MATCH_count': 194046.26208852546, 'l2 spec2017/rate_int_v2/xz_r TMP_Q_MATCH_count': 36368.92067336, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_Q_MATCH_count': 39595.885748639346, 'l4 spec2017/rate_int_v2/mcf_r TMP_Q_MATCH_count': 161821.53310121666, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_Q_MATCH_count': 41530.42182473413, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_MATCH_count': 8084.966460279664, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_Q_MATCH_count': 193989.10640978886, 'l4 spec2017/rate_int_v2/xz_r TMP_Q_MATCH_count': 36362.181379069996, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_Q_MATCH_count': 39039.946990462, 'gs2 spec2017/rate_int_v2/mcf_r TMP_Q_MATCH_count': 156240.38083010333, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_Q_MATCH_count': 41334.19309093565, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_MATCH_count': 8029.286374902864, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_Q_MATCH_count': 192118.0109542227, 'gs2 spec2017/rate_int_v2/xz_r TMP_Q_MATCH_count': 36310.845443629994, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_Q_MATCH_count': 39097.899724756375, 'cs2 spec2017/rate_int_v2/mcf_r TMP_Q_MATCH_count': 153716.4516572415, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_Q_MATCH_count': 41202.15268677978, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_MATCH_count': 8096.687489676875, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_Q_MATCH_count': 193498.09912759942, 'cs2 spec2017/rate_int_v2/xz_r TMP_Q_MATCH_count': 36424.12736155}
+Using 'TMP_Q_REJECT_count' for requested stat 'TMP_Q_REJECT'.
+
+Markdown table for TMP_Q_REJECT:
+| Workload | l2 (TMP_Q_REJECT) | l4 (TMP_Q_REJECT) | gs2 (TMP_Q_REJECT) | cs2 (TMP_Q_REJECT) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 51.6448 | 38.9505 | 53.1955 | 57.7344 | -24.58% | 3% | 11.79% |
+| spec2017/rate_int_v2/mcf_r | 3594.1975 | 4597.0547 | 3341.3009 | 2761.3431 | 27.9% | -7.04% | -23.17% |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 607.6404 | 772.6675 | 565.7494 | 469.8462 | 27.16% | -6.89% | -22.68% |
+Plotting 'TMP_Q_REJECT' → TMP_Q_REJECT_absolute.png, TMP_Q_REJECT_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_Q_REJECT_count': 51.6447757085225, 'l2 spec2017/rate_int_v2/mcf_r TMP_Q_REJECT_count': 3594.1975403859956, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_Q_REJECT_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_Q_REJECT_count': 38.95051828115872, 'l4 spec2017/rate_int_v2/mcf_r TMP_Q_REJECT_count': 4597.054713149577, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_Q_REJECT_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_Q_REJECT_count': 53.19551490874753, 'gs2 spec2017/rate_int_v2/mcf_r TMP_Q_REJECT_count': 3341.300872937565, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_Q_REJECT_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_Q_REJECT_count': 57.73438652561822, 'cs2 spec2017/rate_int_v2/mcf_r TMP_Q_REJECT_count': 2761.343086827783, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_Q_REJECT_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_Q_REJECT_count': 0.0}
+Failed to generate plots for 'TMP_Q_REJECT_count': float division by zero
+Using 'TMP_ISSUE_D1_count' for requested stat 'TMP_ISSUE_D1'.
+
+Markdown table for TMP_ISSUE_D1:
+| Workload | l2 (TMP_ISSUE_D1) | l4 (TMP_ISSUE_D1) | gs2 (TMP_ISSUE_D1) | cs2 (TMP_ISSUE_D1) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 93689.8085 | 94117.6703 | 93437.0716 | 93692.0498 | 0.46% | -0.27% | 0% |
+| spec2017/rate_int_v2/mcf_r | 396075.0011 | 396344.5277 | 396575.3491 | 396123.3182 | 0.07% | 0.13% | 0.01% |
+| spec2017/rate_int_v2/omnetpp_r | 112923.3137 | 113137.0072 | 112924.2661 | 112833.923 | 0.19% | 0% | -0.08% |
+| spec2017/rate_int_v2/perlbench_r_3 | 17622.8727 | 17627.077 | 17563.9858 | 17626.2385 | 0.02% | -0.33% | 0.02% |
+| spec2017/rate_int_v2/xalancbmk_r | 246430.1735 | 246662.0421 | 245739.284 | 246183.669 | 0.09% | -0.28% | -0.1% |
+| spec2017/rate_int_v2/xz_r | 75663.0112 | 75728.4364 | 75586.377 | 75691.4408 | 0.09% | -0.1% | 0.04% |
+| Avg | 157067.3634 | 157269.4601 | 156971.0556 | 157025.1065 | 0.13% | -0.06% | -0.03% |
+Plotting 'TMP_ISSUE_D1' → TMP_ISSUE_D1_absolute.png, TMP_ISSUE_D1_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D1_count': 93689.80849748208, 'l2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D1_count': 396075.0010738641, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D1_count': 112923.3137220925, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D1_count': 17622.87269816873, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D1_count': 246430.1734779722, 'l2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D1_count': 75663.01115518, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D1_count': 94117.6703154399, 'l4 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D1_count': 396344.5276914759, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D1_count': 113137.00718591138, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D1_count': 17627.07699680077, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D1_count': 246662.04207197696, 'l4 spec2017/rate_int_v2/xz_r TMP_ISSUE_D1_count': 75728.43638614, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D1_count': 93437.07159326467, 'gs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D1_count': 396575.34911736025, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D1_count': 112924.26605551316, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D1_count': 17563.98579769986, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D1_count': 245739.28398402774, 'gs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D1_count': 75586.37699078, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D1_count': 93692.04977477176, 'cs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D1_count': 396123.3181827245, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D1_count': 112833.92295481545, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D1_count': 17626.238505382385, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D1_count': 246183.6689711246, 'cs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D1_count': 75691.4408426}
+Using 'TMP_ISSUE_D2_count' for requested stat 'TMP_ISSUE_D2'.
+
+Markdown table for TMP_ISSUE_D2:
+| Workload | l2 (TMP_ISSUE_D2) | l4 (TMP_ISSUE_D2) | gs2 (TMP_ISSUE_D2) | cs2 (TMP_ISSUE_D2) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 86301.3574 | 86769.9379 | 86004.9136 | 86339.2361 | 0.54% | -0.34% | 0.04% |
+| spec2017/rate_int_v2/mcf_r | 380359.7823 | 380245.4771 | 380415.3269 | 380731.5564 | -0.03% | 0.01% | 0.1% |
+| spec2017/rate_int_v2/omnetpp_r | 101408.3819 | 101644.4082 | 101493.4681 | 101415.9717 | 0.23% | 0.08% | 0.01% |
+| spec2017/rate_int_v2/perlbench_r_3 | 16248.6178 | 16274.7494 | 16206.9271 | 16274.7703 | 0.16% | -0.26% | 0.16% |
+| spec2017/rate_int_v2/xalancbmk_r | 229395.7181 | 229452.1898 | 228463.2071 | 229241.5763 | 0.02% | -0.41% | -0.07% |
+| spec2017/rate_int_v2/xz_r | 70103.8968 | 70107.5916 | 69998.0683 | 70131.016 | 0.01% | -0.15% | 0.04% |
+| Avg | 147302.9591 | 147415.7257 | 147096.9852 | 147355.6878 | 0.08% | -0.14% | 0.04% |
+Plotting 'TMP_ISSUE_D2' → TMP_ISSUE_D2_absolute.png, TMP_ISSUE_D2_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D2_count': 86301.35742444225, 'l2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D2_count': 380359.7822955797, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D2_count': 101408.38192537698, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D2_count': 16248.617781396177, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D2_count': 229395.71808385052, 'l2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D2_count': 70103.89680866, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D2_count': 86769.93793930068, 'l4 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D2_count': 380245.4771355695, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D2_count': 101644.408221541, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D2_count': 16274.749405937495, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D2_count': 229452.18976255308, 'l4 spec2017/rate_int_v2/xz_r TMP_ISSUE_D2_count': 70107.59156891, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D2_count': 86004.91359005569, 'gs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D2_count': 380415.3268879913, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D2_count': 101493.46807629254, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D2_count': 16206.92712343927, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D2_count': 228463.20711756562, 'gs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D2_count': 69998.06831158, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D2_count': 86339.23613562051, 'cs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D2_count': 380731.5564342274, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D2_count': 101415.97170750427, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D2_count': 16274.770251867703, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D2_count': 229241.57629799566, 'cs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D2_count': 70131.01599325}
+Using 'TMP_ISSUE_D3_count' for requested stat 'TMP_ISSUE_D3'.
+
+Markdown table for TMP_ISSUE_D3:
+| Workload | l2 (TMP_ISSUE_D3) | l4 (TMP_ISSUE_D3) | gs2 (TMP_ISSUE_D3) | cs2 (TMP_ISSUE_D3) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'TMP_ISSUE_D3' → TMP_ISSUE_D3_absolute.png, TMP_ISSUE_D3_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D3_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D3_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D3_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D3_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D3_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D3_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D3_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D3_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D3_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D3_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D3_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_ISSUE_D3_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D3_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D3_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D3_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D3_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D3_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D3_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D3_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D3_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D3_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D3_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D3_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D3_count': 0.0}
+Failed to generate plots for 'TMP_ISSUE_D3_count': float division by zero
+Using 'TMP_ISSUE_D4_count' for requested stat 'TMP_ISSUE_D4'.
+
+Markdown table for TMP_ISSUE_D4:
+| Workload | l2 (TMP_ISSUE_D4) | l4 (TMP_ISSUE_D4) | gs2 (TMP_ISSUE_D4) | cs2 (TMP_ISSUE_D4) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'TMP_ISSUE_D4' → TMP_ISSUE_D4_absolute.png, TMP_ISSUE_D4_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D4_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D4_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D4_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D4_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D4_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D4_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D4_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D4_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D4_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D4_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D4_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_ISSUE_D4_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D4_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D4_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D4_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D4_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D4_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D4_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_ISSUE_D4_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r TMP_ISSUE_D4_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_ISSUE_D4_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_ISSUE_D4_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_ISSUE_D4_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_ISSUE_D4_count': 0.0}
+Failed to generate plots for 'TMP_ISSUE_D4_count': float division by zero
+Using 'TMP_RT_REPLACE_count' for requested stat 'TMP_RT_REPLACE'.
+
+Markdown table for TMP_RT_REPLACE:
+| Workload | l2 (TMP_RT_REPLACE) | l4 (TMP_RT_REPLACE) | gs2 (TMP_RT_REPLACE) | cs2 (TMP_RT_REPLACE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'TMP_RT_REPLACE' → TMP_RT_REPLACE_absolute.png, TMP_RT_REPLACE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_REPLACE_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r TMP_RT_REPLACE_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_RT_REPLACE_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_REPLACE_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_REPLACE_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_RT_REPLACE_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_RT_REPLACE_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r TMP_RT_REPLACE_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_RT_REPLACE_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_REPLACE_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_RT_REPLACE_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_RT_REPLACE_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_REPLACE_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r TMP_RT_REPLACE_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_RT_REPLACE_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_REPLACE_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_REPLACE_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_RT_REPLACE_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_REPLACE_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r TMP_RT_REPLACE_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_RT_REPLACE_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_REPLACE_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_REPLACE_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_RT_REPLACE_count': 0.0}
+Failed to generate plots for 'TMP_RT_REPLACE_count': float division by zero
+Using 'TMP_RT_STALE_count' for requested stat 'TMP_RT_STALE'.
+
+Markdown table for TMP_RT_STALE:
+| Workload | l2 (TMP_RT_STALE) | l4 (TMP_RT_STALE) | gs2 (TMP_RT_STALE) | cs2 (TMP_RT_STALE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'TMP_RT_STALE' → TMP_RT_STALE_absolute.png, TMP_RT_STALE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_RT_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_RT_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_RT_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_RT_STALE_count': 0.0}
+Failed to generate plots for 'TMP_RT_STALE_count': float division by zero
+Using 'TMP_RT_STALE_REFS_count' for requested stat 'TMP_RT_STALE_REFS'.
+
+Markdown table for TMP_RT_STALE_REFS:
+| Workload | l2 (TMP_RT_STALE_REFS) | l4 (TMP_RT_STALE_REFS) | gs2 (TMP_RT_STALE_REFS) | cs2 (TMP_RT_STALE_REFS) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'TMP_RT_STALE_REFS' → TMP_RT_STALE_REFS_absolute.png, TMP_RT_STALE_REFS_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_REFS_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_REFS_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_REFS_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_REFS_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_REFS_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_RT_STALE_REFS_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_REFS_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_REFS_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_REFS_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_REFS_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_REFS_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_RT_STALE_REFS_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_REFS_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_REFS_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_REFS_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_REFS_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_REFS_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_RT_STALE_REFS_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_RT_STALE_REFS_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r TMP_RT_STALE_REFS_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_RT_STALE_REFS_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_RT_STALE_REFS_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_RT_STALE_REFS_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_RT_STALE_REFS_count': 0.0}
+Failed to generate plots for 'TMP_RT_STALE_REFS_count': float division by zero
+Using 'TMP_STALE_ISSUE_count' for requested stat 'TMP_STALE_ISSUE'.
+
+Markdown table for TMP_STALE_ISSUE:
+| Workload | l2 (TMP_STALE_ISSUE) | l4 (TMP_STALE_ISSUE) | gs2 (TMP_STALE_ISSUE) | cs2 (TMP_STALE_ISSUE) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'TMP_STALE_ISSUE' → TMP_STALE_ISSUE_absolute.png, TMP_STALE_ISSUE_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_STALE_ISSUE_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r TMP_STALE_ISSUE_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_STALE_ISSUE_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_STALE_ISSUE_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_STALE_ISSUE_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_STALE_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_STALE_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r TMP_STALE_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_STALE_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_STALE_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_STALE_ISSUE_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_STALE_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_STALE_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r TMP_STALE_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_STALE_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_STALE_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_STALE_ISSUE_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_STALE_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_STALE_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r TMP_STALE_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_STALE_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_STALE_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_STALE_ISSUE_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_STALE_ISSUE_count': 0.0}
+Failed to generate plots for 'TMP_STALE_ISSUE_count': float division by zero
+Using 'TMP_TRAIN_SKIP_count' for requested stat 'TMP_TRAIN_SKIP'.
+
+Markdown table for TMP_TRAIN_SKIP:
+| Workload | l2 (TMP_TRAIN_SKIP) | l4 (TMP_TRAIN_SKIP) | gs2 (TMP_TRAIN_SKIP) | cs2 (TMP_TRAIN_SKIP) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/mcf_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/omnetpp_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/perlbench_r_3 | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xalancbmk_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| spec2017/rate_int_v2/xz_r | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+| Avg | 0 | 0 | 0 | 0 | N/A | N/A | N/A |
+Plotting 'TMP_TRAIN_SKIP' → TMP_TRAIN_SKIP_absolute.png, TMP_TRAIN_SKIP_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_TRAIN_SKIP_count': 0.0, 'l2 spec2017/rate_int_v2/mcf_r TMP_TRAIN_SKIP_count': 0.0, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_TRAIN_SKIP_count': 0.0, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_TRAIN_SKIP_count': 0.0, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_TRAIN_SKIP_count': 0.0, 'l2 spec2017/rate_int_v2/xz_r TMP_TRAIN_SKIP_count': 0.0, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_TRAIN_SKIP_count': 0.0, 'l4 spec2017/rate_int_v2/mcf_r TMP_TRAIN_SKIP_count': 0.0, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_TRAIN_SKIP_count': 0.0, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_TRAIN_SKIP_count': 0.0, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_TRAIN_SKIP_count': 0.0, 'l4 spec2017/rate_int_v2/xz_r TMP_TRAIN_SKIP_count': 0.0, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_TRAIN_SKIP_count': 0.0, 'gs2 spec2017/rate_int_v2/mcf_r TMP_TRAIN_SKIP_count': 0.0, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_TRAIN_SKIP_count': 0.0, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_TRAIN_SKIP_count': 0.0, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_TRAIN_SKIP_count': 0.0, 'gs2 spec2017/rate_int_v2/xz_r TMP_TRAIN_SKIP_count': 0.0, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_TRAIN_SKIP_count': 0.0, 'cs2 spec2017/rate_int_v2/mcf_r TMP_TRAIN_SKIP_count': 0.0, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_TRAIN_SKIP_count': 0.0, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_TRAIN_SKIP_count': 0.0, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_TRAIN_SKIP_count': 0.0, 'cs2 spec2017/rate_int_v2/xz_r TMP_TRAIN_SKIP_count': 0.0}
+Failed to generate plots for 'TMP_TRAIN_SKIP_count': float division by zero
+Using 'TMP_SKIP_TRIG_count' for requested stat 'TMP_SKIP_TRIG'.
+
+Markdown table for TMP_SKIP_TRIG:
+| Workload | l2 (TMP_SKIP_TRIG) | l4 (TMP_SKIP_TRIG) | gs2 (TMP_SKIP_TRIG) | cs2 (TMP_SKIP_TRIG) | l4 speedup vs l2 (%) | gs2 speedup vs l2 (%) | cs2 speedup vs l2 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| spec2017/rate_int_v2/gcc_r_3 | 258491.6031 | 258273.3961 | 257943.8026 | 267364.4612 | -0.08% | -0.21% | 3.43% |
+| spec2017/rate_int_v2/mcf_r | 259529.3141 | 252126.7605 | 259666.5019 | 269061.4012 | -2.85% | 0.05% | 3.67% |
+| spec2017/rate_int_v2/omnetpp_r | 434.9859 | 453.926 | 404.926 | 438.3591 | 4.35% | -6.91% | 0.78% |
+| spec2017/rate_int_v2/perlbench_r_3 | 1034.0639 | 1047.4307 | 1012.6092 | 1036.2317 | 1.29% | -2.07% | 0.21% |
+| spec2017/rate_int_v2/xalancbmk_r | 75734.5753 | 82328.3839 | 78376.8615 | 75676.1196 | 8.71% | 3.49% | -0.08% |
+| spec2017/rate_int_v2/xz_r | 8912.9777 | 9048.3796 | 8610.5182 | 8933.9045 | 1.52% | -3.39% | 0.23% |
+| Avg | 100689.5867 | 100546.3795 | 101002.5366 | 103751.7462 | -0.14% | 0.31% | 3.04% |
+Plotting 'TMP_SKIP_TRIG' → TMP_SKIP_TRIG_absolute.png, TMP_SKIP_TRIG_speedup_vs_l2.png
+{'l2 spec2017/rate_int_v2/gcc_r_3 TMP_SKIP_TRIG_count': 258491.60307657078, 'l2 spec2017/rate_int_v2/mcf_r TMP_SKIP_TRIG_count': 259529.3141237845, 'l2 spec2017/rate_int_v2/omnetpp_r TMP_SKIP_TRIG_count': 434.98589200816514, 'l2 spec2017/rate_int_v2/perlbench_r_3 TMP_SKIP_TRIG_count': 1034.0639472006396, 'l2 spec2017/rate_int_v2/xalancbmk_r TMP_SKIP_TRIG_count': 75734.57527449171, 'l2 spec2017/rate_int_v2/xz_r TMP_SKIP_TRIG_count': 8912.97771232, 'l4 spec2017/rate_int_v2/gcc_r_3 TMP_SKIP_TRIG_count': 258273.3961168819, 'l4 spec2017/rate_int_v2/mcf_r TMP_SKIP_TRIG_count': 252126.7604507032, 'l4 spec2017/rate_int_v2/omnetpp_r TMP_SKIP_TRIG_count': 453.92603725663423, 'l4 spec2017/rate_int_v2/perlbench_r_3 TMP_SKIP_TRIG_count': 1047.4307179743073, 'l4 spec2017/rate_int_v2/xalancbmk_r TMP_SKIP_TRIG_count': 82328.38385774862, 'l4 spec2017/rate_int_v2/xz_r TMP_SKIP_TRIG_count': 9048.37962261, 'gs2 spec2017/rate_int_v2/gcc_r_3 TMP_SKIP_TRIG_count': 257943.80261035176, 'gs2 spec2017/rate_int_v2/mcf_r TMP_SKIP_TRIG_count': 259666.50192769704, 'gs2 spec2017/rate_int_v2/omnetpp_r TMP_SKIP_TRIG_count': 404.9260372566342, 'gs2 spec2017/rate_int_v2/perlbench_r_3 TMP_SKIP_TRIG_count': 1012.6092160060922, 'gs2 spec2017/rate_int_v2/xalancbmk_r TMP_SKIP_TRIG_count': 78376.8614603301, 'gs2 spec2017/rate_int_v2/xz_r TMP_SKIP_TRIG_count': 8610.51816571, 'cs2 spec2017/rate_int_v2/gcc_r_3 TMP_SKIP_TRIG_count': 267364.4612061115, 'cs2 spec2017/rate_int_v2/mcf_r TMP_SKIP_TRIG_count': 269061.40117461735, 'cs2 spec2017/rate_int_v2/omnetpp_r TMP_SKIP_TRIG_count': 438.3591285091858, 'cs2 spec2017/rate_int_v2/perlbench_r_3 TMP_SKIP_TRIG_count': 1036.2317296223173, 'cs2 spec2017/rate_int_v2/xalancbmk_r TMP_SKIP_TRIG_count': 75676.1196084437, 'cs2 spec2017/rate_int_v2/xz_r TMP_SKIP_TRIG_count': 8933.90446553}
+Wrote aggregates → aggregates.json

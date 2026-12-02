@@ -1,0 +1,239 @@
+=== lab4opt_full_b01 start 2026-11-29 23:17:53  avail_mem=13158MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+c0664774dd62: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+e573979f5081: Pulling fs layer
+251a8f247d54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+add79a878751: Pulling fs layer
+2dafbf745644: Pulling fs layer
+d11e6343d560: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+f84b1b5a438a: Download complete
+4f4fb700ef54: Download complete
+15e87d3cd5be: Download complete
+cfdc9cc3e445: Download complete
+c0664774dd62: Download complete
+d11e6343d560: Download complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+204a920ac8fa: Download complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+99b2afb02abe: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+4f4fb700ef54: Pull complete
+cfdc9cc3e445: Pull complete
+c0664774dd62: Pull complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+f84b1b5a438a: Pull complete
+15e87d3cd5be: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/deepsjeng_r/50298//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/deepsjeng_r/41830//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/deepsjeng_r/3284//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/exchange2_r/141811//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/exchange2_r/41002//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/exchange2_r/30781//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/gcc_r/17210//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/gcc_r/18096//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/gcc_r/2258//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/gcc_r_2/2707//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/gcc_r_2/20812//bp.stat.0.csv
+WARN: Couldn't find csv file /path/to/sci-root/simulations/lab4opt_full/final/spec2017/rate_int_v2/gcc_r_2/10399//bp.stat.0.csv
+WARN: The following simpoints were not found, and will be ignored for ALL configs:
+WARN: spec2017/rate_int_v2/deepsjeng_r:3284, spec2017/rate_int_v2/deepsjeng_r:41830, spec2017/rate_int_v2/deepsjeng_r:50298, spec2017/rate_int_v2/exchange2_r:141811, spec2017/rate_int_v2/exchange2_r:30781, spec2017/rate_int_v2/exchange2_r:41002, spec2017/rate_int_v2/gcc_r:17210, spec2017/rate_int_v2/gcc_r:18096, spec2017/rate_int_v2/gcc_r:2258, spec2017/rate_int_v2/gcc_r_2:10399, spec2017/rate_int_v2/gcc_r_2:20812, spec2017/rate_int_v2/gcc_r_2:2707
+Traceback (most recent call last):
+  File "/path/to/CSE220-project/scarab-infra/scarab_stats/stat_collector.py", line 88, in <module>
+    main()
+  File "/path/to/CSE220-project/scarab-infra/scarab_stats/stat_collector.py", line 75, in main
+    written = da.write_experiment_csv_numpy(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/CSE220-project/scarab-infra/scarab_stats/scarab_stats.py", line 1084, in write_experiment_csv_numpy
+    raise RuntimeError("Descriptor expands to zero simulation runs; nothing to collect.")
+RuntimeError: Descriptor expands to zero simulation runs; nothing to collect.
+Experiment '/path/to/sci-root/simulations/lab4opt_full' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, deepsjeng_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, exchange2_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_2, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_full_b01 end 2026-11-29 23:18:30 rc=0
+=== lab4opt_full_b02 start 2026-11-29 23:18:30  avail_mem=12754MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+e573979f5081: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+251a8f247d54: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+c0664774dd62: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+d11e6343d560: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+2dafbf745644: Pulling fs layer
+add79a878751: Pulling fs layer
+e2f2b0ef4361: Download complete
+15e87d3cd5be: Download complete
+add79a878751: Download complete
+4f4fb700ef54: Download complete
+cfdc9cc3e445: Download complete
+f84b1b5a438a: Download complete
+c0664774dd62: Download complete
+d11e6343d560: Download complete
+484610ae9eb6: Download complete
+2dafbf745644: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+204a920ac8fa: Download complete
+dc5ce22ae2d3: Download complete
+99b2afb02abe: Download complete
+a77e83efa5ca: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+99b2afb02abe: Pull complete
+add79a878751: Pull complete
+204a920ac8fa: Pull complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+4f4fb700ef54: Pull complete
+cfdc9cc3e445: Pull complete
+c0664774dd62: Pull complete
+d315aab8b18f: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+2dafbf745644: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.03704428672790527 seconds
+INFO: Postprocess took: 0.03786659240722656 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_full/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_full' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, gcc_r_4, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_5, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, leela_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, perlbench_r, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_full_b02 end 2026-11-29 23:19:07 rc=0
+=== lab4opt_full_b03 start 2026-11-29 23:19:07  avail_mem=12504MB
+cp: cannot create regular file '/path/to/sci-root/simulations/lab4opt_full/scarab/src/scarab_63fc7eb-dirty_13': Text file busy
+Error response from daemon: conflict: unable to delete allbench_traces:988ab9a26077 (must be forced) - container f728597e6f84 is using its referenced image 6b4707c1cb96
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.04262137413024902 seconds
+INFO: Postprocess took: 0.04347062110900879 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_full/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_full' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, perlbench_r_2, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, x264_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, x264_r_2, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, x264_r_3, None, memtrace] is a valid simulation option.
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_full_b03 end 2026-11-29 23:19:44 rc=0
+=== lab4opt_full_b04 start 2026-11-29 23:19:44  avail_mem=12010MB
+cp: cannot create regular file '/path/to/sci-root/simulations/lab4opt_full/scarab/src/scarab_63fc7eb-dirty_13': Text file busy
+Error response from daemon: conflict: unable to delete allbench_traces:988ab9a26077 (must be forced) - container 9e35fbd4542d is using its referenced image 6b4707c1cb96
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.02350592613220215 seconds
+INFO: Postprocess took: 0.024296283721923828 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_full/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_full' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, xz_r_2, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xz_r_3, None, memtrace] is a valid simulation option.
+Detected 12 active container(s) for experiment 'lab4opt_full'. Continuing; active jobs will be skipped.
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_full_b04 end 2026-11-29 23:19:47 rc=0
+=== all batches done 2026-11-29 23:20:15; visualize -> /path/to/CSE220-project/round2-lab4opt/results/lab4opt_full_visualize.txt

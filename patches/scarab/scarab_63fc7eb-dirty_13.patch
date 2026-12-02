@@ -1,0 +1,2217 @@
+diff --git a/src/cmp_model.c b/src/cmp_model.c
+index 4a8ea26..eb7f0a8 100644
+--- a/src/cmp_model.c
++++ b/src/cmp_model.c
+@@ -49,6 +49,7 @@
+ #include "dvfs/perf_pred.h"
+ #include "memory/cache_part.h"
+ #include "prefetcher/D_JOLT.h"
++#include "prefetcher/load_prof.h"
+ #include "prefetcher/FNL+MMA.h"
+ #include "prefetcher/eip.h"
+ #include "prefetcher/fdip.h"
+@@ -309,6 +310,7 @@ void cmp_debug() {
+ /* cmp_done: */
+ 
+ void cmp_done() {
++  load_prof_done();
+   if (PREF_FRAMEWORK_ON)
+     pref_done();
+   if (DVFS_ON)
+diff --git a/src/dcache_stage.c b/src/dcache_stage.c
+index 81bc791..62633bd 100644
+--- a/src/dcache_stage.c
++++ b/src/dcache_stage.c
+@@ -44,6 +44,7 @@
+ #include "memory/memory.param.h"
+ #include "prefetcher//stream.param.h"
+ #include "prefetcher/pref.param.h"
++#include "prefetcher/load_prof.h"
+ 
+ #include "bp/bp.h"
+ #include "prefetcher/l2l1pref.h"
+@@ -914,6 +915,8 @@ static inline void dcache_fill_process_cacheline(Mem_Req* req, Dcache_Data* data
+       continue;
+     }
+ 
++    load_prof_fill(op, req);
++
+     /* Verify proc_id consistency only for valid ops we're going to process */
+     ASSERT(dc->proc_id, dc->proc_id == op->proc_id);
+     ASSERT(dc->proc_id, op->proc_id == req->proc_id);
+diff --git a/src/memory/memory.c b/src/memory/memory.c
+index d81b2d9..5e1ba17 100644
+--- a/src/memory/memory.c
++++ b/src/memory/memory.c
+@@ -46,6 +46,7 @@
+ #include "memory.param.h"
+ #include "prefetcher//stream.param.h"
+ #include "prefetcher/pref.param.h"
++#include "prefetcher/load_prof.h"
+ 
+ #include "bp/bp.h"
+ #include "dvfs/perf_pred.h"
+@@ -1319,6 +1320,8 @@ static Flag mem_process_mlc_miss_access(Mem_Req* req, Addr* line_addr, MLC_Data*
+       STAT_EVENT(req->proc_id, CORE_MLC_MISS);
+       STAT_EVENT(req->proc_id, MLC_MISS_ONPATH + req->off_path);
+     }
++    if (req->type == MRT_DFETCH && !req->off_path)
++      load_prof_mlc_req_miss(req->proc_id, req->loadPC);
+     STAT_EVENT(req->proc_id, MLC_MISS_ALL);
+     STAT_EVENT(req->proc_id, MLC_MISS_ALL_ONPATH + req->off_path);
+ 
+diff --git a/src/node_stage.c b/src/node_stage.c
+index c229eea..d2b8252 100644
+--- a/src/node_stage.c
++++ b/src/node_stage.c
+@@ -27,6 +27,7 @@
+  ***************************************************************************************/
+ 
+ #include "node_stage.h"
++#include "prefetcher/load_prof.h"
+ 
+ #include <stdio.h>
+ #include <unistd.h>
+@@ -526,6 +527,8 @@ void node_retire() {
+ 
+     STAT_EVENT(op->proc_id, RET_ALL_INST);
+ 
++    load_prof_retire(op);
++
+     remove_from_seq_op_list(td, op);
+ 
+     if (op->uop->cf_type) {
+diff --git a/src/op_info.h b/src/op_info.h
+index 03b6b3a..a5a3302 100644
+--- a/src/op_info.h
++++ b/src/op_info.h
+@@ -94,6 +94,11 @@ struct Op_Info_struct {
+   Flag l1_miss_satisfied;   // l1 miss caused by this op is already satisfied
+   Flag dep_on_l1_miss;      // op is waiting for an l1_miss to be satisfied
+   Flag was_dep_on_l1_miss;  // op was waiting for an l1_miss to be satisfied, but not any more
++
++  // Lab4 load profiler: set when the dcache fill that woke this op returns
++  Flag an_filled;    // the op was woken by a dcache fill (it waited on a mem_req)
++  Flag an_mlc_miss;  // that mem_req missed the MLC
++  Flag an_llc_miss;  // that mem_req missed the LLC
+ };
+ 
+ /**************************************************************************************/
+diff --git a/src/param_files.def b/src/param_files.def
+index 7f2533b..1685dd9 100644
+--- a/src/param_files.def
++++ b/src/param_files.def
+@@ -42,6 +42,7 @@
+ #include "prefetcher/pref_ghb.param.def"
+ #include "prefetcher/pref_stride.param.def"
+ #include "prefetcher/pref_stridepc.param.def"
++#include "prefetcher/pref_lab4.param.def"
+ #include "prefetcher/pref_phase.param.def"
+ #include "prefetcher/pref_2dc.param.def"
+ #include "prefetcher/pref_markov.param.def"
+diff --git a/src/prefetcher/pref.param.def b/src/prefetcher/pref.param.def
+index d145ac0..be66f57 100644
+--- a/src/prefetcher/pref.param.def
++++ b/src/prefetcher/pref.param.def
+@@ -209,3 +209,12 @@ DEF_PARAM(uoc_zero_latency_pref         , UOC_ZERO_LATENCY_PREF            , Fla
+ // the UL1 (LLC) request queue. Lets L1D-targeted prefetchers actually populate the
+ // L1D. Default FALSE preserves the legacy forward-to-UL1 behavior.
+ DEF_PARAM(pref_dl0_fill_dcache          , PREF_DL0_FILL_DCACHE             , Flag    , Flag    , FALSE, )
++
++// Lab4 load-PC profiler (analysis only; no effect on timing). At retire it records,
++// per load PC, dcache/MLC/LLC misses, address deltas, unique addresses and the load
++// that produced the address registers; dumps one CSV per run at the end.
++DEF_PARAM(load_prof_on                  , LOAD_PROF_ON                     , Flag    , Flag    , FALSE, )
++// Directory for the profile CSVs ("" = OUTPUT_DIR). File name is derived from OUTPUT_DIR.
++DEF_PARAM(load_prof_dir                 , LOAD_PROF_DIR                    , char*   , string  , ""   , )
++// Number of leading addresses kept per PC for the address-sample file.
++DEF_PARAM(load_prof_sample              , LOAD_PROF_SAMPLE                 , uns     , uns     , 256  , )
+diff --git a/src/prefetcher/pref.stat.def b/src/prefetcher/pref.stat.def
+index b132d33..f245e64 100644
+--- a/src/prefetcher/pref.stat.def
++++ b/src/prefetcher/pref.stat.def
+@@ -535,4 +535,53 @@ DEF_STAT(FNLMMA_PREFETCH_TYPE0, DIST, NO_RATIO)
+ DEF_STAT(FNLMMA_PREFETCH_TYPE1, COUNT, NO_RATIO)
+ DEF_STAT(FNLMMA_PREFETCH_TYPE2, COUNT, NO_RATIO)
+ DEF_STAT(FNLMMA_PREFETCH_TYPE3, COUNT, NO_RATIO)
+-DEF_STAT(FNLMMA_PREFETCH_TYPE4, DIST, NO_RATIO)
+\ No newline at end of file
++DEF_STAT(FNLMMA_PREFETCH_TYPE4, DIST, NO_RATIO)
++/* Lab4 prefetchers */
++DEF_STAT(IPCP_ISSUE_GS        , COUNT, NO_RATIO)
++DEF_STAT(IPCP_ISSUE_CS        , COUNT, NO_RATIO)
++DEF_STAT(IPCP_ISSUE_CPLX      , COUNT, NO_RATIO)
++DEF_STAT(IPCP_ISSUE_NL        , COUNT, NO_RATIO)
++DEF_STAT(IPCP_USEFUL_GS       , COUNT, NO_RATIO)
++DEF_STAT(IPCP_USEFUL_CS       , COUNT, NO_RATIO)
++DEF_STAT(IPCP_USEFUL_CPLX     , COUNT, NO_RATIO)
++DEF_STAT(IPCP_USEFUL_NL       , COUNT, NO_RATIO)
++DEF_STAT(IPCP_SHADOW_ISSUE    , COUNT, NO_RATIO)
++DEF_STAT(SPP_ISSUE_NEAR       , COUNT, NO_RATIO)
++DEF_STAT(SPP_ISSUE_FAR        , COUNT, NO_RATIO)
++DEF_STAT(TMP_ISSUE            , COUNT, NO_RATIO)
++DEF_STAT(TMP_L0_ISSUE         , COUNT, NO_RATIO)
++DEF_STAT(TMP_META_INSERT      , COUNT, NO_RATIO)
++/* lab4-opt diagnostics (evaluation only: no predictor decision reads them) */
++DEF_STAT(IPCP_ATTEMPT         , COUNT, NO_RATIO)
++DEF_STAT(IPCP_Q_MATCH         , COUNT, NO_RATIO)
++DEF_STAT(IPCP_Q_REJECT        , COUNT, NO_RATIO)
++DEF_STAT(IPCP_RR_FILTER       , COUNT, NO_RATIO)
++DEF_STAT(IPCP_RR_SUPPRESS_REJ , COUNT, NO_RATIO)
++DEF_STAT(IPCP_RR_SUPPRESS_SHADOW, COUNT, NO_RATIO)
++DEF_STAT(IPCP_SHADOW_DUP      , COUNT, NO_RATIO)
++DEF_STAT(IPCP_DIR_VICTIM      , COUNT, NO_RATIO)
++DEF_STAT(IPCP_LATE_GS         , COUNT, NO_RATIO)
++DEF_STAT(IPCP_LATE_CS         , COUNT, NO_RATIO)
++DEF_STAT(IPCP_LEAD_UP         , COUNT, NO_RATIO)
++DEF_STAT(IPCP_LEAD_DOWN       , COUNT, NO_RATIO)
++DEF_STAT(IPCP_LEAD_GS_SUM     , COUNT, NO_RATIO)
++DEF_STAT(IPCP_LEAD_CS_SUM     , COUNT, NO_RATIO)
++DEF_STAT(SPP_ATTEMPT          , COUNT, NO_RATIO)
++DEF_STAT(SPP_Q_MATCH          , COUNT, NO_RATIO)
++DEF_STAT(SPP_Q_REJECT         , COUNT, NO_RATIO)
++DEF_STAT(SPP_FILTER_HIT       , COUNT, NO_RATIO)
++DEF_STAT(SPP_FILTER_STALE     , COUNT, NO_RATIO)
++DEF_STAT(SPP_REJECT_CREDIT    , COUNT, NO_RATIO)
++DEF_STAT(TMP_ATTEMPT          , COUNT, NO_RATIO)
++DEF_STAT(TMP_Q_MATCH          , COUNT, NO_RATIO)
++DEF_STAT(TMP_Q_REJECT         , COUNT, NO_RATIO)
++DEF_STAT(TMP_ISSUE_D1         , COUNT, NO_RATIO)
++DEF_STAT(TMP_ISSUE_D2         , COUNT, NO_RATIO)
++DEF_STAT(TMP_ISSUE_D3         , COUNT, NO_RATIO)
++DEF_STAT(TMP_ISSUE_D4         , COUNT, NO_RATIO)
++DEF_STAT(TMP_RT_REPLACE       , COUNT, NO_RATIO)
++DEF_STAT(TMP_RT_STALE         , COUNT, NO_RATIO)
++DEF_STAT(TMP_RT_STALE_REFS    , COUNT, NO_RATIO)
++DEF_STAT(TMP_STALE_ISSUE      , COUNT, NO_RATIO)
++DEF_STAT(TMP_TRAIN_SKIP       , COUNT, NO_RATIO)
++DEF_STAT(TMP_SKIP_TRIG        , COUNT, NO_RATIO)
+diff --git a/src/prefetcher/pref_common.c b/src/prefetcher/pref_common.c
+index cdc0c51..2f6b064 100644
+--- a/src/prefetcher/pref_common.c
++++ b/src/prefetcher/pref_common.c
+@@ -57,6 +57,9 @@
+ #include "prefetcher/pref_2dc.h"
+ #include "prefetcher/pref_ghb.h"
+ #include "prefetcher/pref_markov.h"
++#include "prefetcher/pref_ipcp.h"
++#include "prefetcher/pref_spp.h"
++#include "prefetcher/pref_tmp.h"
+ #include "prefetcher/pref_phase.h"
+ 
+ #include "cmp_model.h"
+@@ -501,6 +504,12 @@ void pref_umlc_cache_fill(uns8 proc_id, Addr fill_addr, Flag prefetch, Addr evic
+ 
+ /* Adds a prefetch to a level's queue. With filter on, a line already queued is dropped
+    as matched; a full queue drops the new prefetch, or with overwrite its oldest one. */
++static Pref_Queue_Result last_queue_result = PREF_QUEUE_ADDED;
++
++Pref_Queue_Result pref_last_queue_result(void) {
++  return last_queue_result;
++}
++
+ static Flag pref_queue_add(List* q, Pref_Mem_Req* req, Flag filter, Stat_Enum matched_stat, uns cap,
+                            Flag overwrite_on_full, Stat_Enum full_stat) {
+   if (filter) {
+@@ -508,23 +517,29 @@ static Flag pref_queue_add(List* q, Pref_Mem_Req* req, Flag filter, Stat_Enum ma
+       Pref_Mem_Req* r = (Pref_Mem_Req*)&e->data;
+       if ((r->line_addr >> LOG2(DCACHE_LINE_SIZE)) == (req->line_addr >> LOG2(DCACHE_LINE_SIZE))) {
+         STAT_EVENT(0, matched_stat);
++        last_queue_result = PREF_QUEUE_MATCHED;
+         return TRUE;
+       }
+     }
+   }
+   if (q->count >= (int)cap) {
+     STAT_EVENT_ALL(full_stat);
+-    if (!overwrite_on_full)
++    if (!overwrite_on_full) {
++      last_queue_result = PREF_QUEUE_REJECTED;
+       return FALSE;
++    }
+     dl_list_remove_head(q);
+   }
+   *(Pref_Mem_Req*)dl_list_add_tail(q) = *req;
++  last_queue_result = PREF_QUEUE_ADDED;
+   return TRUE;
+ }
+ 
+ Flag pref_addto_dl0req_queue(uns8 proc_id, Addr line_index, uns8 prefetcher_id) {
+-  if (!line_index)  // addr = 0
++  if (!line_index) {  // addr = 0
++    last_queue_result = PREF_QUEUE_ADDED;
+     return TRUE;
++  }
+   Pref_Mem_Req req = {.proc_id = proc_id,
+                       .line_addr = line_index << LOG2(DCACHE_LINE_SIZE),
+                       .line_index = line_index,
+@@ -536,8 +551,10 @@ Flag pref_addto_dl0req_queue(uns8 proc_id, Addr line_index, uns8 prefetcher_id)
+ }
+ 
+ Flag pref_addto_umlc_req_queue(uns8 proc_id, Addr line_index, uns8 prefetcher_id) {
+-  if (!line_index)  // addr = 0
++  if (!line_index) {  // addr = 0
++    last_queue_result = PREF_QUEUE_ADDED;
+     return TRUE;
++  }
+   /* Its MLC lookup resolves after the MLC's latency, as a demand's does. */
+   Pref_Mem_Req req = {.proc_id = proc_id,
+                       .line_addr = line_index << LOG2(DCACHE_LINE_SIZE),
+@@ -555,8 +572,10 @@ Flag pref_addto_ul1req_queue(uns8 proc_id, Addr line_index, uns8 prefetcher_id)
+ 
+ Flag pref_addto_ul1req_queue_set(uns8 proc_id, Addr line_index, uns8 prefetcher_id, uns distance, Addr loadPC,
+                                  uns32 global_hist, Flag bw) {
+-  if (!line_index)  // addr = 0
++  if (!line_index) {  // addr = 0
++    last_queue_result = PREF_QUEUE_ADDED;
+     return TRUE;
++  }
+   /* Its LLC lookup resolves after the LLC's latency, as a demand's does. */
+   Pref_Mem_Req req = {.proc_id = proc_id,
+                       .line_addr = line_index << LOG2(DCACHE_LINE_SIZE),
+diff --git a/src/prefetcher/pref_common.h b/src/prefetcher/pref_common.h
+index 7420591..e125d90 100644
+--- a/src/prefetcher/pref_common.h
++++ b/src/prefetcher/pref_common.h
+@@ -233,6 +233,12 @@ Flag pref_addto_dest_req_queue(uns8 proc_id, HWP_Type dest, Addr line_index, uns
+ Flag pref_addto_dest_req_queue_set(uns8 proc_id, HWP_Type dest, Addr line_index, uns8 prefetcher_id, uns distance,
+                                    Addr loadPC, uns32 global_hist, Flag bw);
+ 
++/* Outcome of the most recent pref_addto_*req_queue call. The Flag those calls return is
++   TRUE both for a fresh insertion and for a match with an already queued request; this
++   tells the two apart (and a full-queue rejection) for statistics. */
++typedef enum { PREF_QUEUE_ADDED = 0, PREF_QUEUE_MATCHED, PREF_QUEUE_REJECTED } Pref_Queue_Result;
++Pref_Queue_Result pref_last_queue_result(void);
++
+ /* Instance registry, filled in pref_init by parsing the per-level list params
+    --pref_{dcache,mlc,l1}_prefetchers (TYPE_<name>,DEST_<level> pairs). A
+    prefetcher's init_func queries which of its training levels have an instance
+diff --git a/src/prefetcher/pref_table.def b/src/prefetcher/pref_table.def
+index d6573bb..3a9e030 100644
+--- a/src/prefetcher/pref_table.def
++++ b/src/prefetcher/pref_table.def
+@@ -84,6 +84,24 @@ HWP pref_table [] = {
+           pref_markov_umlc_miss,        		NULL,  	pref_markov_umlc_prefhit,   		
+ 	    pref_markov_ul1_miss, 		NULL,    pref_markov_ul1_prefhit  , NULL, NULL   }, 
+ 
++    { "ipcp",  NULL,   		pref_ipcp_init,  	NULL,
++                  NULL,
++	 	  pref_ipcp_dl0_miss,	pref_ipcp_dl0_hit,   	pref_ipcp_dl0_pref_hit,
++          pref_ipcp_umlc_miss,  pref_ipcp_umlc_hit,  	pref_ipcp_umlc_pref_hit,
++	    NULL, 		NULL,    NULL  , NULL, NULL   },
++
++    { "spp",  NULL,   		pref_spp_init,  	NULL,
++                  NULL,
++	 	  pref_spp_dl0_miss,	pref_spp_dl0_hit,   	pref_spp_dl0_pref_hit,
++          pref_spp_umlc_miss,  pref_spp_umlc_hit,  	pref_spp_umlc_pref_hit,
++	    NULL, 		NULL,    NULL  , NULL, NULL   },
++
++    { "tmp",  NULL,   		pref_tmp_init,  	NULL,
++                  NULL,
++	 	  pref_tmp_dl0_miss,	NULL,   	pref_tmp_dl0_pref_hit,
++          pref_tmp_umlc_miss,  pref_tmp_umlc_hit,  	pref_tmp_umlc_pref_hit,
++	    NULL, 		NULL,    NULL  , NULL, NULL   },
++
+     { NULL,  NULL,   		NULL,    		NULL,
+                   NULL,
+ 		  NULL,        		NULL,      		NULL,      
+diff --git a/src/prefetcher/load_prof.cc b/src/prefetcher/load_prof.cc
+new file mode 100644
+index 0000000..7996625
+--- /dev/null
++++ b/src/prefetcher/load_prof.cc
+@@ -0,0 +1,305 @@
++/***************************************************************************************
++ * File         : prefetcher/load_prof.cc
++ * Description  : Lab4 load-PC profiler. See load_prof.h. Analysis instrumentation only:
++ *                it reads op/req state, never changes it, and is off by default.
++ *
++ * Output (one per run, named after OUTPUT_DIR's path below "simulations/"):
++ *   <tag>.loadprof.csv    one row per load PC that missed the dcache or the MLC
++ *   <tag>.loadaddr.csv    first LOAD_PROF_SAMPLE addresses of the top PCs
++ ***************************************************************************************/
++
++#include "prefetcher/load_prof.h"
++
++extern "C" {
++#include "globals/assert.h"
++#include "globals/global_defs.h"
++#include "globals/global_types.h"
++#include "globals/global_vars.h"
++#include "globals/utils.h"
++
++#include "core.param.h"
++#include "general.param.h"
++#include "isa/isa_macros.h"
++#include "memory/mem_req.h"
++#include "op.h"
++#include "prefetcher/pref.param.h"
++}
++
++#include <algorithm>
++#include <cstdio>
++#include <climits>
++#include <cstdlib>
++#include <cstring>
++#include <string>
++#include <unordered_map>
++#include <unordered_set>
++#include <vector>
++
++namespace {
++
++constexpr size_t kMaxDeltas = 1024;   // distinct deltas tracked per PC; the rest go to "other"
++constexpr size_t kMaxProducers = 64;  // distinct producer PCs tracked per PC
++constexpr int kTaintWidth = 2;        // producer load PCs kept per register
++
++struct PcProf {
++  uint64_t acc = 0;           // retired on-path accesses
++  uint64_t dc_miss = 0;       // of which missed the dcache
++  uint64_t mlc_miss_op = 0;   // waited on a request that missed the MLC
++  uint64_t llc_miss_op = 0;   // waited on a request that missed the LLC
++  uint64_t mlc_miss_req = 0;  // MLC demand-load misses attributed to this PC (per request)
++  uint64_t last_va = 0;
++  bool has_last = false;
++  uint64_t n_delta = 0;
++  uint64_t delta_other = 0;
++  std::unordered_map<int64_t, uint64_t> deltas;
++  uint64_t line_changes = 0;  // consecutive accesses that changed line
++  uint64_t line_next = 0;     // ... by exactly +1 line
++  std::unordered_set<uint64_t> uniq;
++  uint64_t n_with_prod = 0;  // instances whose address came from a load
++  uint64_t prod_other = 0;
++  std::unordered_map<uint64_t, uint64_t> prods;
++  std::vector<uint64_t> sample;
++};
++
++struct CoreProf {
++  std::unordered_map<uint64_t, PcProf> pcs;
++  uint64_t taint[NUM_REG_IDS][kTaintWidth] = {};
++};
++
++std::vector<CoreProf>* g_prof = nullptr;
++
++bool recording(uns proc_id) {
++  if (!LOAD_PROF_ON)
++    return false;
++  if (FULL_WARMUP && !warmup_dump_done[proc_id])
++    return false;
++  if (!g_prof)
++    g_prof = new std::vector<CoreProf>(NUM_CORES);
++  return true;
++}
++
++void taint_merge(uint64_t dst[kTaintWidth], const uint64_t src[kTaintWidth]) {
++  for (int i = 0; i < kTaintWidth; i++) {
++    uint64_t p = src[i];
++    if (!p)
++      continue;
++    bool dup = false;
++    int free_slot = -1;
++    for (int j = 0; j < kTaintWidth; j++) {
++      if (dst[j] == p)
++        dup = true;
++      if (!dst[j] && free_slot < 0)
++        free_slot = j;
++    }
++    if (!dup && free_slot >= 0)
++      dst[free_slot] = p;
++  }
++}
++
++std::string out_tag() {
++  std::string dir = OUTPUT_DIR ? OUTPUT_DIR : ".";
++  char resolved[PATH_MAX];
++  if (realpath(dir.c_str(), resolved))
++    dir = resolved;
++  size_t pos = dir.find("simulations/");
++  std::string tag = pos == std::string::npos ? dir : dir.substr(pos + strlen("simulations/"));
++  while (!tag.empty() && tag.back() == '/')
++    tag.pop_back();
++  for (char& c : tag)
++    if (c == '/')
++      c = '.';
++  if (tag.empty() || tag == ".")
++    tag = "run";
++  return tag;
++}
++
++}  // namespace
++
++extern "C" {
++
++void load_prof_fill(Op* op, Mem_Req* req) {
++  if (!LOAD_PROF_ON)
++    return;
++  op->engine_info.an_filled = TRUE;
++  op->engine_info.an_mlc_miss = req->mlc_miss;
++  op->engine_info.an_llc_miss = req->l1_miss;
++}
++
++void load_prof_mlc_req_miss(uns8 proc_id, Addr pc) {
++  if (!recording(proc_id) || !pc)
++    return;
++  (*g_prof)[proc_id].pcs[pc].mlc_miss_req++;
++}
++
++void load_prof_retire(Op* op) {
++  if (!recording(op->proc_id))
++    return;
++  CoreProf& cp = (*g_prof)[op->proc_id];
++  const Static_Op_Info* u = op->uop;
++
++  // taint carried by the source registers (for a load: its address registers)
++  uint64_t src_taint[kTaintWidth] = {};
++  for (uns i = 0; i < u->num_src_regs; i++) {
++    uns id = u->srcs[i].id;
++    if (id < NUM_REG_IDS)
++      taint_merge(src_taint, cp.taint[id]);
++  }
++
++  const bool is_load = u->mem_type == MEM_LD;
++  if (is_load) {
++    const uint64_t pc = op->inst->addr;
++    const uint64_t va = op->oracle_info.va;
++    PcProf& p = cp.pcs[pc];
++    p.acc++;
++    if (op->oracle_info.dcmiss) {
++      p.dc_miss++;
++      if (op->engine_info.an_filled) {
++        p.mlc_miss_op += op->engine_info.an_mlc_miss ? 1 : 0;
++        p.llc_miss_op += op->engine_info.an_llc_miss ? 1 : 0;
++      }
++    }
++    if (p.has_last) {
++      int64_t d = (int64_t)(va - p.last_va);
++      p.n_delta++;
++      auto it = p.deltas.find(d);
++      if (it != p.deltas.end())
++        it->second++;
++      else if (p.deltas.size() < kMaxDeltas)
++        p.deltas.emplace(d, 1);
++      else
++        p.delta_other++;
++      int64_t ld = (int64_t)((va >> 6) - (p.last_va >> 6));
++      if (ld != 0) {
++        p.line_changes++;
++        if (ld == 1)
++          p.line_next++;
++      }
++    }
++    p.last_va = va;
++    p.has_last = true;
++    p.uniq.insert(va);
++    if (p.sample.size() < LOAD_PROF_SAMPLE)
++      p.sample.push_back(va);
++
++    bool any = false;
++    for (int i = 0; i < kTaintWidth; i++) {
++      uint64_t prod = src_taint[i];
++      if (!prod)
++        continue;
++      any = true;
++      auto it = p.prods.find(prod);
++      if (it != p.prods.end())
++        it->second++;
++      else if (p.prods.size() < kMaxProducers)
++        p.prods.emplace(prod, 1);
++      else
++        p.prod_other++;
++    }
++    if (any)
++      p.n_with_prod++;
++  }
++
++  // destination taint: a load produces its own PC, anything else forwards its sources
++  for (uns i = 0; i < u->num_dest_regs; i++) {
++    uns id = u->dests[i].id;
++    if (id >= NUM_REG_IDS)
++      continue;
++    if (is_load) {
++      cp.taint[id][0] = op->inst->addr;
++      for (int j = 1; j < kTaintWidth; j++)
++        cp.taint[id][j] = 0;
++    } else {
++      for (int j = 0; j < kTaintWidth; j++)
++        cp.taint[id][j] = src_taint[j];
++    }
++  }
++}
++
++void load_prof_done(void) {
++  if (!LOAD_PROF_ON || !g_prof)
++    return;
++  std::string dir = (LOAD_PROF_DIR && LOAD_PROF_DIR[0]) ? LOAD_PROF_DIR : (OUTPUT_DIR ? OUTPUT_DIR : ".");
++  std::string tag = out_tag();
++  for (uns proc = 0; proc < NUM_CORES; proc++) {
++    CoreProf& cp = (*g_prof)[proc];
++    std::string suffix = NUM_CORES > 1 ? (".core" + std::to_string(proc)) : "";
++    std::string fn = dir + "/" + tag + suffix + ".loadprof.csv";
++    FILE* f = fopen(fn.c_str(), "w");
++    if (!f) {
++      fprintf(stderr, "load_prof: cannot open %s\n", fn.c_str());
++      continue;
++    }
++    fprintf(f,
++            "pc,acc,dc_miss,mlc_miss_req,mlc_miss_op,llc_miss_op,uniq_addr,uniq_line,n_delta,zero_delta,"
++            "delta64,d1,c1,d2,c2,d3,c3,delta_other,line_changes,line_next,n_with_prod,"
++            "p1,p1c,p2,p2c,p3,p3c,self_prod\n");
++    std::vector<std::pair<uint64_t, PcProf*>> rows;
++    for (auto& kv : cp.pcs)
++      if (kv.second.dc_miss || kv.second.mlc_miss_req)
++        rows.emplace_back(kv.first, &kv.second);
++    std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) { return a.second->dc_miss > b.second->dc_miss; });
++
++    for (auto& r : rows) {
++      PcProf& p = *r.second;
++      std::unordered_set<uint64_t> lines;
++      for (uint64_t a : p.uniq)
++        lines.insert(a >> 6);
++      std::vector<std::pair<int64_t, uint64_t>> ds;
++      uint64_t zero = 0, d64 = 0;
++      for (auto& kv : p.deltas) {
++        if (kv.first == 0)
++          zero = kv.second;
++        else
++          ds.emplace_back(kv.first, kv.second);
++        if (kv.first == 64)
++          d64 = kv.second;
++      }
++      std::sort(ds.begin(), ds.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
++      std::vector<std::pair<uint64_t, uint64_t>> ps(p.prods.begin(), p.prods.end());
++      std::sort(ps.begin(), ps.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
++      uint64_t self = p.prods.count(r.first) ? p.prods[r.first] : 0;
++      fprintf(f, "0x%llx,%llu,%llu,%llu,%llu,%llu,%zu,%zu,%llu,%llu,%llu", (unsigned long long)r.first,
++              (unsigned long long)p.acc, (unsigned long long)p.dc_miss, (unsigned long long)p.mlc_miss_req,
++              (unsigned long long)p.mlc_miss_op, (unsigned long long)p.llc_miss_op, p.uniq.size(), lines.size(),
++              (unsigned long long)p.n_delta, (unsigned long long)zero, (unsigned long long)d64);
++      for (size_t i = 0; i < 3; i++) {
++        if (i < ds.size())
++          fprintf(f, ",%lld,%llu", (long long)ds[i].first, (unsigned long long)ds[i].second);
++        else
++          fprintf(f, ",,0");
++      }
++      fprintf(f, ",%llu,%llu,%llu,%llu", (unsigned long long)p.delta_other, (unsigned long long)p.line_changes,
++              (unsigned long long)p.line_next, (unsigned long long)p.n_with_prod);
++      for (size_t i = 0; i < 3; i++) {
++        if (i < ps.size())
++          fprintf(f, ",0x%llx,%llu", (unsigned long long)ps[i].first, (unsigned long long)ps[i].second);
++        else
++          fprintf(f, ",,0");
++      }
++      fprintf(f, ",%llu\n", (unsigned long long)self);
++    }
++    fclose(f);
++
++    // address samples for the top PCs by dcache misses and by MLC misses (union)
++    std::unordered_set<uint64_t> top;
++    for (size_t i = 0; i < rows.size() && i < 20; i++)
++      top.insert(rows[i].first);
++    std::sort(rows.begin(), rows.end(),
++              [](const auto& a, const auto& b) { return a.second->mlc_miss_req > b.second->mlc_miss_req; });
++    for (size_t i = 0; i < rows.size() && i < 20; i++)
++      top.insert(rows[i].first);
++    std::string fa = dir + "/" + tag + suffix + ".loadaddr.csv";
++    FILE* g = fopen(fa.c_str(), "w");
++    if (g) {
++      fprintf(g, "pc,idx,va\n");
++      for (uint64_t pc : top) {
++        PcProf& p = cp.pcs[pc];
++        for (size_t i = 0; i < p.sample.size(); i++)
++          fprintf(g, "0x%llx,%zu,0x%llx\n", (unsigned long long)pc, i, (unsigned long long)p.sample[i]);
++      }
++      fclose(g);
++    }
++  }
++}
++
++}  // extern "C"
+diff --git a/src/prefetcher/load_prof.h b/src/prefetcher/load_prof.h
+new file mode 100644
+index 0000000..5239fc6
+--- /dev/null
++++ b/src/prefetcher/load_prof.h
+@@ -0,0 +1,28 @@
++/***************************************************************************************
++ * File         : prefetcher/load_prof.h
++ * Description  : Lab4 load-PC profiler (analysis only, --load_prof_on). Records, in
++ *                program order at retire, per static load PC: accesses, dcache misses,
++ *                MLC/LLC misses of the request it waited on, MLC demand misses per
++ *                request, byte-address deltas, unique addresses and the load PC(s) that
++ *                produced its address registers (register dataflow taint). Only the
++ *                post-warmup region is recorded. Has no effect on timing.
++ ***************************************************************************************/
++#ifndef __LOAD_PROF_H__
++#define __LOAD_PROF_H__
++
++#include "globals/global_types.h"
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++void load_prof_retire(Op* op);
++void load_prof_fill(Op* op, Mem_Req* req);
++void load_prof_mlc_req_miss(uns8 proc_id, Addr pc);
++void load_prof_done(void);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/src/prefetcher/pref_ipcp.c b/src/prefetcher/pref_ipcp.c
+new file mode 100644
+index 0000000..a026b3c
+--- /dev/null
++++ b/src/prefetcher/pref_ipcp.c
+@@ -0,0 +1,561 @@
++/***************************************************************************************
++ * File         : prefetcher/pref_ipcp.c
++ * Description  : Lab4 IPCP-style prefetcher. See pref_ipcp.h.
++ *
++ * Hardware budget (defaults: 256 IPs, 512 CSPT, 16 RST, 256 RR, 1024 tracker). The
++ * simulated tables store and compare exactly these widths (partial tags alias like hardware):
++ *   IP table : 256 x (valid 1 + tag 10 + last line 24 + stride 7 + conf 2 + sig 9 +
++ *              stream 1 + dir 1)                                     = 256 x 55 b  = 1760 B
++ *   CSPT     : 512 x (stride 7 + conf 2)                             = 512 x  9 b  =  576 B
++ *   RST      : 16 x (valid 1 + region tag 30 + bitmap 32 + count 6 + dir 5 + last off 5 +
++ *              lru 4 + dense 1)                                      =  16 x 84 b  =  168 B
++ *   RR filter: 256 x (valid 1 + tag 16 + level 1)                    = 256 x 18 b  =  576 B
++ *   tracker  : 1024 x (tag 14 + class 3 (0 = empty) + shadow 1)      = 1024 x 18 b = 2304 B
++ *   class accuracy counters: 4 x 2 x 16 b + 4 x 3 b scale            =               18 B
++ *   total 5402 B (5.3 KB) per instance.
++ * lab4-opt additions (charged only when enabled, see analysis/BUDGET.md):
++ *   lead controller (ipcp_lead_ctrl): 2 classes x (attempts 9 + rejects 9 + timely 9 +
++ *              late 9 + lead state 2)                                =    76 b  =   10 B
++ *   trigger coverage (tmp_skip_mode 2): 1 bit, valid for the current trigger only.
++ * Diagnostic arrays (rr_why) and the IPCP_* statistics are evaluation-only.
++ ***************************************************************************************/
++
++#include <string.h>
++
++#include "globals/assert.h"
++#include "globals/global_defs.h"
++#include "globals/global_types.h"
++#include "globals/global_vars.h"
++#include "globals/utils.h"
++
++#include "debug/debug.param.h"
++#include "debug/debug_macros.h"
++#include "debug/debug_print.h"
++
++#include "core.param.h"
++#include "general.param.h"
++#include "memory/memory.param.h"
++#include "prefetcher/pref.param.h"
++#include "prefetcher/pref_common.h"
++#include "prefetcher/pref_ipcp.h"
++#include "prefetcher/pref_lab4.param.h"
++#include "statistics.h"
++
++enum { IPCP_NONE = 0, IPCP_GS, IPCP_CS, IPCP_CPLX, IPCP_NL, IPCP_NCLASS };
++
++typedef struct {
++  Flag valid;
++  Addr tag;
++  Addr last_line;
++  int stride;
++  uns conf;
++  uns sig;
++  Flag stream;  // last region it touched is dense
++  int dir;      // stream direction (+1/-1)
++} Ipcp_Ip;
++
++typedef struct {
++  int stride;
++  uns conf;
++} Ipcp_Cspt;
++
++typedef struct {
++  Flag valid;
++  Addr region;
++  uns32 bitmap;
++  uns count;
++  int dir;  // saturating +/- counter of in-region line deltas
++  uns last_off;
++  Counter lru;
++  Flag dense;
++} Ipcp_Rst;
++
++typedef struct {
++  Addr tag;
++  uns8 cls;
++  Flag shadow;  // candidate of a switched-off class: tracked for accuracy, never sent
++} Ipcp_Trk;
++
++enum { RR_WHY_REAL = 0, RR_WHY_REJECTED, RR_WHY_SHADOW };  // diagnostics only
++
++typedef struct {
++  uns attempts, rejects, timely, late;  // current window
++  uns state;                            // index into ipcp_lead_states
++} Ipcp_Lead;
++
++typedef struct {
++  HWP_Info* hwp_info;
++  HWP_Type dest;
++  uns8 proc_id;
++  Ipcp_Ip* ip;
++  Ipcp_Cspt* cspt;
++  Ipcp_Rst* rst;
++  Addr* rr;
++  Ipcp_Trk* trk;
++  uns trk_n;
++  Counter issued[IPCP_NCLASS];
++  Counter useful[IPCP_NCLASS];
++  uns degree_scale[IPCP_NCLASS];  // 1..4, degree = base * scale / 4; 0 = class off (shadow only)
++  Counter lru_clock;
++  Ipcp_Lead lead[IPCP_NCLASS];
++  /* current trigger (TMP coverage, tmp_skip_mode 2) */
++  Addr trig_line;
++  Addr trig_pc;
++  Flag trig_real;
++  uns8* rr_why;  // evaluation only: why each recent-request entry was installed
++} Ipcp;
++
++static const uns ipcp_lead_states[3] = {0, 2, 4};
++#define IPCP_LEAD_CTR_MAX 511  // controller counters are 9 bits (ipcp_lead_win must be <= 511)
++
++static Ipcp* ipcp_l0 = NULL;   // trained at DCACHE (one per core)
++static Ipcp* ipcp_mlc = NULL;  // trained at MLC
++
++#define IPCP_SIG_MASK(p) (N_BIT_MASK(IPCP_CSPT_BITS))
++#define LINE(a) ((a) >> LOG2(DCACHE_LINE_SIZE))
++
++/* stored field widths (see the budget above) */
++#define IPCP_LAST_BITS 24     // IP table: low line-address bits, enough for a 7-bit stride
++#define IPCP_RST_TAG_BITS 30  // region stream table: partial 2KB-region number
++#define IPCP_RR_TAG_BITS 16   // recent-request filter: partial line tag
++#define IPCP_TRK_TAG_BITS 14  // accuracy tracker: partial line tag
++#define IPCP_RR_VALID ((Addr)1 << 20)
++
++static void ipcp_alloc(Ipcp* p, HWP* hwp, HWP_Type dest, uns8 proc_id) {
++  p->hwp_info = hwp->hwp_info;
++  p->dest = dest;
++  p->proc_id = proc_id;
++  p->ip = (Ipcp_Ip*)calloc(1u << IPCP_IP_TABLE_BITS, sizeof(Ipcp_Ip));
++  p->cspt = (Ipcp_Cspt*)calloc(1u << IPCP_CSPT_BITS, sizeof(Ipcp_Cspt));
++  p->rst = (Ipcp_Rst*)calloc(IPCP_RST_N, sizeof(Ipcp_Rst));
++  p->rr = (Addr*)calloc(IPCP_RR_N, sizeof(Addr));
++  p->rr_why = (uns8*)calloc(IPCP_RR_N, sizeof(uns8));
++  p->trk_n = 1024;
++  ASSERTM(proc_id, !IPCP_LEAD_CTRL || IPCP_LEAD_WIN <= IPCP_LEAD_CTR_MAX, "ipcp_lead_win must fit 9 bits\n");
++  p->trk = (Ipcp_Trk*)calloc(p->trk_n, sizeof(Ipcp_Trk));
++  for (uns c = 0; c < IPCP_NCLASS; c++)
++    p->degree_scale[c] = 4;
++}
++
++void pref_ipcp_init(HWP* hwp) {
++  if (!pref_hwp_enabled(hwp))
++    return;
++  hwp->hwp_info->enabled = TRUE;
++  if (pref_hwp_instance_enabled(hwp, PREF_TRAIN_LEVEL_DCACHE)) {
++    ipcp_l0 = (Ipcp*)calloc(NUM_CORES, sizeof(Ipcp));
++    for (uns i = 0; i < NUM_CORES; i++)
++      ipcp_alloc(&ipcp_l0[i], hwp, pref_hwp_instance_dest(hwp, PREF_TRAIN_LEVEL_DCACHE), i);
++  }
++  if (pref_hwp_instance_enabled(hwp, PREF_TRAIN_LEVEL_UMLC)) {
++    ipcp_mlc = (Ipcp*)calloc(NUM_CORES, sizeof(Ipcp));
++    for (uns i = 0; i < NUM_CORES; i++)
++      ipcp_alloc(&ipcp_mlc[i], hwp, pref_hwp_instance_dest(hwp, PREF_TRAIN_LEVEL_UMLC), i);
++  }
++}
++
++/* ---- accuracy tracking: which class prefetched a line ---- */
++static inline uns trk_idx(Ipcp* p, Addr line) {
++  return (uns)((line ^ (line >> 10)) & (p->trk_n - 1));
++}
++
++static inline Addr trk_tag(Addr line) {
++  return (line >> 10) & N_BIT_MASK(IPCP_TRK_TAG_BITS);  // bits above the 10 index bits
++}
++
++static void trk_insert(Ipcp* p, Addr line, uns8 cls, Flag shadow) {
++  Ipcp_Trk* t = &p->trk[trk_idx(p, line)];
++  t->tag = trk_tag(line);
++  t->cls = cls;
++  t->shadow = shadow;
++}
++
++static void trk_use(Ipcp* p, Addr line, Flag late) {
++  Ipcp_Trk* t = &p->trk[trk_idx(p, line)];
++  if (t->tag == trk_tag(line) && t->cls) {
++    p->useful[t->cls]++;
++    if (!t->shadow) {
++      STAT_EVENT(p->proc_id, IPCP_USEFUL_GS + t->cls - IPCP_GS);
++      if (late && (t->cls == IPCP_GS || t->cls == IPCP_CS))
++        STAT_EVENT(p->proc_id, t->cls == IPCP_GS ? IPCP_LATE_GS : IPCP_LATE_CS);
++      if (t->cls == IPCP_GS || t->cls == IPCP_CS) {
++        uns* ctr = late ? &p->lead[t->cls].late : &p->lead[t->cls].timely;
++        if (*ctr < IPCP_LEAD_CTR_MAX)  // 9-bit saturating counter
++          (*ctr)++;
++      }
++    }
++    t->cls = IPCP_NONE;  // count once
++  }
++}
++
++/* ---- lead (prefetch distance) ---- */
++static uns ipcp_lead(Ipcp* p, uns cls) {
++  if (IPCP_LEAD_CTRL)
++    return ipcp_lead_states[p->lead[cls].state];
++  return cls == IPCP_GS ? IPCP_GS_LEAD : cls == IPCP_CS ? IPCP_CS_LEAD : 0;
++}
++
++/* One real candidate attempt of a stream/stride class reached the queue. At the end of a
++   window of IPCP_LEAD_WIN attempts, move the lead one state: up when useful predictions
++   often matched a later demand miss (late) and the queue was not rejecting, down when the
++   queue rejects or usefulness falls. */
++static void ipcp_lead_attempt(Ipcp* p, uns cls, Flag rejected) {
++  if (!IPCP_LEAD_CTRL || (cls != IPCP_GS && cls != IPCP_CS))
++    return;
++  Ipcp_Lead* l = &p->lead[cls];
++  l->attempts++;
++  if (rejected)
++    l->rejects++;
++  if (l->attempts < IPCP_LEAD_WIN)
++    return;
++  uns useful = l->timely + l->late;
++  uns att = l->attempts;
++  if (100 * l->rejects >= IPCP_LEAD_DOWN_REJ * att || 100 * useful < IPCP_LEAD_DOWN_USEFUL * att) {
++    if (l->state > 0) {
++      l->state--;
++      STAT_EVENT(p->proc_id, IPCP_LEAD_DOWN);
++    }
++  } else if (useful && 100 * l->late >= IPCP_LEAD_UP_LATE * useful && 100 * useful >= IPCP_LEAD_UP_USEFUL * att &&
++             100 * l->rejects <= IPCP_LEAD_UP_REJ * att) {
++    if (l->state < 2) {
++      l->state++;
++      STAT_EVENT(p->proc_id, IPCP_LEAD_UP);
++    }
++  }
++  l->attempts = l->rejects = l->timely = l->late = 0;
++}
++
++static void ipcp_update_throttle(Ipcp* p, uns cls) {
++  if (!IPCP_ACC_THROTTLE)
++    return;
++  if (p->issued[cls] < 256)
++    return;
++  // accuracy over the last window of 256 issued (or shadow-issued) prefetches of this class
++  double acc = (double)p->useful[cls] / (double)p->issued[cls];
++  if (p->degree_scale[cls] == 0) {
++    if (100.0 * acc >= 2.0 * IPCP_OFF_ACC)
++      p->degree_scale[cls] = 1;  // shadow candidates became useful: switch the class back on
++  } else if (IPCP_OFF_ACC && (IPCP_OFF_CLASSES & (1u << cls)) && 100.0 * acc < IPCP_OFF_ACC)
++    p->degree_scale[cls] = 0;
++  else if (acc < 0.20 && p->degree_scale[cls] > 1)
++    p->degree_scale[cls]--;
++  else if (acc > 0.50 && p->degree_scale[cls] < 4)
++    p->degree_scale[cls]++;
++  p->issued[cls] = 0;
++  p->useful[cls] = 0;
++}
++
++/* ---- recent-request filter (entries carry a level bit: an MLC-only far prefetch must not
++   suppress the later L1D prefetch of the same line) ---- */
++static inline uns rr_idx(Addr line, Flag to_mlc) {
++  return (uns)((line ^ (line >> 8) ^ (Addr)(to_mlc ? 1 : 0)) % IPCP_RR_N);
++}
++
++static inline Addr rr_tag(Addr line, Flag to_mlc) {
++  return IPCP_RR_VALID | (((line >> 8) & N_BIT_MASK(IPCP_RR_TAG_BITS)) << 1) | (to_mlc ? 1 : 0);
++}
++
++static inline void note_real(Ipcp* p, uns8 cls) {
++  if (cls == IPCP_GS || cls == IPCP_CS)
++    p->trig_real = TRUE;
++}
++
++/* Incumbent (ipcp_fix_rr 0): the recent-request entry is installed before the enqueue, so a
++   queue rejection or a shadow (switched-off class) candidate suppresses later real requests
++   for the line. Fixed: lookup first, commit only a real request the queue accepted or
++   matched; shadow candidates are deduplicated in the accuracy tracker instead. */
++static Flag ipcp_issue(Ipcp* p, Addr base_line, Addr line, uns8 cls, Flag to_mlc) {
++  if (!IPCP_CROSS_PAGE && (line >> 6) != (base_line >> 6))
++    return FALSE;  // 4KB page = 64 lines
++  const Flag shadow = p->degree_scale[cls] == 0;
++  const uns idx = rr_idx(line, to_mlc);
++  const Addr tag = rr_tag(line, to_mlc);
++  if (!IPCP_FIX_RR) {
++    if (p->rr[idx] == tag) {
++      if (!shadow) {
++        STAT_EVENT(p->proc_id, IPCP_RR_FILTER);
++        if (p->rr_why[idx] == RR_WHY_REJECTED)
++          STAT_EVENT(p->proc_id, IPCP_RR_SUPPRESS_REJ);
++        else if (p->rr_why[idx] == RR_WHY_SHADOW)
++          STAT_EVENT(p->proc_id, IPCP_RR_SUPPRESS_SHADOW);
++        note_real(p, cls);
++      }
++      return TRUE;
++    }
++    p->rr[idx] = tag;
++    p->rr_why[idx] = shadow ? RR_WHY_SHADOW : RR_WHY_REAL;
++  } else if (p->rr[idx] == tag) {  // lookup only: already really requested
++    if (!shadow) {
++      STAT_EVENT(p->proc_id, IPCP_RR_FILTER);
++      note_real(p, cls);
++    }
++    return TRUE;
++  }
++  if (shadow) {
++    if (IPCP_FIX_RR) {
++      Ipcp_Trk* t = &p->trk[trk_idx(p, line)];
++      if (t->cls == cls && t->shadow && t->tag == trk_tag(line)) {
++        STAT_EVENT(p->proc_id, IPCP_SHADOW_DUP);
++        return TRUE;
++      }
++    }
++    p->issued[cls]++;
++    trk_insert(p, line, cls, TRUE);
++    STAT_EVENT(p->proc_id, IPCP_SHADOW_ISSUE);
++    ipcp_update_throttle(p, cls);
++    return TRUE;
++  }
++  HWP_Type dest = to_mlc ? PREF_TO_UMLC : p->dest;
++  STAT_EVENT(p->proc_id, IPCP_ATTEMPT);
++  Flag ok = pref_addto_dest_req_queue(p->proc_id, dest, line, p->hwp_info->id);
++  ipcp_lead_attempt(p, cls, !ok);
++  if (ok) {
++    if (IPCP_FIX_RR)
++      p->rr[idx] = tag;
++    p->rr_why[idx] = RR_WHY_REAL;
++    if (pref_last_queue_result() == PREF_QUEUE_MATCHED)
++      STAT_EVENT(p->proc_id, IPCP_Q_MATCH);
++    p->issued[cls]++;
++    trk_insert(p, line, cls, FALSE);
++    STAT_EVENT(p->proc_id, IPCP_ISSUE_GS + cls - IPCP_GS);
++    ipcp_update_throttle(p, cls);
++    note_real(p, cls);
++  } else {
++    STAT_EVENT(p->proc_id, IPCP_Q_REJECT);
++    if (!IPCP_FIX_RR)
++      p->rr_why[idx] = RR_WHY_REJECTED;
++  }
++  return ok;
++}
++
++static uns scaled(Ipcp* p, uns cls, uns base) {
++  if (p->degree_scale[cls] == 0)
++    return base ? 1 : 0;  // switched off: one shadow candidate keeps the accuracy estimate alive
++  uns d = (base * p->degree_scale[cls] + 3) / 4;
++  return d;
++}
++
++/* ---- region stream table (2KB regions = 32 lines) ---- */
++static Ipcp_Rst* rst_update(Ipcp* p, Addr line) {
++  const Addr rmask = N_BIT_MASK(IPCP_RST_TAG_BITS);
++  Addr region = (line >> 5) & rmask;
++  uns off = (uns)(line & 31);
++  Ipcp_Rst* r = NULL;
++  Ipcp_Rst* victim = &p->rst[0];
++  for (uns i = 0; i < IPCP_RST_N; i++) {
++    Ipcp_Rst* q = &p->rst[i];
++    if (q->valid && q->region == region) {
++      r = q;
++      break;
++    }
++    if (victim->valid && (!q->valid || q->lru < victim->lru))
++      victim = q;
++  }
++  if (!r) {
++    // new region: inherit density/direction from the previous region if it was dense
++    Ipcp_Rst* prev = NULL;
++    for (uns i = 0; i < IPCP_RST_N; i++)
++      if (p->rst[i].valid &&
++          (p->rst[i].region == ((region - 1) & rmask) || p->rst[i].region == ((region + 1) & rmask)) &&
++          p->rst[i].dense)
++        prev = &p->rst[i];
++    int inherited_dir = 0;
++    if (prev) {
++      inherited_dir = prev->region == ((region - 1) & rmask) ? 4 : -4;
++      if (prev == victim)
++        STAT_EVENT(p->proc_id, IPCP_DIR_VICTIM);
++    }
++    r = victim;
++    memset(r, 0, sizeof(*r));
++    r->valid = TRUE;
++    r->region = region;
++    r->last_off = off;
++    if (prev) {
++      r->dense = TRUE;
++      // incumbent: reads prev after the clear, so a victimised lower neighbour reads as upper
++      r->dir = IPCP_FIX_DIR ? inherited_dir : (prev->region == ((region - 1) & rmask) ? 4 : -4);
++    }
++  }
++  r->lru = ++p->lru_clock;
++  if (!(r->bitmap & (1u << off))) {
++    r->bitmap |= 1u << off;
++    r->count++;
++  }
++  if (off > r->last_off && r->dir < 8)
++    r->dir++;
++  else if (off < r->last_off && r->dir > -8)
++    r->dir--;
++  r->last_off = off;
++  if (r->count >= IPCP_GS_DENSE)
++    r->dense = TRUE;
++  return r;
++}
++
++static inline uns ipcp_ip_idx(Addr pc) {
++  uns n = 1u << IPCP_IP_TABLE_BITS;
++  return (uns)((pc ^ (pc >> IPCP_IP_TABLE_BITS) ^ (pc >> (2 * IPCP_IP_TABLE_BITS))) & (n - 1));
++}
++
++static inline Addr ipcp_ip_tag(Addr pc) {
++  return (pc >> IPCP_IP_TABLE_BITS) & 0x3ff;
++}
++
++Flag pref_ipcp_pc_covered(Addr pc) {
++  if (!ipcp_l0 || !pc)
++    return FALSE;
++  Ipcp_Ip* e = &ipcp_l0[0].ip[ipcp_ip_idx(pc)];
++  return e->valid && e->tag == ipcp_ip_tag(pc) && (e->conf >= 2 || e->stream);
++}
++
++/* TRUE when IPCP's training on this same trigger (it runs before TMP in the callback
++   order) produced a confident stream or constant-stride prediction that is represented by
++   a real request: accepted or matched by the queue, or already in the recent-request
++   filter. Shadow-only predictions and queue rejections do not count. */
++Flag pref_ipcp_trigger_covered(Addr line_addr, Addr pc) {
++  if (!ipcp_l0 || !pc)
++    return FALSE;
++  Ipcp* p = &ipcp_l0[0];
++  return p->trig_real && p->trig_pc == pc && p->trig_line == LINE(line_addr);
++}
++
++static void ipcp_train(Ipcp* p, Addr line_addr, Addr pc, Flag miss) {
++  p->trig_real = FALSE;
++  p->trig_pc = pc;
++  p->trig_line = LINE(line_addr);
++  if (!pc)
++    return;
++  Addr line = LINE(line_addr);
++  uns idx = ipcp_ip_idx(pc);
++  Addr tag = ipcp_ip_tag(pc);
++  Ipcp_Ip* e = &p->ip[idx];
++
++  Ipcp_Rst* r = IPCP_GS_ON ? rst_update(p, line) : NULL;
++
++  if (!e->valid || e->tag != tag) {
++    // IPCP: simple replacement on tag mismatch
++    memset(e, 0, sizeof(*e));
++    e->valid = TRUE;
++    e->tag = tag;
++    e->last_line = line & N_BIT_MASK(IPCP_LAST_BITS);
++    if (miss && IPCP_NL_ON)
++      ipcp_issue(p, line, line + 1, IPCP_NL, FALSE);
++    return;
++  }
++
++  // stride from the stored low IPCP_LAST_BITS line bits (sign-extended difference)
++  int64 raw = (int64)((line - e->last_line) & N_BIT_MASK(IPCP_LAST_BITS));
++  if (raw >= ((int64)1 << (IPCP_LAST_BITS - 1)))
++    raw -= (int64)1 << IPCP_LAST_BITS;
++  if (raw == 0)
++    return;  // same line: nothing to learn
++  if (raw > 63 || raw < -63) {
++    // beyond the 7-bit stride field: no learnable stride, restart the signature
++    e->last_line = line & N_BIT_MASK(IPCP_LAST_BITS);
++    if (e->conf > 0)
++      e->conf--;
++    e->sig = 0;
++    if (IPCP_CLEAR_STREAM_JUMP)
++      e->stream = FALSE;  // stale stream evidence would keep the PC "covered" for TMP
++    if (miss && IPCP_NL_ON)
++      ipcp_issue(p, line, line + 1, IPCP_NL, FALSE);
++    return;
++  }
++  int stride = (int)raw;
++
++  // constant stride
++  if (stride == e->stride) {
++    if (e->conf < 3)
++      e->conf++;
++  } else {
++    if (e->conf > 0)
++      e->conf--;
++    if (e->conf == 0)
++      e->stride = stride;
++  }
++  // complex stride: CSPT indexed by the signature before this stride
++  Ipcp_Cspt* c = &p->cspt[e->sig];
++  if (c->stride == stride) {
++    if (c->conf < 3)
++      c->conf++;
++  } else {
++    if (c->conf > 0)
++      c->conf--;
++    if (c->conf == 0)
++      c->stride = stride;
++  }
++  e->sig = ((e->sig << 1) ^ (uns)(stride & 0x7f)) & IPCP_SIG_MASK(p);
++  e->stream = r && r->dense;
++  if (r)
++    e->dir = r->dir >= 0 ? 1 : -1;
++  e->last_line = line & N_BIT_MASK(IPCP_LAST_BITS);
++
++  // ---- prefetch ----
++  if (IPCP_GS_ON && e->stream) {
++    uns deg = scaled(p, IPCP_GS, IPCP_GS_DEGREE);
++    int64 lead = (int64)ipcp_lead(p, IPCP_GS);
++    INC_STAT_EVENT(p->proc_id, IPCP_LEAD_GS_SUM, lead);
++    for (uns k = 1; k <= deg; k++)
++      ipcp_issue(p, line, line + e->dir * (lead + (int64)k), IPCP_GS, FALSE);
++    for (uns k = deg + 1; k <= deg + IPCP_MLC_DEGREE; k++)
++      ipcp_issue(p, line, line + e->dir * (lead + (int64)k), IPCP_GS, TRUE);
++    return;
++  }
++  if (IPCP_CS_ON && e->conf >= 2) {
++    uns deg = scaled(p, IPCP_CS, IPCP_CS_DEGREE);
++    int64 lead = (int64)ipcp_lead(p, IPCP_CS);
++    INC_STAT_EVENT(p->proc_id, IPCP_LEAD_CS_SUM, lead);
++    for (uns k = 1; k <= deg; k++)
++      ipcp_issue(p, line, line + (int64)e->stride * (lead + (int64)k), IPCP_CS, FALSE);
++    for (uns k = deg + 1; k <= deg + IPCP_MLC_DEGREE; k++)
++      ipcp_issue(p, line, line + (int64)e->stride * (lead + (int64)k), IPCP_CS, TRUE);
++    return;
++  }
++  if (IPCP_CPLX_ON) {
++    uns sig = e->sig;
++    Addr a = line;
++    uns deg = scaled(p, IPCP_CPLX, IPCP_CPLX_DEGREE);
++    Flag any = FALSE;
++    for (uns k = 0; k < deg; k++) {
++      Ipcp_Cspt* q = &p->cspt[sig];
++      if (q->conf < 2 || q->stride == 0)
++        break;
++      a = a + (int64)q->stride;
++      ipcp_issue(p, line, a, IPCP_CPLX, FALSE);
++      any = TRUE;
++      sig = ((sig << 1) ^ (uns)(q->stride & 0x7f)) & IPCP_SIG_MASK(p);
++    }
++    if (any)
++      return;
++  }
++  if (IPCP_NL_ON && (miss || !IPCP_NL_MISS_ONLY))
++    ipcp_issue(p, line, line + 1, IPCP_NL, FALSE);
++}
++
++void pref_ipcp_dl0_miss(Addr line_addr, Addr load_PC) {
++  Ipcp* p = &ipcp_l0[0];
++  trk_use(p, LINE(line_addr), TRUE);  // late prefetch still counts as useful
++  ipcp_train(p, line_addr, load_PC, TRUE);
++}
++
++void pref_ipcp_dl0_hit(Addr line_addr, Addr load_PC) {
++  ipcp_train(&ipcp_l0[0], line_addr, load_PC, FALSE);
++}
++
++void pref_ipcp_dl0_pref_hit(Addr line_addr, Addr load_PC) {
++  Ipcp* p = &ipcp_l0[0];
++  trk_use(p, LINE(line_addr), FALSE);
++  ipcp_train(p, line_addr, load_PC, FALSE);
++}
++
++void pref_ipcp_umlc_miss(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  Ipcp* p = &ipcp_mlc[proc_id];
++  trk_use(p, LINE(line_addr), TRUE);
++  ipcp_train(p, line_addr, load_PC, TRUE);
++}
++
++void pref_ipcp_umlc_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  ipcp_train(&ipcp_mlc[proc_id], line_addr, load_PC, FALSE);
++}
++
++void pref_ipcp_umlc_pref_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  trk_use(&ipcp_mlc[proc_id], LINE(line_addr), FALSE);
++}
+diff --git a/src/prefetcher/pref_ipcp.h b/src/prefetcher/pref_ipcp.h
+new file mode 100644
+index 0000000..01a5bb4
+--- /dev/null
++++ b/src/prefetcher/pref_ipcp.h
+@@ -0,0 +1,24 @@
++/***************************************************************************************
++ * File         : prefetcher/pref_ipcp.h
++ * Description  : Lab4 IPCP-style L1D prefetcher (after Pakalapati & Panda, ISCA 2020).
++ *                Each load IP is classified as global stream (GS), constant stride (CS),
++ *                complex stride (CPLX, signature of past strides) or next line (NL).
++ *                Line-granular, trained on every L1D access (hit, miss, prefetch hit).
++ ***************************************************************************************/
++#ifndef __PREF_IPCP_H__
++#define __PREF_IPCP_H__
++
++#include "pref_common.h"
++
++void pref_ipcp_init(HWP* hwp);
++void pref_ipcp_dl0_miss(Addr line_addr, Addr load_PC);
++void pref_ipcp_dl0_hit(Addr line_addr, Addr load_PC);
++void pref_ipcp_dl0_pref_hit(Addr line_addr, Addr load_PC);
++void pref_ipcp_umlc_miss(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_ipcp_umlc_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_ipcp_umlc_pref_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++/* TRUE if the DCACHE IPCP instance holds a confident stride or stream entry for this PC. */
++Flag pref_ipcp_pc_covered(Addr load_PC);
++Flag pref_ipcp_trigger_covered(Addr line_addr, Addr load_PC);
++
++#endif
+diff --git a/src/prefetcher/pref_lab4.param.def b/src/prefetcher/pref_lab4.param.def
+new file mode 100644
+index 0000000..e3eaa28
+--- /dev/null
++++ b/src/prefetcher/pref_lab4.param.def
+@@ -0,0 +1,62 @@
++/* Lab4 prefetchers: IPCP-style L1D prefetcher ("ipcp"), SPP-style MLC prefetcher ("spp")
++   and a PC-localized temporal MLC prefetcher ("tmp"). */
++/* DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
++
++/* ---- ipcp (train at DCACHE) ---- */
++DEF_PARAM(ipcp_ip_table_bits   , IPCP_IP_TABLE_BITS   , uns  , uns  , 8   , ) // 2^n IP entries, direct mapped
++DEF_PARAM(ipcp_cspt_bits       , IPCP_CSPT_BITS       , uns  , uns  , 9   , ) // complex-stride pattern table
++DEF_PARAM(ipcp_rst_n           , IPCP_RST_N           , uns  , uns  , 16  , ) // region stream table entries
++DEF_PARAM(ipcp_rr_n            , IPCP_RR_N            , uns  , uns  , 256 , ) // recent-request filter entries
++DEF_PARAM(ipcp_cs_degree       , IPCP_CS_DEGREE       , uns  , uns  , 4   , )
++DEF_PARAM(ipcp_cplx_degree     , IPCP_CPLX_DEGREE     , uns  , uns  , 3   , )
++DEF_PARAM(ipcp_gs_degree       , IPCP_GS_DEGREE       , uns  , uns  , 6   , )
++DEF_PARAM(ipcp_nl_on           , IPCP_NL_ON           , Flag , Flag , TRUE, )
++DEF_PARAM(ipcp_cs_on           , IPCP_CS_ON           , Flag , Flag , TRUE, )
++DEF_PARAM(ipcp_cplx_on         , IPCP_CPLX_ON         , Flag , Flag , TRUE, )
++DEF_PARAM(ipcp_gs_on           , IPCP_GS_ON           , Flag , Flag , TRUE, )
++DEF_PARAM(ipcp_mlc_degree      , IPCP_MLC_DEGREE      , uns  , uns  , 0   , ) // extra lines beyond the L1 degree, sent to the MLC
++DEF_PARAM(ipcp_cross_page      , IPCP_CROSS_PAGE      , Flag , Flag , TRUE, ) // L1D sees VAs (TLB at hand)
++DEF_PARAM(ipcp_gs_dense        , IPCP_GS_DENSE        , uns  , uns  , 24  , ) // lines touched (of 32) to call a 2KB region dense
++DEF_PARAM(ipcp_nl_miss_only    , IPCP_NL_MISS_ONLY    , Flag , Flag , TRUE, )
++DEF_PARAM(ipcp_acc_throttle    , IPCP_ACC_THROTTLE    , Flag , Flag , TRUE, ) // per-class accuracy throttling
++DEF_PARAM(ipcp_off_acc         , IPCP_OFF_ACC         , uns  , uns  , 0   , ) // class accuracy (%) below which it only shadow-issues (0 = never)
++DEF_PARAM(ipcp_off_classes     , IPCP_OFF_CLASSES     , uns  , uns  , 30  , ) // bitmask of classes ipcp_off_acc may switch off (1<<GS=2, CS=4, CPLX=8, NL=16)
++/* lab4-opt (all defaults reproduce the dirty_11 incumbent) */
++DEF_PARAM(ipcp_fix_rr          , IPCP_FIX_RR          , Flag , Flag , FALSE, ) // commit the recent-request filter only after queue acceptance/match; shadow candidates stay out of it
++DEF_PARAM(ipcp_fix_dir         , IPCP_FIX_DIR         , Flag , Flag , FALSE, ) // read the dense neighbour's direction before the victim (possibly that neighbour) is cleared
++DEF_PARAM(ipcp_clear_stream_jump, IPCP_CLEAR_STREAM_JUMP, Flag , Flag , FALSE, ) // an out-of-range jump clears the IP's stream bit
++DEF_PARAM(ipcp_gs_lead         , IPCP_GS_LEAD         , uns  , uns  , 0   , ) // stream: request line + dir*(lead+k), k = 1..degree
++DEF_PARAM(ipcp_cs_lead         , IPCP_CS_LEAD         , uns  , uns  , 0   , ) // constant stride: request line + stride*(lead+k)
++DEF_PARAM(ipcp_lead_ctrl       , IPCP_LEAD_CTRL       , Flag , Flag , FALSE, ) // online lead controller (states 0/2/4 per class); overrides the fixed leads
++DEF_PARAM(ipcp_lead_win        , IPCP_LEAD_WIN        , uns  , uns  , 256 , ) // real candidate attempts per controller window
++DEF_PARAM(ipcp_lead_up_late    , IPCP_LEAD_UP_LATE    , uns  , uns  , 30  , ) // raise lead: late (miss-matched) share of useful >= this %
++DEF_PARAM(ipcp_lead_up_useful  , IPCP_LEAD_UP_USEFUL  , uns  , uns  , 30  , ) // ... and useful >= this % of attempts
++DEF_PARAM(ipcp_lead_up_rej     , IPCP_LEAD_UP_REJ     , uns  , uns  , 5   , ) // ... and rejected <= this % of attempts
++DEF_PARAM(ipcp_lead_down_rej   , IPCP_LEAD_DOWN_REJ   , uns  , uns  , 20  , ) // lower lead: rejected >= this % of attempts
++DEF_PARAM(ipcp_lead_down_useful, IPCP_LEAD_DOWN_USEFUL, uns  , uns  , 15  , ) // lower lead: useful < this % of attempts
++
++/* ---- spp (train at MLC) ---- */
++DEF_PARAM(spp_st_n             , SPP_ST_N             , uns  , uns  , 256 , ) // signature table entries (fully assoc, LRU)
++DEF_PARAM(spp_pt_bits          , SPP_PT_BITS          , uns  , uns  , 9   , ) // pattern table 2^n entries
++DEF_PARAM(spp_filter_n         , SPP_FILTER_N         , uns  , uns  , 1024, ) // prefetch filter entries (power of 2)
++DEF_PARAM(spp_pf_thresh        , SPP_PF_THRESH        , uns  , uns  , 25  , ) // path confidence (%) to prefetch
++DEF_PARAM(spp_fill_thresh      , SPP_FILL_THRESH      , uns  , uns  , 90  , ) // path confidence (%) to fill the MLC (else LLC)
++DEF_PARAM(spp_max_depth        , SPP_MAX_DEPTH        , uns  , uns  , 16  , ) // lookahead depth limit
++DEF_PARAM(spp_fix_filter       , SPP_FIX_FILTER       , Flag , Flag , FALSE, ) // lab4-opt: install the filter entry only after the queue accepts/matches
++
++/* ---- tmp (temporal, train at MLC misses + prefetch hits) ---- */
++DEF_PARAM(tmp_sets             , TMP_SETS             , uns  , uns  , 4096, )
++DEF_PARAM(tmp_ways             , TMP_WAYS             , uns  , uns  , 12  , )
++DEF_PARAM(tmp_tu_n             , TMP_TU_N             , uns  , uns  , 256 , ) // training table (PC -> last miss line)
++DEF_PARAM(tmp_degree           , TMP_DEGREE           , uns  , uns  , 2   , ) // chained successors per trigger
++DEF_PARAM(tmp_min_conf         , TMP_MIN_CONF         , uns  , uns  , 1   , )
++DEF_PARAM(tmp_l0_sets          , TMP_L0_SETS          , uns  , uns  , 0   , ) // sets of the DCACHE-trained instance (0 = tmp_sets)
++DEF_PARAM(tmp_l0_degree        , TMP_L0_DEGREE        , uns  , uns  , 0   , ) // degree of the DCACHE-trained instance (0 = tmp_degree)
++DEF_PARAM(tmp_l0_min_conf      , TMP_L0_MIN_CONF      , uns  , uns  , 0   , ) // min confidence of the DCACHE-trained instance (0 = tmp_min_conf)
++DEF_PARAM(tmp_skip_ipcp        , TMP_SKIP_IPCP        , Flag , Flag , TRUE, ) // DCACHE instance ignores PCs the IPCP IP table already predicts
++/* lab4-opt (all defaults reproduce the dirty_11 incumbent) */
++DEF_PARAM(tmp_fix_rt           , TMP_FIX_RT           , Flag , Flag , FALSE, ) // reference-count region slots; recycle only at zero refs, else skip training
++DEF_PARAM(tmp_pc_ctx           , TMP_PC_CTX           , Flag , Flag , FALSE, ) // mix the trigger PC into set index and partial tag (whole chain keeps it)
++DEF_PARAM(tmp_l0_deep_conf     , TMP_L0_DEEP_CONF     , uns  , uns  , 0   , ) // min confidence for links beyond the first (0 = the instance's min conf)
++DEF_PARAM(tmp_skip_mode        , TMP_SKIP_MODE        , uns  , uns  , 1   , ) // with tmp_skip_ipcp: 0 never, 1 IPCP IP entry confident, 2 IPCP sent a real stream/stride candidate this trigger
++DEF_PARAM(tmp_promote_depth    , TMP_PROMOTE_DEPTH    , uns  , uns  , 255 , ) // chain links (from the first) whose traversal resets RRPV
+diff --git a/src/prefetcher/pref_lab4.param.h b/src/prefetcher/pref_lab4.param.h
+new file mode 100644
+index 0000000..f92e06a
+--- /dev/null
++++ b/src/prefetcher/pref_lab4.param.h
+@@ -0,0 +1,10 @@
++#ifndef __PREF_LAB4_PARAM_H__
++#define __PREF_LAB4_PARAM_H__
++
++#include "globals/global_types.h"
++
++#define DEF_PARAM(name, variable, type, func, def, const) extern const type variable;
++#include "pref_lab4.param.def"
++#undef DEF_PARAM
++
++#endif
+diff --git a/src/prefetcher/pref_spp.c b/src/prefetcher/pref_spp.c
+new file mode 100644
+index 0000000..21ca2cb
+--- /dev/null
++++ b/src/prefetcher/pref_spp.c
+@@ -0,0 +1,367 @@
++/***************************************************************************************
++ * File         : prefetcher/pref_spp.c
++ * Description  : Lab4 SPP-style MLC prefetcher (after Kim et al., "Path Confidence based
++ *                Lookahead Prefetching", MICRO 2016). Learns per-4KB-page delta
++ *                signatures, predicts the next delta from a signature-indexed pattern
++ *                table and walks ahead while the path confidence stays above a
++ *                threshold. High-confidence prefetches fill the MLC, the rest the LLC.
++ *                Prefetches never leave the trigger's 4KB page (the MLC sees physical
++ *                addresses); a small global history table seeds signatures for pages
++ *                entered by a stream crossing a page boundary.
++ *
++ * Hardware budget (defaults). The simulated tables store and compare exactly these widths
++ * (partial tags alias like hardware; prefetch addresses come from the trigger access):
++ *   ST  : 256 x (valid 1 + page tag 16 + last offset 6 + sig 12 + lru 8) = 256 x 43 b = 1376 B
++ *   PT  : 512 x (c_sig 4 + 4 x (delta 7 + c_delta 4))                   = 512 x 48 b = 3072 B
++ *   PF filter: 1024 x (tag 10 + valid 1 + useful 1)                   = 1024 x 12 b = 1536 B
++ *   GHR : 8 x (valid 1 + sig 12 + conf 7 + last offset 6 + delta 7)   =   8 x 33 b =   33 B
++ *   accuracy counters 2 x 10 b                                                     =    3 B
++ *   total 6020 B (5.9 KB) per instance.
++ * lab4-opt: spp_fix_filter installs a filter entry only after the queue accepts or matches
++ * the request (no new state). filter_why[] and the SPP_* diagnostics are evaluation-only.
++ ***************************************************************************************/
++
++#include <string.h>
++
++#include "globals/assert.h"
++#include "globals/global_defs.h"
++#include "globals/global_types.h"
++#include "globals/global_vars.h"
++#include "globals/utils.h"
++
++#include "debug/debug.param.h"
++#include "debug/debug_macros.h"
++#include "debug/debug_print.h"
++
++#include "core.param.h"
++#include "general.param.h"
++#include "memory/memory.param.h"
++#include "prefetcher/pref.param.h"
++#include "prefetcher/pref_common.h"
++#include "prefetcher/pref_lab4.param.h"
++#include "prefetcher/pref_spp.h"
++#include "statistics.h"
++
++#define SPP_SIG_BITS 12
++#define SPP_SIG_MASK ((1u << SPP_SIG_BITS) - 1)
++#define SPP_SIG_SHIFT 3
++#define SPP_DELTA_N 4
++#define SPP_CMAX 15
++#define SPP_PAGE_LINES 64
++#define SPP_GHR_N 8
++#define SPP_ST_TAG_BITS 16     // signature table: partial page tag
++#define SPP_FILTER_TAG_BITS 10 // prefetch filter: partial line tag above the index bits
++
++typedef struct {
++  Flag valid;
++  Addr page;
++  uns last_off;
++  uns sig;
++  Counter lru;
++} Spp_St;
++
++typedef struct {
++  uns c_sig;
++  int delta[SPP_DELTA_N];
++  uns c_delta[SPP_DELTA_N];
++} Spp_Pt;
++
++typedef struct {
++  Addr tag;
++  Flag valid;
++  Flag useful;
++  Flag diag_rejected;  // evaluation only: installed by a request the queue rejected
++} Spp_Filter;
++
++typedef struct {
++  Flag valid;
++  uns sig;
++  uns conf;  // path confidence x100
++  uns last_off;
++  int delta;
++} Spp_Ghr;
++
++typedef struct {
++  HWP_Info* hwp_info;
++  HWP_Type dest;
++  uns8 proc_id;
++  Spp_St* st;
++  Spp_Pt* pt;
++  Spp_Filter* filter;
++  Spp_Ghr ghr[SPP_GHR_N];
++  Counter lru_clock;
++  Counter pf_total;
++  Counter pf_useful;
++} Spp;
++
++static Spp* spp_mlc = NULL;
++static Spp* spp_l0 = NULL;
++
++static inline uns spp_sig_next(uns sig, int delta) {
++  uns d = (uns)(delta < 0 ? (((-delta) & 0x3f) | 0x40) : (delta & 0x3f));
++  return ((sig << SPP_SIG_SHIFT) ^ d) & SPP_SIG_MASK;
++}
++
++static void spp_alloc(Spp* p, HWP* hwp, HWP_Type dest, uns8 proc_id) {
++  p->hwp_info = hwp->hwp_info;
++  p->dest = dest;
++  p->proc_id = proc_id;
++  p->st = (Spp_St*)calloc(SPP_ST_N, sizeof(Spp_St));
++  p->pt = (Spp_Pt*)calloc(1u << SPP_PT_BITS, sizeof(Spp_Pt));
++  p->filter = (Spp_Filter*)calloc(SPP_FILTER_N, sizeof(Spp_Filter));
++  p->pf_total = 0;
++  p->pf_useful = 0;
++}
++
++void pref_spp_init(HWP* hwp) {
++  if (!pref_hwp_enabled(hwp))
++    return;
++  hwp->hwp_info->enabled = TRUE;
++  if (pref_hwp_instance_enabled(hwp, PREF_TRAIN_LEVEL_UMLC)) {
++    spp_mlc = (Spp*)calloc(NUM_CORES, sizeof(Spp));
++    for (uns i = 0; i < NUM_CORES; i++)
++      spp_alloc(&spp_mlc[i], hwp, pref_hwp_instance_dest(hwp, PREF_TRAIN_LEVEL_UMLC), i);
++  }
++  if (pref_hwp_instance_enabled(hwp, PREF_TRAIN_LEVEL_DCACHE)) {
++    spp_l0 = (Spp*)calloc(NUM_CORES, sizeof(Spp));
++    for (uns i = 0; i < NUM_CORES; i++)
++      spp_alloc(&spp_l0[i], hwp, pref_hwp_instance_dest(hwp, PREF_TRAIN_LEVEL_DCACHE), i);
++  }
++}
++
++static inline uns spp_pt_idx(uns sig) {
++  return (sig ^ (sig >> SPP_PT_BITS)) & ((1u << SPP_PT_BITS) - 1);
++}
++
++static void spp_pt_update(Spp* p, uns sig, int delta) {
++  Spp_Pt* e = &p->pt[spp_pt_idx(sig)];
++  int hit = -1, victim = 0;
++  for (int i = 0; i < SPP_DELTA_N; i++) {
++    if (e->c_delta[i] && e->delta[i] == delta) {
++      hit = i;
++      break;
++    }
++    if (e->c_delta[i] < e->c_delta[victim])
++      victim = i;
++  }
++  if (e->c_sig >= SPP_CMAX) {
++    // halve all counters to keep ratios
++    e->c_sig >>= 1;
++    for (int i = 0; i < SPP_DELTA_N; i++)
++      e->c_delta[i] >>= 1;
++  }
++  e->c_sig++;
++  if (hit >= 0) {
++    e->c_delta[hit]++;
++  } else {
++    e->delta[victim] = delta;
++    e->c_delta[victim] = 1;
++  }
++}
++
++static inline Spp_Filter* spp_filter_entry(Spp* p, Addr line) {
++  return &p->filter[(uns)((line ^ (line >> 10)) & (SPP_FILTER_N - 1))];
++}
++
++static inline Addr spp_filter_tag(Addr line) {
++  return (line >> 10) & N_BIT_MASK(SPP_FILTER_TAG_BITS);
++}
++
++static void spp_filter_install(Spp_Filter* f, Addr line) {
++  f->valid = TRUE;
++  f->tag = spp_filter_tag(line);
++  f->useful = FALSE;
++  f->diag_rejected = FALSE;
++}
++
++static void spp_filter_demand(Spp* p, Addr line) {
++  uns idx = (uns)((line ^ (line >> 10)) & (SPP_FILTER_N - 1));
++  Spp_Filter* f = &p->filter[idx];
++  if (f->valid && f->tag == ((line >> 10) & N_BIT_MASK(SPP_FILTER_TAG_BITS)) && !f->useful) {
++    f->useful = TRUE;
++    p->pf_useful++;
++    if (f->diag_rejected)
++      STAT_EVENT(p->proc_id, SPP_REJECT_CREDIT);  // credit for a prefetch that was never sent
++  }
++}
++
++static uns spp_alpha(Spp* p) {
++  // global accuracy x100, bootstrapped optimistic
++  if (p->pf_total < 64)
++    return 90;
++  uns a = (uns)(100 * p->pf_useful / p->pf_total);
++  return a > 95 ? 95 : (a < 10 ? 10 : a);
++}
++
++/* Incumbent (spp_fix_filter 0): the filter entry is installed before the enqueue, so a
++   rejected candidate both suppresses its retry and later earns usefulness credit. */
++static Flag spp_issue(Spp* p, Addr line, Flag to_near) {
++  Spp_Filter* f = spp_filter_entry(p, line);
++  if (f->valid && f->tag == spp_filter_tag(line)) {
++    STAT_EVENT(p->proc_id, SPP_FILTER_HIT);
++    if (f->diag_rejected)
++      STAT_EVENT(p->proc_id, SPP_FILTER_STALE);
++    return TRUE;
++  }
++  if (!SPP_FIX_FILTER)
++    spp_filter_install(f, line);
++  HWP_Type dest = to_near ? p->dest : PREF_TO_UL1;
++  STAT_EVENT(p->proc_id, SPP_ATTEMPT);
++  Flag ok = pref_addto_dest_req_queue(p->proc_id, dest, line, p->hwp_info->id);
++  if (!ok) {
++    STAT_EVENT(p->proc_id, SPP_Q_REJECT);
++    if (!SPP_FIX_FILTER)
++      f->diag_rejected = TRUE;
++  } else {
++    if (SPP_FIX_FILTER)
++      spp_filter_install(f, line);
++    if (pref_last_queue_result() == PREF_QUEUE_MATCHED)
++      STAT_EVENT(p->proc_id, SPP_Q_MATCH);
++  }
++  if (ok) {
++    p->pf_total++;
++    if (p->pf_total >= 1024) {
++      p->pf_total >>= 1;
++      p->pf_useful >>= 1;
++    }
++    STAT_EVENT(p->proc_id, to_near ? SPP_ISSUE_NEAR : SPP_ISSUE_FAR);
++  }
++  return ok;
++}
++
++static void spp_lookahead(Spp* p, Addr page, uns off, uns sig, uns start_conf) {
++  uns conf = start_conf;  // x100
++  int cur = (int)off;
++  uns depth = 0;
++  uns alpha = spp_alpha(p);
++  while (depth < SPP_MAX_DEPTH) {
++    Spp_Pt* e = &p->pt[spp_pt_idx(sig)];
++    if (!e->c_sig)
++      break;
++    int best = -1;
++    for (int i = 0; i < SPP_DELTA_N; i++)
++      if (e->c_delta[i] && (best < 0 || e->c_delta[i] > e->c_delta[best]))
++        best = i;
++    if (best < 0)
++      break;
++    // issue every delta above the prefetch threshold at this depth
++    uns next_conf = 0;
++    int next_delta = 0;
++    for (int i = 0; i < SPP_DELTA_N; i++) {
++      if (!e->c_delta[i])
++        continue;
++      uns c = conf * (100 * e->c_delta[i] / e->c_sig) / 100;
++      if (depth > 0)
++        c = c * alpha / 100;
++      if (c < SPP_PF_THRESH)
++        continue;
++      int tgt = cur + e->delta[i];
++      if (tgt < 0 || tgt >= SPP_PAGE_LINES) {
++        // leaving the page: remember the path so the next page can start from it
++        Spp_Ghr* g = &p->ghr[(page ^ (uns)tgt) % SPP_GHR_N];
++        g->valid = TRUE;
++        g->sig = sig;
++        g->conf = c;
++        g->last_off = (uns)cur;
++        g->delta = e->delta[i];
++        continue;
++      }
++      spp_issue(p, (page * SPP_PAGE_LINES) + (Addr)tgt, c >= SPP_FILL_THRESH);
++      if (i == best) {
++        next_conf = c;
++        next_delta = e->delta[i];
++      }
++    }
++    if (!next_conf)
++      break;
++    cur += next_delta;
++    sig = spp_sig_next(sig, next_delta);
++    conf = next_conf;
++    depth++;
++  }
++}
++
++static void spp_train(Spp* p, Addr line_addr) {
++  Addr line = line_addr >> LOG2(DCACHE_LINE_SIZE);
++  Addr page = line / SPP_PAGE_LINES;
++  uns off = (uns)(line % SPP_PAGE_LINES);
++  Addr ptag = page & N_BIT_MASK(SPP_ST_TAG_BITS);
++
++  spp_filter_demand(p, line);
++
++  Spp_St* e = NULL;
++  Spp_St* victim = &p->st[0];
++  for (uns i = 0; i < SPP_ST_N; i++) {
++    Spp_St* q = &p->st[i];
++    if (q->valid && q->page == ptag) {
++      e = q;
++      break;
++    }
++    if (victim->valid && (!q->valid || q->lru < victim->lru))
++      victim = q;
++  }
++  uns sig;
++  uns start_conf = 100;
++  if (e) {
++    int delta = (int)off - (int)e->last_off;
++    if (delta == 0) {
++      e->lru = ++p->lru_clock;
++      return;
++    }
++    spp_pt_update(p, e->sig, delta);
++    e->sig = spp_sig_next(e->sig, delta);
++    e->last_off = off;
++    sig = e->sig;
++  } else {
++    // new page: try to continue a path that left an adjacent page
++    e = victim;
++    memset(e, 0, sizeof(*e));
++    e->valid = TRUE;
++    e->page = ptag;
++    e->last_off = off;
++    sig = 0;
++    for (uns i = 0; i < SPP_GHR_N; i++) {
++      Spp_Ghr* g = &p->ghr[i];
++      if (!g->valid)
++        continue;
++      int expect = ((int)g->last_off + g->delta) & (SPP_PAGE_LINES - 1);
++      if ((uns)expect == off) {
++        sig = spp_sig_next(g->sig, g->delta);
++        start_conf = g->conf;
++        g->valid = FALSE;
++        break;
++      }
++    }
++    e->sig = sig;
++    if (!sig) {
++      e->lru = ++p->lru_clock;
++      return;
++    }
++  }
++  e->lru = ++p->lru_clock;
++  spp_lookahead(p, page, off, sig, start_conf);
++}
++
++void pref_spp_umlc_miss(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  spp_train(&spp_mlc[proc_id], line_addr);
++}
++
++void pref_spp_umlc_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  spp_train(&spp_mlc[proc_id], line_addr);
++}
++
++void pref_spp_umlc_pref_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  spp_filter_demand(&spp_mlc[proc_id], line_addr >> LOG2(DCACHE_LINE_SIZE));
++}
++
++void pref_spp_dl0_miss(Addr line_addr, Addr load_PC) {
++  spp_train(&spp_l0[0], line_addr);
++}
++
++void pref_spp_dl0_hit(Addr line_addr, Addr load_PC) {
++  // training on every L1 hit would swamp the tables; train on misses and prefetch hits
++}
++
++void pref_spp_dl0_pref_hit(Addr line_addr, Addr load_PC) {
++  spp_train(&spp_l0[0], line_addr);
++}
+diff --git a/src/prefetcher/pref_spp.h b/src/prefetcher/pref_spp.h
+new file mode 100644
+index 0000000..e9c49bf
+--- /dev/null
++++ b/src/prefetcher/pref_spp.h
+@@ -0,0 +1,18 @@
++/***************************************************************************************
++ * File         : prefetcher/pref_spp.h
++ * Description  : Lab4 SPP-style signature path prefetcher (MLC). See pref_spp.c.
++ ***************************************************************************************/
++#ifndef __PREF_SPP_H__
++#define __PREF_SPP_H__
++
++#include "pref_common.h"
++
++void pref_spp_init(HWP* hwp);
++void pref_spp_umlc_miss(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_spp_umlc_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_spp_umlc_pref_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_spp_dl0_miss(Addr line_addr, Addr load_PC);
++void pref_spp_dl0_hit(Addr line_addr, Addr load_PC);
++void pref_spp_dl0_pref_hit(Addr line_addr, Addr load_PC);
++
++#endif
+diff --git a/src/prefetcher/pref_tmp.c b/src/prefetcher/pref_tmp.c
+new file mode 100644
+index 0000000..5c9046d
+--- /dev/null
++++ b/src/prefetcher/pref_tmp.c
+@@ -0,0 +1,448 @@
++/***************************************************************************************
++ * File         : prefetcher/pref_tmp.c
++ * Description  : Lab4 PC-localized temporal prefetcher (in the spirit of Triage, Wu et
++ *                al., MICRO 2019) for irregular, pointer-chasing misses. A training table
++ *                remembers each load PC's previous miss line; consecutive misses of the
++ *                same PC (B then A) are stored as a correlation B -> A in an on-chip,
++ *                set-associative metadata table. On a trigger access to A the table is
++ *                walked A -> C -> D ... up to the degree, prefetching each successor.
++ *                Trained on misses and on first hits to prefetched lines, so chains keep
++ *                training once the prefetcher covers them.
++ *
++ * A DCACHE-trained instance (A[B[i]] and pointer loads that miss the L1D but hit the MLC)
++ * skips load PCs the IPCP IP table already predicts, so streams do not wash out the table.
++ *
++ * Compact metadata: a successor line is stored as a 6-bit pointer into a 64-entry region
++ * table (upper line-address bits, 64 MB regions) plus its low 20 line-address bits, and the
++ * trigger line as a 10-bit partial tag (aliasing only costs accuracy). Replacement is SRRIP.
++ *
++ * Hardware budget (defaults: 4096 sets x 12 ways, 256-entry training table, per instance):
++ *   metadata : 49152 x (tag 10 + region ptr 6 + low line 20 + conf 2 + rrpv 2)
++ *              = 49152 x 40 b (conf 0 encodes an invalid way)          = 240.0 KB
++ *   region   : 64 x (valid 1 + line addr >> 20: 22 + lru 6)            =   0.2 KB
++ *   training : 256 x (valid 1 + PC tag 16 + last line 42)              =   1.9 KB
++ *   total ~242 KB.
++ * lab4-opt additions:
++ *   tmp_fix_rt: 64 x 16-bit live-reference counts, one per region slot  =   128 B.
++ *     A slot is recycled only at zero references (the outgoing reference of the entry being
++ *     retargeted/evicted counts as released); when none is free the update is skipped and
++ *     the old correlation is kept. The incumbent recycles the LRU slot even while live
++ *     correlations still point at it, which silently changes their decoded successor.
++ *   tmp_pc_ctx, tmp_l0_deep_conf, tmp_skip_mode, tmp_promote_depth: no new state
++ *     (tmp_skip_mode 2 reads a 1-bit signal IPCP produces for the same trigger).
++ * ref[] is also maintained (as evaluation-only diagnostics) when tmp_fix_rt is off, and
++ * diag_tgt[] keeps each way's true successor only to count stale issues.
++ ***************************************************************************************/
++
++#include <string.h>
++
++#include "globals/assert.h"
++#include "globals/global_defs.h"
++#include "globals/global_types.h"
++#include "globals/global_vars.h"
++#include "globals/utils.h"
++
++#include "debug/debug.param.h"
++#include "debug/debug_macros.h"
++#include "debug/debug_print.h"
++
++#include "core.param.h"
++#include "general.param.h"
++#include "memory/memory.param.h"
++#include "prefetcher/pref.param.h"
++#include "prefetcher/pref_common.h"
++#include "prefetcher/pref_ipcp.h"
++#include "prefetcher/pref_lab4.param.h"
++#include "prefetcher/pref_tmp.h"
++#include "statistics.h"
++
++#define TMP_TAG_BITS 10
++#define TMP_LO_BITS 20
++#define TMP_RT_N 64
++
++typedef struct {
++  Flag valid;
++  uns tag;     // partial tag of the trigger line
++  uns rt_idx;  // region-table entry holding the successor's upper line-address bits
++  uns lo;      // successor's low TMP_LO_BITS line-address bits
++  uns conf;
++  uns rrpv;
++} Tmp_Ent;
++
++typedef struct {
++  Flag valid;
++  Addr hi;
++  Counter lru;
++  uns ref;  // live correlations pointing here (16 b in hardware; <= 49152)
++} Tmp_Rt;
++
++typedef struct {
++  Flag valid;
++  Addr pc;
++  Addr last;
++} Tmp_Tu;
++
++typedef struct {
++  HWP_Info* hwp_info;
++  HWP_Type dest;
++  uns8 proc_id;
++  Tmp_Ent* meta;
++  Addr* diag_tgt;  // evaluation only: the successor each way was trained with
++  uns sets;
++  uns degree;
++  uns min_conf;
++  uns deep_conf;
++  Stat_Enum issue_stat;
++  Tmp_Tu* tu;
++  Tmp_Rt rt[TMP_RT_N];
++  Counter clock;
++  Addr pref_hit_line;  // MLC: line whose prefetch-hit notification is followed by the hit call
++} Tmp;
++
++static Tmp* tmp_mlc = NULL;
++static Tmp* tmp_l0 = NULL;
++
++static void tmp_alloc(Tmp* p, HWP* hwp, HWP_Type dest, uns8 proc_id, uns sets, uns degree) {
++  p->hwp_info = hwp->hwp_info;
++  p->dest = dest;
++  p->proc_id = proc_id;
++  p->sets = sets;
++  p->degree = degree;
++  p->min_conf = TMP_MIN_CONF;
++  p->deep_conf = 0;
++  p->issue_stat = TMP_ISSUE;
++  p->meta = (Tmp_Ent*)calloc((size_t)sets * TMP_WAYS, sizeof(Tmp_Ent));
++  p->diag_tgt = (Addr*)calloc((size_t)sets * TMP_WAYS, sizeof(Addr));
++  p->tu = (Tmp_Tu*)calloc(TMP_TU_N, sizeof(Tmp_Tu));
++}
++
++void pref_tmp_init(HWP* hwp) {
++  if (!pref_hwp_enabled(hwp))
++    return;
++  hwp->hwp_info->enabled = TRUE;
++  if (pref_hwp_instance_enabled(hwp, PREF_TRAIN_LEVEL_UMLC)) {
++    tmp_mlc = (Tmp*)calloc(NUM_CORES, sizeof(Tmp));
++    for (uns i = 0; i < NUM_CORES; i++)
++      tmp_alloc(&tmp_mlc[i], hwp, pref_hwp_instance_dest(hwp, PREF_TRAIN_LEVEL_UMLC), i, TMP_SETS, TMP_DEGREE);
++  }
++  if (pref_hwp_instance_enabled(hwp, PREF_TRAIN_LEVEL_DCACHE)) {
++    tmp_l0 = (Tmp*)calloc(NUM_CORES, sizeof(Tmp));
++    for (uns i = 0; i < NUM_CORES; i++) {
++      tmp_alloc(&tmp_l0[i], hwp, pref_hwp_instance_dest(hwp, PREF_TRAIN_LEVEL_DCACHE), i,
++                TMP_L0_SETS ? TMP_L0_SETS : TMP_SETS, TMP_L0_DEGREE ? TMP_L0_DEGREE : TMP_DEGREE);
++      tmp_l0[i].issue_stat = TMP_L0_ISSUE;
++      if (TMP_L0_MIN_CONF)
++        tmp_l0[i].min_conf = TMP_L0_MIN_CONF;
++      tmp_l0[i].deep_conf = TMP_L0_DEEP_CONF;
++    }
++  }
++}
++
++/* PC context (tmp_pc_ctx): 20 hashed PC bits; the low bits perturb the set index and the
++   bits above them the partial tag, so the tag width and entry count stay fixed. */
++static inline Addr tmp_ctx(Addr pc) {
++  if (!TMP_PC_CTX)
++    return 0;
++  return ((pc >> 2) ^ (pc >> 13) ^ (pc >> 24)) & N_BIT_MASK(20);
++}
++
++static inline uns tmp_set(Tmp* p, Addr line, Addr ctx) {
++  Addr h = line ^ (line >> 12) ^ (line >> 24) ^ ctx;
++  return (uns)(h % p->sets);
++}
++
++static inline uns tmp_tag(Addr line, Addr ctx) {
++  return (uns)(((line >> 12) ^ (line >> 22) ^ (line >> 32) ^ (ctx >> 7)) & N_BIT_MASK(TMP_TAG_BITS));
++}
++
++static inline size_t tmp_way_idx(Tmp* p, Tmp_Ent* e) {
++  return (size_t)(e - p->meta);
++}
++
++/* incumbent region table: returns the entry index for the line's upper bits, allocating
++   (LRU) if needed, even when live correlations still reference the victim slot */
++static uns tmp_rt_get(Tmp* p, Addr line) {
++  Addr hi = line >> TMP_LO_BITS;
++  uns victim = 0;
++  for (uns i = 0; i < TMP_RT_N; i++) {
++    if (p->rt[i].valid && p->rt[i].hi == hi) {
++      p->rt[i].lru = ++p->clock;
++      return i;
++    }
++    if (!p->rt[i].valid || (p->rt[victim].valid && p->rt[i].lru < p->rt[victim].lru))
++      victim = i;
++  }
++  if (p->rt[victim].valid) {
++    STAT_EVENT(p->proc_id, TMP_RT_REPLACE);
++    if (p->rt[victim].ref) {
++      STAT_EVENT(p->proc_id, TMP_RT_STALE);
++      INC_STAT_EVENT(p->proc_id, TMP_RT_STALE_REFS, p->rt[victim].ref);
++    }
++  }
++  p->rt[victim].valid = TRUE;
++  p->rt[victim].hi = hi;
++  p->rt[victim].lru = ++p->clock;
++  return victim;
++}
++
++/* fixed region table: lookup without allocation */
++static int tmp_rt_find(Tmp* p, Addr hi) {
++  for (uns i = 0; i < TMP_RT_N; i++)
++    if (p->rt[i].valid && p->rt[i].hi == hi) {
++      p->rt[i].lru = ++p->clock;
++      return (int)i;
++    }
++  return -1;
++}
++
++/* fixed region table: allocate a slot no live correlation references. `outgoing` is the slot
++   whose one reference the caller is about to release (or -1); it is free if that is its last
++   reference. Picks invalid slots first, then LRU. -1 when every slot is still referenced. */
++static int tmp_rt_alloc(Tmp* p, Addr hi, int outgoing) {
++  int victim = -1;
++  for (uns i = 0; i < TMP_RT_N; i++) {
++    uns live = p->rt[i].ref - ((int)i == outgoing ? 1 : 0);
++    if (p->rt[i].valid && live)
++      continue;
++    if (victim < 0 || !p->rt[i].valid ||
++        (p->rt[victim].valid && p->rt[i].lru < p->rt[victim].lru))
++      victim = (int)i;
++    if (!p->rt[i].valid)
++      break;
++  }
++  if (victim < 0)
++    return -1;
++  if (p->rt[victim].valid)
++    STAT_EVENT(p->proc_id, TMP_RT_REPLACE);
++  p->rt[victim].valid = TRUE;
++  p->rt[victim].hi = hi;
++  p->rt[victim].lru = ++p->clock;
++  return victim;
++}
++
++static inline void tmp_ref_move(Tmp* p, int from, uns to) {
++  if (from >= 0) {
++    ASSERT(p->proc_id, p->rt[from].ref > 0);
++    p->rt[from].ref--;
++  }
++  p->rt[to].ref++;
++}
++
++static inline Addr tmp_target(Tmp* p, Tmp_Ent* e) {
++  return (p->rt[e->rt_idx].hi << TMP_LO_BITS) | e->lo;
++}
++
++static Tmp_Ent* tmp_lookup(Tmp* p, Addr line, Addr ctx) {
++  Tmp_Ent* s = &p->meta[(size_t)tmp_set(p, line, ctx) * TMP_WAYS];
++  uns tag = tmp_tag(line, ctx);
++  for (uns w = 0; w < TMP_WAYS; w++)
++    if (s[w].valid && s[w].tag == tag)
++      return &s[w];
++  return NULL;
++}
++
++static Tmp_Ent* tmp_victim(Tmp_Ent* s) {
++  for (uns w = 0; w < TMP_WAYS; w++)
++    if (!s[w].valid)
++      return &s[w];
++  for (;;) {
++    for (uns w = 0; w < TMP_WAYS; w++)
++      if (s[w].rrpv >= 3)
++        return &s[w];
++    for (uns w = 0; w < TMP_WAYS; w++)
++      s[w].rrpv++;
++  }
++}
++
++static void tmp_record_incumbent(Tmp* p, Addr from, Addr to, Addr ctx) {
++  Tmp_Ent* s = &p->meta[(size_t)tmp_set(p, from, ctx) * TMP_WAYS];
++  uns tag = tmp_tag(from, ctx);
++  uns rt_idx = tmp_rt_get(p, to);
++  uns lo = (uns)(to & N_BIT_MASK(TMP_LO_BITS));
++  for (uns w = 0; w < TMP_WAYS; w++) {
++    Tmp_Ent* e = &s[w];
++    if (e->valid && e->tag == tag) {
++      if (e->rt_idx == rt_idx && e->lo == lo) {
++        if (e->conf < 3)
++          e->conf++;
++        p->diag_tgt[tmp_way_idx(p, e)] = to;
++      } else if (e->conf > 1) {
++        e->conf--;  // conf stays >= 1 while valid: conf 0 is the hardware invalid encoding
++      } else {
++        tmp_ref_move(p, (int)e->rt_idx, rt_idx);
++        e->rt_idx = rt_idx;
++        e->lo = lo;
++        e->conf = 1;
++        p->diag_tgt[tmp_way_idx(p, e)] = to;
++      }
++      e->rrpv = 0;
++      return;
++    }
++  }
++  Tmp_Ent* v = tmp_victim(s);
++  tmp_ref_move(p, v->valid ? (int)v->rt_idx : -1, rt_idx);
++  v->valid = TRUE;
++  v->tag = tag;
++  v->rt_idx = rt_idx;
++  v->lo = lo;
++  v->conf = 1;
++  v->rrpv = 2;
++  p->diag_tgt[tmp_way_idx(p, v)] = to;
++  STAT_EVENT(p->proc_id, TMP_META_INSERT);
++}
++
++/* Reference counts change only when a correlation's successor actually changes. */
++static void tmp_record_fixed(Tmp* p, Addr from, Addr to, Addr ctx) {
++  Tmp_Ent* s = &p->meta[(size_t)tmp_set(p, from, ctx) * TMP_WAYS];
++  uns tag = tmp_tag(from, ctx);
++  Addr hi = to >> TMP_LO_BITS;
++  int slot = tmp_rt_find(p, hi);
++  uns lo = (uns)(to & N_BIT_MASK(TMP_LO_BITS));
++  for (uns w = 0; w < TMP_WAYS; w++) {
++    Tmp_Ent* e = &s[w];
++    if (e->valid && e->tag == tag) {
++      if (slot >= 0 && e->rt_idx == (uns)slot && e->lo == lo) {
++        if (e->conf < 3)
++          e->conf++;
++      } else if (e->conf > 1) {
++        e->conf--;
++      } else {
++        int ns = slot >= 0 ? slot : tmp_rt_alloc(p, hi, (int)e->rt_idx);
++        if (ns < 0) {
++          STAT_EVENT(p->proc_id, TMP_TRAIN_SKIP);  // keep the old correlation
++          e->rrpv = 0;
++          return;
++        }
++        tmp_ref_move(p, (int)e->rt_idx, (uns)ns);
++        e->rt_idx = (uns)ns;
++        e->lo = lo;
++        e->conf = 1;
++        p->diag_tgt[tmp_way_idx(p, e)] = to;
++      }
++      e->rrpv = 0;
++      return;
++    }
++  }
++  Tmp_Ent* v = tmp_victim(s);
++  int outgoing = v->valid ? (int)v->rt_idx : -1;
++  int ns = slot >= 0 ? slot : tmp_rt_alloc(p, hi, outgoing);
++  if (ns < 0) {
++    STAT_EVENT(p->proc_id, TMP_TRAIN_SKIP);  // keep the victim
++    return;
++  }
++  tmp_ref_move(p, outgoing, (uns)ns);
++  v->valid = TRUE;
++  v->tag = tag;
++  v->rt_idx = (uns)ns;
++  v->lo = lo;
++  v->conf = 1;
++  v->rrpv = 2;
++  p->diag_tgt[tmp_way_idx(p, v)] = to;
++  STAT_EVENT(p->proc_id, TMP_META_INSERT);
++}
++
++static void tmp_record(Tmp* p, Addr from, Addr to, Addr ctx) {
++  if (TMP_FIX_RT)
++    tmp_record_fixed(p, from, to, ctx);
++  else
++    tmp_record_incumbent(p, from, to, ctx);
++}
++
++static void tmp_prefetch(Tmp* p, Addr line, Addr ctx) {
++  Addr cur = line;
++  for (uns d = 0; d < p->degree; d++) {
++    Tmp_Ent* e = tmp_lookup(p, cur, ctx);
++    uns need = (d > 0 && p->deep_conf) ? p->deep_conf : p->min_conf;
++    if (!e || e->conf < need)
++      break;
++    if (d < TMP_PROMOTE_DEPTH)
++      e->rrpv = 0;
++    Addr tgt = tmp_target(p, e);
++    if (tgt == line || tgt == cur)
++      break;  // tiny loop
++    if (tgt != p->diag_tgt[tmp_way_idx(p, e)])
++      STAT_EVENT(p->proc_id, TMP_STALE_ISSUE);
++    STAT_EVENT(p->proc_id, TMP_ATTEMPT);
++    if (pref_addto_dest_req_queue(p->proc_id, p->dest, tgt, p->hwp_info->id)) {
++      STAT_EVENT(p->proc_id, p->issue_stat);
++      STAT_EVENT(p->proc_id, TMP_ISSUE_D1 + (d < 3 ? d : 3));
++      if (pref_last_queue_result() == PREF_QUEUE_MATCHED)
++        STAT_EVENT(p->proc_id, TMP_Q_MATCH);
++    } else {
++      STAT_EVENT(p->proc_id, TMP_Q_REJECT);
++    }
++    cur = tgt;
++  }
++}
++
++static void tmp_train(Tmp* p, Addr line_addr, Addr pc, Flag prefetch_now) {
++  if (!pc)
++    return;
++  Addr line = line_addr >> LOG2(DCACHE_LINE_SIZE);
++  Addr ctx = tmp_ctx(pc);
++  uns i = (uns)((pc ^ (pc >> 8) ^ (pc >> 16)) % TMP_TU_N);
++  Addr pc_tag = (pc >> 2) & 0xffff;  // 16-bit partial PC tag
++  Tmp_Tu* t = &p->tu[i];
++  if (t->valid && t->pc == pc_tag) {
++    if (t->last != line)
++      tmp_record(p, t->last, line, ctx);
++  } else {
++    t->valid = TRUE;
++    t->pc = pc_tag;
++  }
++  t->last = line;
++  if (prefetch_now)
++    tmp_prefetch(p, line, ctx);
++}
++
++void pref_tmp_umlc_miss(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  tmp_train(&tmp_mlc[proc_id], line_addr, load_PC, TRUE);
++}
++
++/* The MLC reports a first hit to a prefetched line with the prefetch's own (empty) PC and
++   then reports the same access as a hit carrying the demand PC: remember the line here
++   and train in the hit callback. */
++void pref_tmp_umlc_pref_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  tmp_mlc[proc_id].pref_hit_line = line_addr;
++}
++
++void pref_tmp_umlc_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist) {
++  Tmp* p = &tmp_mlc[proc_id];
++  if (p->pref_hit_line != line_addr)
++    return;
++  p->pref_hit_line = 0;
++  tmp_train(p, line_addr, load_PC, TRUE);
++}
++
++/* DCACHE instance: skip triggers IPCP already handles (IPCP's callback runs first). */
++static Flag tmp_l0_skip(Addr line_addr, Addr load_PC) {
++  if (!TMP_SKIP_IPCP)
++    return FALSE;
++  Flag skip;
++  switch (TMP_SKIP_MODE) {
++    case 0:
++      skip = FALSE;
++      break;
++    case 2:
++      skip = pref_ipcp_trigger_covered(line_addr, load_PC);
++      break;
++    default:
++      skip = pref_ipcp_pc_covered(load_PC);
++      break;
++  }
++  if (skip)
++    STAT_EVENT(0, TMP_SKIP_TRIG);
++  return skip;
++}
++
++void pref_tmp_dl0_miss(Addr line_addr, Addr load_PC) {
++  if (tmp_l0_skip(line_addr, load_PC))
++    return;
++  tmp_train(&tmp_l0[0], line_addr, load_PC, TRUE);
++}
++
++void pref_tmp_dl0_pref_hit(Addr line_addr, Addr load_PC) {
++  if (tmp_l0_skip(line_addr, load_PC))
++    return;
++  tmp_train(&tmp_l0[0], line_addr, load_PC, TRUE);
++}
+diff --git a/src/prefetcher/pref_tmp.h b/src/prefetcher/pref_tmp.h
+new file mode 100644
+index 0000000..a36c7ef
+--- /dev/null
++++ b/src/prefetcher/pref_tmp.h
+@@ -0,0 +1,17 @@
++/***************************************************************************************
++ * File         : prefetcher/pref_tmp.h
++ * Description  : Lab4 PC-localized temporal (correlation) prefetcher. See pref_tmp.c.
++ ***************************************************************************************/
++#ifndef __PREF_TMP_H__
++#define __PREF_TMP_H__
++
++#include "pref_common.h"
++
++void pref_tmp_init(HWP* hwp);
++void pref_tmp_umlc_miss(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_tmp_umlc_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_tmp_umlc_pref_hit(uns8 proc_id, Addr line_addr, Addr load_PC, uns32 global_hist);
++void pref_tmp_dl0_miss(Addr line_addr, Addr load_PC);
++void pref_tmp_dl0_pref_hit(Addr line_addr, Addr load_PC);
++
++#endif

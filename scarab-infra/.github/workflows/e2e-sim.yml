@@ -1,0 +1,19 @@
+name: End-to-End Simulation CI
+
+# The steps live in litz-lab/scarab, so both repositories run exactly the same
+# test: a Scarab PR runs it against scarab-infra main, and this runs it against
+# Scarab main with the PR's own scarab-infra tree.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  e2e-simulation:
+    uses: litz-lab/scarab/.github/workflows/scarab-sim.yml@main
+    with:
+      sci_id: top_simpoint
+      infra_repository: ${{ github.repository }}
+      infra_ref: ${{ github.sha }}

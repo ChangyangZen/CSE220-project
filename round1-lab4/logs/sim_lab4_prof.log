@@ -1,0 +1,13 @@
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.06082940101623535 seconds
+INFO: Postprocess took: 0.06149005889892578 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4_prof/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4_prof' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, None, None, memtrace] is a valid simulation option.
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077

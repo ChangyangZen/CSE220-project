@@ -1,0 +1,2525 @@
+make SCARAB_DIR=/scarab/src pin_exec --directory pin/pin_exec	 --no-print-directory
+make[1]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+mkdir -p build/opt/
+echo gcc
+gcc
+echo g++
+g++
+cd build/opt/; \
+  CC=gcc      \
+  CXX=g++     \
+  ASM=as   \
+  /usr/bin/cmake ../.. -DCMAKE_BUILD_TYPE=SCARABOPT
+Submodule 'third_party/elfutils' (https://github.com/DynamoRIO/elfutils.git) registered for path 'src/deps/dynamorio/third_party/elfutils'
+Submodule 'third_party/libipt' (https://github.com/intel/libipt.git) registered for path 'src/deps/dynamorio/third_party/libipt'
+Submodule 'third_party/zlib' (https://github.com/madler/zlib.git) registered for path 'src/deps/dynamorio/third_party/zlib'
+Cloning into '/scarab/src/deps/dynamorio/third_party/elfutils'...
+invoking link
+g++ -shared -Wl,--hash-style=sysv /tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/runtime/pincrt/crtbeginS.o -Wl,-Bsymbolic -Wl,--version-script=/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/source/include/pin/pintool.ver -fabi-version=2   -std=c++14  -o obj-intel64/pin_exec.so obj-intel64/pin_exec.o obj-intel64/analysis_functions.o obj-intel64/globals.o obj-intel64/main_loop.o obj-intel64/exception_handling.o obj-intel64/scarab_interface.o obj-intel64/x87_stack_delta.o obj-intel64/pin_scarab_common_lib.o obj-intel64/gather_scatter_addresses.o obj-intel64/message_queue_interface_lib.o obj-intel64/decoder.o obj-intel64/x86_decoder.o  -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/runtime/pincrt -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/lib -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/lib-ext -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/extras/xed-intel64/lib  -lpin -lxed /tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/runtime/pincrt/crtendS.o -lpindwarf -ldwarf  -ldl-dynamic -nostdlib -lc++ -lc++abi -lm-dynamic -lc-dynamic -lunwind-dynamic
+Cloning into '/scarab/src/deps/dynamorio/third_party/libipt'...
+Cloning into '/scarab/src/deps/dynamorio/third_party/zlib'...
+Submodule path 'src/deps/dynamorio/third_party/elfutils': checked out 'c1058da5a450e33e72b72abb53bc3ffd7f6b361b'
+Submodule path 'src/deps/dynamorio/third_party/libipt': checked out 'c848a85c3104e2f5780741f85de5c9e65476ece2'
+Submodule path 'src/deps/dynamorio/third_party/zlib': checked out '21767c654d31d2dccdde4330529775c6c5fd5389'
+-- Found Python3: /usr/bin/python3.8 (found version "3.8.10") found components: Interpreter 
+'/usr/bin/python3.8' '/scarab/src/deps/xed/mfile.py'
+[PYTHON VERSION] 3.8.10
+[GIT VERSION] 12.0.1-72-gd57a3bd0
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/files-xregs.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/via/files-via-padlock.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/amd/files-amd.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/amd/amdxop/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/mpx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/cet/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/rdrand/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/glm/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/sha/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/xsaveopt/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/xsaves/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/xsavec/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/clflushopt/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/rdseed/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/fsgsbase/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/smap/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/sgx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/rdpid/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/pt/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/tremont/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/movdir/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/waitpkg/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/cldemote/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/sgx-enclv/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx/files.cfg
+[Clearing file list for type dec-spine: [ /scarab/src/deps/xed/datafiles/xed-spine.txt ]] 
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/ivbavx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/hswavx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/hswbmi/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/hsw/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/bdw/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/skl/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/skx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/pku/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/clwb/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/clx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/vnni/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/cpx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512-bf16/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/knl/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/knm/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/4fmaps-512/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/4vnniw-512/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/vpopcntdq-512/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512f/shared-files.cfg
+[Clearing file list for type dec-spine: [ /scarab/src/deps/xed/datafiles/avx/avx-spine.txt ]] 
+[CONSIDERING SOURCE] /scarab/src/deps/xed/datafiles/knc/xed-operand-values-interface-uisa.c source 1
+[ADDING SOURCE] /scarab/src/deps/xed/datafiles/knc/xed-operand-values-interface-uisa.c source 1
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512f/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512cd/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512-skx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/cnl/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512ifma/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512vbmi/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/icl/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/wbnoinvd/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/pconfig/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/bitalg/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/vbmi2/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/gfni-vaes-vpcl/files-sse.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/gfni-vaes-vpcl/files-avx-avx512.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/vpopcntdq-vl/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/tgl/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/vp2intersect/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/keylocker/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/adl/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/hreset/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx-vnni/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/spr/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/uintr/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/amx-spr/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/enqcmd/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/tsx-ldtrk/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/serialize/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/tdx/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/avx512-fp16/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/evex-map5-6/files.cfg
+[EXTF PROCESSING] /scarab/src/deps/xed/datafiles/future/files.cfg
+[EMIT BUILD DEFINES HEADER FILE] 
+R: 1 P: 0 C: 0 E: 0 / 8 msecs [decprep]
+[TOUCH] obj/dummy-prep
+R: 0 P: 0 C: 1 E: 0 / 82 msecs 
+	BUILT: /scarab/src/deps/xed/obj/dummy-prep
+R: 2 P: 0 C: 1 E: 0 / 82 msecs [decgen encgen]
+[WRITING] obj/ENC-OUT.txt
+[WRITING] obj/ENC-ERR.txt
+[ENC-GEN] Return code: 0
+R: 1 P: 0 C: 2 E: 0 / 13 secs [decgen]
+	BUILT: /scarab/src/deps/xed/obj/ENCGEN-OUTPUT-FILES.txt
+[WRITING] obj/DEC-OUT.txt
+[WRITING] obj/DEC-ERR.txt
+[DEC-GEN] Return code: 0
+R: 0 P: 0 C: 3 E: 0 / 17 secs 
+	BUILT: /scarab/src/deps/xed/obj/DECGEN-OUTPUT-FILES.txt
+R: 4 P: 109 C: 0 E: 0 / 1 msecs 
+R: 4 P: 108 C: 1 E: 0 / 13 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-ctype-enum.o
+R: 4 P: 107 C: 2 E: 0 / 14 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-reg-class-enum.o
+R: 4 P: 106 C: 3 E: 0 / 16 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-enum.o
+R: 4 P: 105 C: 4 E: 0 / 17 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-reg-enum.o
+R: 4 P: 104 C: 5 E: 0 / 23 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-action-enum.o
+R: 4 P: 103 C: 6 E: 0 / 25 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-visibility-enum.o
+R: 4 P: 102 C: 7 E: 0 / 27 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-width-enum.o
+R: 4 P: 101 C: 8 E: 0 / 29 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-nonterminal-enum.o
+R: 4 P: 100 C: 9 E: 0 / 34 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-element-xtype-enum.o
+R: 4 P: 99 C: 10 E: 0 / 35 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-error-enum.o
+R: 4 P: 98 C: 11 E: 0 / 37 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-cpuid-bit-enum.o
+R: 4 P: 97 C: 12 E: 0 / 38 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-chip-enum.o
+R: 4 P: 96 C: 13 E: 0 / 42 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-element-type-enum.o
+R: 4 P: 95 C: 14 E: 0 / 47 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-category-enum.o
+R: 4 P: 94 C: 15 E: 0 / 48 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-extension-enum.o
+R: 4 P: 93 C: 16 E: 0 / 50 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-iclass-enum.o
+R: 4 P: 92 C: 17 E: 0 / 52 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-convert-enum.o
+R: 4 P: 91 C: 18 E: 0 / 57 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-type-enum.o
+R: 4 P: 90 C: 19 E: 0 / 57 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-attribute-enum.o
+R: 4 P: 89 C: 20 E: 0 / 60 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-exception-enum.o
+R: 4 P: 88 C: 21 E: 0 / 62 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-machine-mode-enum.o
+R: 4 P: 87 C: 22 E: 0 / 67 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-flag-action-enum.o
+R: 4 P: 86 C: 23 E: 0 / 69 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-flag-enum.o
+R: 4 P: 85 C: 24 E: 0 / 71 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-isa-set-enum.o
+R: 4 P: 84 C: 25 E: 0 / 71 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-address-width-enum.o
+R: 4 P: 83 C: 26 E: 0 / 76 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-syntax-enum.o
+R: 4 P: 82 C: 27 E: 0 / 78 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-reg-role-enum.o
+R: 4 P: 81 C: 28 E: 0 / 80 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-ild-enum.o
+R: 4 P: 80 C: 29 E: 0 / 81 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-mapu-enum.o
+R: 4 P: 79 C: 30 E: 0 / 84 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-version.o
+R: 4 P: 78 C: 31 E: 0 / 87 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-action.o
+R: 4 P: 77 C: 32 E: 0 / 93 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-iformfl-enum.o
+R: 4 P: 76 C: 33 E: 0 / 95 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-portability.o
+R: 4 P: 75 C: 34 E: 0 / 96 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-state.o
+R: 4 P: 74 C: 35 E: 0 / 103 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-immed.o
+R: 4 P: 73 C: 36 E: 0 / 114 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-immdis.o
+R: 4 P: 72 C: 37 E: 0 / 116 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-util.o
+R: 4 P: 71 C: 38 E: 0 / 120 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-iform-enum.o
+R: 4 P: 70 C: 39 E: 0 / 133 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-chip-modes-override.o
+R: 4 P: 69 C: 40 E: 0 / 139 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-ild-support.o
+R: 4 P: 68 C: 41 E: 0 / 143 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-agen.o
+R: 4 P: 67 C: 42 E: 0 / 157 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-accessors.o
+R: 4 P: 66 C: 43 E: 0 / 159 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-hl.o
+R: 4 P: 65 C: 44 E: 0 / 162 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-reg-class.o
+R: 4 P: 64 C: 45 E: 0 / 171 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-flags.o
+R: 4 P: 63 C: 46 E: 0 / 181 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encode-isa-functions.o
+R: 4 P: 62 C: 47 E: 0 / 184 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-table-sizes.o
+R: 4 P: 61 C: 48 E: 0 / 189 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-chip-modes.o
+R: 4 P: 60 C: 49 E: 0 / 195 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-ild-disp-l3.o
+R: 4 P: 59 C: 50 E: 0 / 204 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-iform-max.o
+R: 4 P: 58 C: 51 E: 0 / 205 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-cpuid-tables.o
+R: 4 P: 57 C: 52 E: 0 / 209 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-convert-init.o
+R: 4 P: 56 C: 53 E: 0 / 219 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-inst-table.o
+R: 4 P: 55 C: 54 E: 0 / 230 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-operand-type-mappings.o
+R: 4 P: 54 C: 55 E: 0 / 232 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-operand-sequences.o
+R: 4 P: 53 C: 56 E: 0 / 241 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-attributes-init.o
+R: 4 P: 52 C: 57 E: 0 / 251 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-flags-actions.o
+R: 4 P: 51 C: 58 E: 0 / 262 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-operand-data.o
+R: 4 P: 50 C: 59 E: 0 / 264 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-inst-table-0.o
+R: 4 P: 49 C: 60 E: 0 / 270 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-inst-table-data.o
+R: 4 P: 48 C: 61 E: 0 / 275 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-order-init.o
+R: 4 P: 47 C: 62 E: 0 / 284 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-flags-simple.o
+R: 4 P: 46 C: 63 E: 0 / 296 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-rep-map.o
+R: 4 P: 45 C: 64 E: 0 / 299 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-enc-operand-lu.o
+R: 4 P: 44 C: 65 E: 0 / 309 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-ild-eosz.o
+R: 4 P: 43 C: 66 E: 0 / 319 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-iclass-string.o
+R: 4 P: 42 C: 67 E: 0 / 324 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-iform-map-init.o
+R: 4 P: 41 C: 68 E: 0 / 333 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-iforms-init.o
+R: 4 P: 40 C: 69 E: 0 / 339 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-reg-class.o
+R: 4 P: 39 C: 70 E: 0 / 344 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-width.o
+R: 4 P: 38 C: 71 E: 0 / 348 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-classifiers.o
+R: 4 P: 37 C: 72 E: 0 / 356 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-attributes-list.o
+R: 4 P: 36 C: 73 E: 0 / 360 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-flags-complex.o
+R: 4 P: 35 C: 74 E: 0 / 367 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-ild-easz.o
+R: 4 P: 34 C: 75 E: 0 / 370 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-ild-imm-l3.o
+R: 4 P: 33 C: 76 E: 0 / 384 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-cpuid.o
+R: 4 P: 32 C: 77 E: 0 / 391 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-rep-prefix.o
+R: 4 P: 31 C: 78 E: 0 / 394 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init.o
+R: 4 P: 30 C: 79 E: 0 / 412 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-inst.o
+R: 4 P: 29 C: 80 E: 0 / 414 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-decoded-init.o
+R: 4 P: 28 C: 81 E: 0 / 418 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-iform-map.o
+R: 4 P: 27 C: 82 E: 0 / 421 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-chip-features-table.o
+R: 4 P: 26 C: 83 E: 0 / 438 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-patch.o
+R: 4 P: 25 C: 84 E: 0 / 442 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-ild.o
+R: 4 P: 24 C: 85 E: 0 / 444 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-enc-dec.o
+R: 4 P: 23 C: 86 E: 0 / 459 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-decoded-inst.o
+R: 4 P: 22 C: 87 E: 0 / 478 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-init.o
+R: 4 P: 21 C: 88 E: 0 / 480 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encode.o
+R: 4 P: 20 C: 89 E: 0 / 501 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-4.o
+R: 4 P: 19 C: 90 E: 0 / 542 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-2.o
+R: 4 P: 18 C: 91 E: 0 / 545 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-0.o
+R: 4 P: 17 C: 92 E: 0 / 551 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-enc-patterns.o
+R: 4 P: 16 C: 93 E: 0 / 572 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-init-pointer-names.o
+R: 4 P: 15 C: 94 E: 0 / 594 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-convert-table-init.o
+R: 4 P: 14 C: 95 E: 0 / 615 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-1.o
+R: 4 P: 13 C: 96 E: 0 / 619 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-pattern-lu.o
+R: 4 P: 12 C: 97 E: 0 / 628 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-encoder-3.o
+R: 4 P: 11 C: 98 E: 0 / 639 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-ctype-map.o
+R: 4 P: 10 C: 99 E: 0 / 663 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-values-interface-uisa.o
+R: 4 P: 9 C: 100 E: 0 / 671 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-operand-values-interface.o
+R: 4 P: 8 C: 101 E: 0 / 680 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-disas.o
+R: 4 P: 7 C: 102 E: 0 / 685 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-isa-set.o
+R: 4 P: 6 C: 103 E: 0 / 695 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-chip-features.o
+R: 4 P: 5 C: 104 E: 0 / 711 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed3-static-decode.o
+R: 4 P: 4 C: 105 E: 0 / 718 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed-decode.o
+R: 4 P: 3 C: 106 E: 0 / 749 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed3-operand-lu.o
+R: 4 P: 2 C: 107 E: 0 / 788 msecs 
+	BUILT: /scarab/src/deps/xed/obj/xed3-phash-lu-vv3.o
+R: 4 P: 1 C: 108 E: 0 / 1 secs 
+	BUILT: /scarab/src/deps/xed/obj/xed3-dynamic-decode.o
+R: 4 P: 0 C: 109 E: 0 / 1 secs 
+	BUILT: /scarab/src/deps/xed/obj/xed3-phash-lu-vv1.o
+R: 3 P: 0 C: 110 E: 0 / 1 secs 
+	BUILT: /scarab/src/deps/xed/obj/xed-ild.o
+R: 3 P: 0 C: 111 E: 0 / 2 secs 
+	BUILT: /scarab/src/deps/xed/obj/xed3-phash-lu-vv2.o
+[REMOVING] obj/libxed-ild.a
+R: 2 P: 0 C: 112 E: 0 / 2 secs 
+	BUILT: /scarab/src/deps/xed/obj/libxed-ild.a
+R: 1 P: 0 C: 113 E: 0 / 3 secs 
+	BUILT: /scarab/src/deps/xed/obj/xed-enc-groups.o
+R: 0 P: 0 C: 114 E: 0 / 4 secs 
+	BUILT: /scarab/src/deps/xed/obj/xed3-phash-lu-vv0.o
+R: 1 P: 0 C: 114 E: 0 / 4 secs 
+[REMOVING] obj/libxed.a
+R: 0 P: 0 C: 115 E: 0 / 4 secs 
+	BUILT: /scarab/src/deps/xed/obj/libxed.a
+[XED KIT BUILD COMPLETE] 
+[ELAPSED TIME] 21 secs
+[RETVAL=0] 
+-- CMake version 3.16.3
+-- Building for x86
+-- Processor vendor is GenuineIntel
+-- Version number: 11.90.20143
+-- Performing Test proc_found_avx
+-- Performing Test proc_found_avx - Success
+-- Compiler and processor support AVX.
+-- Performing Test proc_found_avx2
+-- Performing Test proc_found_avx2 - Success
+-- Compiler and processor support AVX2.
+-- Performing Test proc_found_avx512
+-- Performing Test proc_found_avx512 - Failed
+-- WARNING: Compiler or processor do not support AVX-512. Skipping tests
+-- Found Perl: /usr/bin/perl (found version "5.30.0") 
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of uint
+-- Check size of uint - done
+-- Check size of ushort
+-- Check size of ushort - done
+-- Check size of bool
+-- Check size of bool - failed
+-- Check size of byte
+-- Check size of byte - failed
+-- Check size of sbyte
+-- Check size of sbyte - failed
+-- Check size of uint32
+-- Check size of uint32 - failed
+-- Check size of uint64
+-- Check size of uint64 - failed
+-- Check size of int32
+-- Check size of int32 - failed
+-- Check size of int64
+-- Check size of int64 - failed
+-- Check size of _Bool
+-- Check size of _Bool - done
+-- Performing Test cxx17_available
+-- Performing Test cxx17_available - Success
+-- Performing Test no_pie_avail
+-- Performing Test no_pie_avail - Success
+-- Performing Test no_stack_protector_avail
+-- Performing Test no_stack_protector_avail - Success
+-- Performing Test suggest_override_avail
+-- Performing Test suggest_override_avail - Success
+-- Performing Test nounused_avail
+-- Performing Test nounused_avail - Success
+-- Performing Test stringop_truncation_avail
+-- Performing Test stringop_truncation_avail - Success
+-- Performing Test format_truncation_avail
+-- Performing Test format_truncation_avail - Success
+-- Performing Test stringop_overflow_avail
+-- Performing Test stringop_overflow_avail - Success
+-- Performing Test HAVE_TYPELIMITS_CONTROL
+-- Performing Test HAVE_TYPELIMITS_CONTROL - Success
+-- Performing Test dangling_pointer_avail
+-- Performing Test dangling_pointer_avail - Failed
+-- Performing Test HAVE_FVISIBILITY_INTERNAL
+-- Performing Test HAVE_FVISIBILITY_INTERNAL - Success
+-- Performing Test HAVE_FVISIBILITY_HIDDEN
+-- Performing Test HAVE_FVISIBILITY_HIDDEN - Success
+-- Performing Test HAVE_FNOSANITIZE_NULL
+-- Performing Test HAVE_FNOSANITIZE_NULL - Success
+-- Looking for linux/rseq.h
+-- Looking for linux/rseq.h - found
+-- Looking for libunwind.h
+-- Looking for libunwind.h - found
+-- Intel PT not found.
+-- For dbghelp, choosing among: 
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.2.11") 
+-- Found snappy: /usr/lib/x86_64-linux-gnu/libsnappy.so
+-- Found liblz4: /usr/lib/x86_64-linux-gnu/liblz4.so
+-- Performing Test implicit_fallthrough_avail
+-- Performing Test implicit_fallthrough_avail - Success
+-- WARNING: vera++ not found: disabling code style checks
+-- WARNING: Could not find Qt 5: DrGUI will NOT be built
+--   Point CMake variable Qt5Widgets_DIR at the Qt5WidgetsConfig.cmake directory
+-- Using elfutils
+patching file /scarab/src/build/opt/deps/dynamorio/ext/drsyms/dwarf_begin_elf.c (read from libdw/dwarf_begin_elf.c)
+patching file /scarab/src/build/opt/deps/dynamorio/ext/drsyms/dwarf_getsrclines.c (read from libdw/dwarf_getsrclines.c)
+patching file /scarab/src/build/opt/deps/dynamorio/ext/drsyms/elf_compress.c (read from libelf/elf_compress.c)
+patching file /scarab/src/build/opt/deps/dynamorio/ext/drsyms/elf_memory.c (read from libelf/elf_memory.c)
+-- Swapped in patched /scarab/src/build/opt/deps/dynamorio/ext/drsyms/elf_compress.c
+-- Swapped in patched /scarab/src/build/opt/deps/dynamorio/ext/drsyms/elf_memory.c
+-- Swapped in patched /scarab/src/build/opt/deps/dynamorio/ext/drsyms/dwarf_begin_elf.c
+-- Swapped in patched /scarab/src/build/opt/deps/dynamorio/ext/drsyms/dwarf_getsrclines.c
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /scarab/src/build/opt
+make[1]: warning: -j0 forced in submake: resetting jobserver mode.
+Scanning dependencies of target generate_syslog
+Scanning dependencies of target api_headers
+Scanning dependencies of target run_in_bg
+Scanning dependencies of target ramulator
+Scanning dependencies of target runstats
+Scanning dependencies of target ipt
+Scanning dependencies of target pin_lib_for_scarab
+[  0%] Building C object deps/dynamorio/tools/CMakeFiles/run_in_bg.dir/run_in_bg.c.o
+Scanning dependencies of target dwelf_pic
+Scanning dependencies of target pevent
+Scanning dependencies of target drloader
+Scanning dependencies of target minizip
+[  0%] Building CXX object ramulator/CMakeFiles/ramulator.dir/Cache.cpp.o
+Scanning dependencies of target drnudgeunix
+Scanning dependencies of target drcpusim_ops
+[  0%] Building C object deps/dynamorio/tools/CMakeFiles/runstats.dir/runstats.c.o
+[  0%] Generating ../event_strings.h
+[  0%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_event_decoder.c.o
+[  0%] Building CXX object ramulator/CMakeFiles/ramulator.dir/ALDRAM.cpp.o
+[  1%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_packet_decoder.c.o
+[  1%] Building CXX object ramulator/CMakeFiles/ramulator.dir/DDR3.cpp.o
+Scanning dependencies of target test_helpers
+[  1%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_error.c.o
+[  1%] Building CXX object ramulator/CMakeFiles/ramulator.dir/Config.cpp.o
+[  1%] Building CXX object pin/pin_lib/CMakeFiles/pin_lib_for_scarab.dir/message_queue_interface_lib.cc.o
+[  1%] Building CXX object ramulator/CMakeFiles/ramulator.dir/DSARP.cpp.o
+[  2%] Building CXX object ramulator/CMakeFiles/ramulator.dir/DDR4.cpp.o
+[  2%] Built target api_headers
+[  2%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dwelf_pic.dir/__/__/third_party/elfutils/libdwelf/dwelf_dwarf_gnu_debugaltlink.c.o
+[  2%] Building CXX object ramulator/CMakeFiles/ramulator.dir/HBM.cpp.o
+Scanning dependencies of target ebl_pic
+[  2%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dwelf_pic.dir/__/__/third_party/elfutils/libdwelf/dwelf_elf_begin.c.o
+[  2%] Building CXX object ramulator/CMakeFiles/ramulator.dir/Controller.cpp.o
+[  2%] Building CXX object ramulator/CMakeFiles/ramulator.dir/MemoryFactory.cpp.o
+[  2%] Building CXX object ramulator/CMakeFiles/ramulator.dir/LPDDR3.cpp.o
+[  2%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_query_decoder.c.o
+[  2%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dwelf_pic.dir/__/__/third_party/elfutils/libdwelf/dwelf_elf_gnu_build_id.c.o
+[  2%] Building CXX object ramulator/CMakeFiles/ramulator.dir/GDDR5.cpp.o
+[  2%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dwelf_pic.dir/__/__/third_party/elfutils/libdwelf/dwelf_elf_gnu_debuglink.c.o
+[  2%] Building CXX object ramulator/CMakeFiles/ramulator.dir/LPDDR4.cpp.o
+[  2%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/pevent.dir/__/__/__/__/third_party/libipt/pevent/src/pevent.c.o
+[  2%] Building CXX object pin/pin_lib/CMakeFiles/pin_lib_for_scarab.dir/pin_scarab_common_lib.cc.o
+[  2%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_encoder.c.o
+[  2%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dwelf_pic.dir/__/__/third_party/elfutils/libdwelf/dwelf_strtab.c.o
+[  2%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dwelf_pic.dir/__/__/third_party/elfutils/libdwelf/dwelf_scn_gnu_compressed_size.c.o
+[  3%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dwelf_pic.dir/__/__/third_party/elfutils/libdwelf/dwelf_elf_e_machine_string.c.o
+[  3%] Building C object pin/pin_lib/CMakeFiles/pin_lib_for_scarab.dir/uop_generator.c.o
+[  3%] Building C object deps/dynamorio/tools/CMakeFiles/drloader.dir/drloader.c.o
+[  3%] Building CXX object ramulator/CMakeFiles/ramulator.dir/Processor.cpp.o
+[  3%] Building C object deps/dynamorio/tools/CMakeFiles/drnudgeunix.dir/__/core/unix/nudgesig.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[  3%] Building C object deps/dynamorio/tools/CMakeFiles/drnudgeunix.dir/nudgeunix.c.o
+[  3%] Building CXX object pin/pin_lib/CMakeFiles/pin_lib_for_scarab.dir/gather_scatter_addresses.cc.o
+<built-in>: note: this is the location of the previous definition
+[  3%] Building CXX object pin/pin_lib/CMakeFiles/pin_lib_for_scarab.dir/x86_decoder.cc.o
+[  3%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/test_helpers.dir/tests/test_helpers.cpp.o
+[  3%] Built target generate_syslog
+Scanning dependencies of target drmemtrace_mutex_dbg_owned
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[  3%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_sync.c.o
+[  3%] Building C object deps/dynamorio/clients/drcachesim/CMakeFiles/minizip.dir/__/__/third_party/zlib/contrib/minizip/ioapi.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[  3%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_version.c.o
+[  3%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/ebl_data_marker_symbol.c.o
+[  3%] Building C object deps/dynamorio/clients/drcachesim/CMakeFiles/minizip.dir/__/__/third_party/zlib/contrib/minizip/minizip.c.o
+[  4%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/ebl_check_special_symbol.c.o
+[  4%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/ebl_check_special_section.c.o
+[  4%] Building CXX object pin/pin_lib/CMakeFiles/pin_lib_for_scarab.dir/x87_stack_delta.cc.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+Scanning dependencies of target dw_pic
+[  4%] Building C object deps/dynamorio/clients/drcachesim/CMakeFiles/minizip.dir/__/__/third_party/zlib/contrib/minizip/miniunz.c.o
+[  4%] Building CXX object ramulator/CMakeFiles/ramulator.dir/SALP.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[  4%] Building CXX object ramulator/CMakeFiles/ramulator.dir/ScarabWrapper.cpp.o
+[  4%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblabicfi.c.o
+[  5%] Building CXX object deps/dynamorio/clients/drcpusim/CMakeFiles/drcpusim_ops.dir/optionlist.cpp.o
+Scanning dependencies of target drmemtrace_schedule_file
+[  5%] Building CXX object ramulator/CMakeFiles/ramulator.dir/Refresh.cpp.o
+Scanning dependencies of target drmemtrace_basic_counts
+[  5%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_last_ip.c.o
+[  5%] Building C object deps/dynamorio/clients/drcachesim/CMakeFiles/minizip.dir/__/__/third_party/zlib/contrib/minizip/unzip.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[  5%] Building C object deps/dynamorio/clients/drcachesim/CMakeFiles/minizip.dir/__/__/third_party/zlib/contrib/minizip/zip.c.o
+[  5%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_image.c.o
+[  5%] Building CXX object deps/dynamorio/clients/drcpusim/CMakeFiles/drcpusim_ops.dir/options.cpp.o
+Scanning dependencies of target drmemtrace_reuse_time
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[  5%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_ild.c.o
+[  5%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_image_section_cache.c.o
+[  5%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblauxvinfo.c.o
+[  5%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_basic_counts.dir/tools/basic_counts.cpp.o
+[  5%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_mutex_dbg_owned.dir/common/mutex_dbg_owned.cpp.o
+[  6%] Building CXX object ramulator/CMakeFiles/ramulator.dir/StatType.cpp.o
+Scanning dependencies of target drmemtrace_schedule_stats
+[  6%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_tnt_cache.c.o
+[  7%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_insn_decoder.c.o
+[  7%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_schedule_file.dir/common/schedule_file.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+Scanning dependencies of target drcachesim_ops
+[  8%] Building C object deps/dynamorio/clients/drcachesim/CMakeFiles/minizip.dir/__/__/third_party/zlib/contrib/minizip/mztools.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+Scanning dependencies of target elf_pic
+[  8%] Building CXX object ramulator/CMakeFiles/ramulator.dir/WideIO2.cpp.o
+[  8%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblcheckreloctargettype.c.o
+[  8%] Building CXX object ramulator/CMakeFiles/ramulator.dir/WideIO.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[  8%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblcorenotetypename.c.o
+[  8%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblbackendname.c.o
+[  8%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_retstack.c.o
+[  9%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/ebldebugscnp.c.o
+[  9%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblclosebackend.c.o
+[  9%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_time.c.o
+[  9%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_event_queue.c.o
+Scanning dependencies of target drmemtrace_empty
+Scanning dependencies of target drmemtrace_syscall_mix
+[  9%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_asid.c.o
+[  9%] Building CXX object ramulator/CMakeFiles/ramulator.dir/TLDRAM.cpp.o
+[  9%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblcheckobjattr.c.o
+[  9%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblbsspltp.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[  9%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_insn.c.o
+[  9%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_block_cache.c.o
+[  9%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblcorenote.c.o
+[  9%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_packet.c.o
+Scanning dependencies of target drmemtrace_reuse_distance
+[  9%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblcopyrelocp.c.o
+[  9%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_config.c.o
+Scanning dependencies of target drmemtrace_histogram
+Scanning dependencies of target drmemtrace_simulator
+[  9%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/cfi.c.o
+[  9%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_reuse_time.dir/tools/reuse_time.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_addrdie.c.o
+[ 10%] Linking CXX static library ../lib64/release/libtest_helpers.a
+[ 10%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_block_decoder.c.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_arrayorder.c.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_abbrevhaschildren.c.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/cie.c.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_attr.c.o
+Scanning dependencies of target drmemtrace_func_view
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/ebldynamictagcheck.c.o
+[ 10%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_schedule_stats.dir/tools/schedule_stats.cpp.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/ebldwarftoregno.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 10%] Building CXX object deps/dynamorio/clients/drcachesim/tools/external/example/CMakeFiles/drmemtrace_empty.dir/empty.cpp.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_bitsize.c.o
+[ 10%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_msec_cache.c.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_abbrev_hash.c.o
+[ 10%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_section.c.o
+[ 10%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drcachesim_ops.dir/optionlist.cpp.o
+[ 10%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_syscall_mix.dir/tools/syscall_mix.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_bitoffset.c.o
+[ 10%] Linking C static library ../../../../third_party/lib64/release/libpevent.a
+[ 10%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/posix/pt_section_posix.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 10%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_reuse_distance.dir/tools/reuse_distance.cpp.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_aggregate_size.c.o
+[ 10%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_begin.c.o
+[ 11%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/simulator.cpp.o
+[ 11%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_checksum.c.o
+[ 11%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_getchdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 10%] Building CXX object deps/dynamorio/clients/drcachesim/tools/external/example/CMakeFiles/drmemtrace_empty.dir/__/__/__/common/options.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 11%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_attr_integrate.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 11%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_cu_getdwarf.c.o
+[ 11%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drcachesim_ops.dir/common/options.cpp.o
+[ 11%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_newehdr.c.o
+[ 11%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_getphdr.c.o
+[ 12%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_cu_die.c.o
+[ 12%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/caching_device_stats.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 12%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_fsize.c.o
+[ 12%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_updatefile.c.o
+[ 12%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_child.c.o
+[ 12%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_checksum.c.o
+[ 12%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_cfi_end.c.o
+[ 13%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt.dir/__/__/__/__/third_party/libipt/libipt/src/pt_section_file.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 13%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_histogram.dir/tools/histogram.cpp.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_cfi_addrframe.c.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_decl_file.c.o
+[ 13%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/cache_miss_analyzer.cpp.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_cu_info.c.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblgotpcreloccheck.c.o
+[ 13%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/cache.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 13%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/cache_lru.cpp.o
+[ 13%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/tlb_simulator.cpp.o
+[ 13%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/cache_fifo.cpp.o
+[ 13%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_func_view.dir/tools/func_view.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblmachineflagname.c.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblelfclass.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_decl_column.c.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblopenbackend.c.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblelfmachine.c.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/ebldynamictagname.c.o
+[ 13%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_cuoffset.c.o
+[ 14%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_updatenull.c.o
+[ 14%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblreginfo.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 14%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_getshdr.c.o
+[ 14%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblmachineflagcheck.c.o
+[ 15%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/tlb.cpp.o
+[ 15%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_xlatetom.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblmachinesectionflagcheck.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_xlatetof.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_offscn.c.o
+[ 16%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/cache_simulator.cpp.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_newphdr.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_die_addr_die.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblobjnote.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblnormalizepc.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblosabiname.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_fsize.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblnonerelocp.c.o
+[ 16%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/caching_device.cpp.o
+[ 16%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/cache_stats.cpp.o
+[ 16%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/prefetcher.cpp.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblinitreg.c.o
+[ 16%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_simulator.dir/simulator/snoop_filter.cpp.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblelfdata.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblrelocsimpletype.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf32_getehdr.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_xlatetom.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_bytesize.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_decl_line.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_getchdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblrelativerelocp.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 17%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblrelocvaliduse.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 17%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblreloctypecheck.c.o
+[ 16%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_updatefile.c.o
+[ 17%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_updatenull.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 17%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_getshdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+[ 17%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_begin.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 18%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_offscn.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_dieoffset.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_getphdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_xlatetof.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_newphdr.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_cntl.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblobjnotetypename.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_diename.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_end.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Linking C executable ../bin64/drloader
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_error.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_diecu.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblreloctypename.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_getehdr.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf64_newehdr.c.o
+[ 19%] Linking C executable ../bin64/run_in_bg
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_compress_gnu.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_default_lower_bound.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_clone.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_entrypc.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblresolvesym.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_end.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_error.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formstring.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_entry_breakpoints.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formaddr.c.o
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_filesrc.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_fill.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 19%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblsegmenttypename.c.o
+[ 20%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formsdata.c.o
+[ 20%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formflag.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 20%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_flagelf.c.o
+[ 20%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblretval.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 20%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_flagphdr.c.o
+[ 20%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblsectionstripp.c.o
+[ 20%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formref_die.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_flagdata.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_get_units.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formudata.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblsectiontypename.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_frame_cfa.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formref.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_frame_info.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_formblock.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_flagehdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblsectionname.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_flagshdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblsymbolbindingname.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_frame_register.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getdata.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_func_inline.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblsymboltypename.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_flagscn.c.o
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getarsym.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 21%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblstother.c.o
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getdata_rawchunk.c.o
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getarhdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getabbrev.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getbase.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getaroff.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getident.c.o
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblunwind.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/ebl_pic.dir/__/__/third_party/elfutils/libebl/eblsysvhashentrysize.c.o
+[ 23%] Built target pevent
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getabbrevattr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getarangeinfo.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getabbrevcode.c.o
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getphdrnum.c.o
+[ 23%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getscn.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 24%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getalt.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 24%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getaranges.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 24%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_hash.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 24%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getabbrevtag.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 25%] Linking C executable ../bin64/drnudgeunix
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getattrcnt.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getattrs.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getshdrstrndx.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getarange_addr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_getshdrnum.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getelf.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_rand.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_gnu_hash.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_newscn.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getcfi_elf.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_scnshndx.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_newdata.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_ndxscn.c.o
+[ 25%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getlocation.c.o
+[ 26%] Linking C executable ../bin64/runstats
+Scanning dependencies of target drmemfuncs
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_next.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getfuncs.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getlocation_die.c.o
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_kind.c.o
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_nextscn.c.o
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_rawdata.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_version.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getcfi.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getlocation_implicit_pointer.c.o
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_strptr.c.o
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_checksum.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_rawfile.c.o
+[ 27%] Built target test_helpers
+[ 27%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_update.c.o
+[ 28%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getlocation_attr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 28%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/elf_readall.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_fsize.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Building C object deps/dynamorio/core/CMakeFiles/drmemfuncs.dir/lib/memmove.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 29%] Building ASM object deps/dynamorio/core/CMakeFiles/drmemfuncs.dir/arch/x86/memfuncs.asm.o
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getmacros.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getsrc_file.c.o
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Built target run_in_bg
+[ 29%] Built target drloader
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getsrc_die.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getsrcfiles.c.o
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getpubnames.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_hasattr.c.o
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getscopevar.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getscopes_die.c.o
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getsrcdirs.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+Scanning dependencies of target drlibc
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getscopes.c.o
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getclass.c.o
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_hasform.c.o
+[ 29%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getrela.c.o
+[ 29%] Linking C static library ../lib64/release/libminizip.a
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_getstring.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getchdr.c.o
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getauxv.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 30%] Linking C static library ../lib64/release/libdwelf_pic.a
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getehdr.c.o
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getverdaux.c.o
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getmove.c.o
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getdyn.c.o
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_haschildren.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 30%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getrel.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getshdr.c.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_haspc.c.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getlib.c.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_hasattr_integrate.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getsymshndx.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getphdr.c.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_linebeginstatement.c.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getnote.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building ASM object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_xarch.asm.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getsyminfo.c.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getvernaux.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getsym.c.o
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getverdef.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_ignoreassert.c.o
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_highpc.c.o
+[ 31%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_line_file.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_dcxt.c.o
+[ 31%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineaddr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 31%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_error.c.o
+[ 31%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_saferead.c.o
+[ 32%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_logfile.c.o
+[ 32%] Building ASM object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_x86.asm.o
+[ 32%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_printlog.c.o
+[ 32%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_report.c.o
+[ 32%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineblock.c.o
+[ 32%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_linecontext.c.o
+[ 32%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_unix.c.o
+[ 32%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_linediscriminator.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 32%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_module_elf.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 32%] Building C object deps/dynamorio/core/CMakeFiles/drlibc.dir/drlibc/drlibc_notdr_stats.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 32%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_linefunctionname.c.o
+[ 32%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineepiloguebegin.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 32%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineop_index.c.o
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_linecol.c.o
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_linesrc.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineendsequence.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineno.c.o
+[ 33%] Built target runstats
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getverneed.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineisa.c.o
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_ehdr.c.o
+<built-in>: note: this is the location of the previous definition
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_getversym.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_newphdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_lib.c.o
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_rela.c.o
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lineprologueend.c.o
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_phdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 33%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_move.c.o
+[ 33%] Linking CXX static library ../lib64/release/libdrmemtrace_mutex_dbg_owned.a
+[ 34%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_offscn.c.o
+[ 34%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_auxv.c.o
+[ 34%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_macro_getsrcfiles.c.o
+[ 34%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_macro_param1.c.o
+[ 34%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_rel.c.o
+[ 34%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_newehdr.c.o
+[ 34%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_macro_param.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 35%] Linking C static library ../lib64/libdrmemfuncs.a
+[ 35%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_symshndx.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 36%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_macro_getparamcnt.c.o
+[ 36%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_sym.c.o
+[ 36%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_lowpc.c.o
+<built-in>: note: this is the location of the previous definition
+[ 36%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_dyn.c.o
+[ 36%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_macro_opcode.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 36%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_shdr.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 36%] Built target drnudgeunix
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 36%] Linking C static library ../../../../third_party/lib64/release/libipt.a
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_syminfo.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_next_cfi.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_xlatetof.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_next_lines.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_xlatetom.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/libelf_crc32.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/libelf_next_prime.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_setalt.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_verdef.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_offabbrev.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_verdaux.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_versym.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_verneed.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_offdie.c.o
+[ 37%] Built target minizip
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_ranges.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_xlate.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/elf_memory.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_nextcu.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_onesrcline.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_srclang.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/gelf_update_vernaux.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_peel_type.c.o
+[ 37%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_macro_param2.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 38%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_onearange.c.o
+[ 38%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_sig8_hash.c.o
+[ 38%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_siblingof.c.o
+[ 39%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/__/__/third_party/elfutils/libelf/nlist.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 39%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_whatattr.c.o
+[ 39%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/fde.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 39%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_whatform.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 39%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/elf_pic.dir/elf_compress.c.o
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+[ 39%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/libdw_alloc.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+[ 39%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/dwarf_tag.c.o
+[ 39%] Built target dwelf_pic
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+[ 40%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/frame-cache.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 40%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/libdw_find_split_unit.c.o
+<built-in>: note: this is the location of the previous definition
+[ 40%] Built target drmemfuncs
+[ 40%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/libdw_findcu.c.o
+[ 40%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/libdw_form.c.o
+[ 40%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/__/__/third_party/elfutils/libdw/libdw_visit_scopes.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 40%] Built target drmemtrace_mutex_dbg_owned
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 40%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/dwarf_begin_elf.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 40%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/dw_pic.dir/dwarf_getsrclines.c.o
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+<built-in>: note: this is the location of the previous definition
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<built-in>: note: this is the location of the previous definition
+[ 40%] Built target ipt
+Scanning dependencies of target ipt-sb
+[ 40%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt-sb.dir/__/__/__/__/third_party/libipt/sideband/src/pt_sb_session.c.o
+[ 40%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt-sb.dir/__/__/__/__/third_party/libipt/sideband/src/pt_sb_context.c.o
+[ 40%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt-sb.dir/__/__/__/__/third_party/libipt/sideband/src/pt_sb_pevent.c.o
+[ 40%] Building C object deps/dynamorio/clients/drcachesim/drpt2trace/libipt/CMakeFiles/ipt-sb.dir/__/__/__/__/third_party/libipt/sideband/src/pt_sb_file.c.o
+[ 40%] Linking C static library ../../../../third_party/lib64/release/libipt-sb.a
+[ 40%] Linking C static library ../lib64/release/libebl_pic.a
+[ 40%] Built target ipt-sb
+[ 40%] Built target ebl_pic
+[ 40%] Linking C static library ../lib64/libdrlibc.a
+[ 40%] Linking C static library ../lib64/release/libelf_pic.a
+[ 40%] Built target drlibc
+Scanning dependencies of target drfrontendlib
+Scanning dependencies of target drpreload
+Scanning dependencies of target drdecode
+[ 40%] Building C object deps/dynamorio/libutil/CMakeFiles/drfrontendlib.dir/dr_frontend_unix.c.o
+[ 40%] Building C object deps/dynamorio/libutil/CMakeFiles/drfrontendlib.dir/dr_frontend_common.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drpreload.dir/string.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drpreload.dir/config.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drpreload.dir/unix/preload.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/opnd_shared.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/instr_shared.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drpreload.dir/io.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/opnd.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/instrlist.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/instr.c.o
+[ 40%] Built target elf_pic
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/decode_shared.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/decode.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/encode_shared.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/encode.c.o
+[ 40%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/isa_regdeps/encode.c.o
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/isa_regdeps/encoding_common.c.o
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/isa_regdeps/decode.c.o
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/disassemble_shared.c.o
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/isa_regdeps/disassemble.c.o
+Scanning dependencies of target dynamorio_static
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/ir_utils.c.o
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/disassemble.c.o
+Scanning dependencies of target dynamorio
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/ir_utils_shared.c.o
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/decode_table.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/string.c.o
+[ 41%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/x86/decode_fast.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/ir/decodelib.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/options.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/drdecode.dir/io.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/dynamo.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/fcache.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/fragment.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/options.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/monitor.c.o
+[ 42%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/dispatch.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/stats.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/utils.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/heap.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/emit.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/dispatch.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/dynamo.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/config.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/vmareas.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/link.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/fragment.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/fcache.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/link.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/heap.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/config.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/stats.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/vmareas.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/monitor.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/rct.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/perfctr.c.o
+[ 43%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/utils.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/emit.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/rct.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/perfctr.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/hotpatch.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/hashtable.c.o
+[ 44%] Linking C static library ../lib64/release/libdw_pic.a
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/hotpatch.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/module_list.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/hashtable.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/moduledb.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/nudge.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/synch.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/loader_shared.c.o
+[ 44%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/nudge.c.o
+[ 45%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/module_list.c.o
+[ 45%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/buildmark.c.o
+[ 45%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/moduledb.c.o
+[ 45%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/perscache.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/synch.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/perscache.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/io.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/annotations.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/native_exec.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/lib/instrument.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/lib/instrument.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/string.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/loader_shared.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/string.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86/emit_utils.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/lib/module_api.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/translate.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/native_exec.c.o
+[ 47%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/arch.c.o
+[ 47%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/lib/module_api.c.o
+[ 47%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/jit_opt.c.o
+[ 47%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/opnd.c.o
+[ 47%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/jit_opt.c.o
+[ 47%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/arch.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/translate.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/annotations.c.o
+[ 46%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/io.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/emit_utils_shared.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/buildmark.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/instr_shared.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/emit_utils_shared.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/opnd_shared.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/encode.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/decode_shared.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/instr.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/instr.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/instrlist.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/opnd_shared.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/instr_shared.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/instrlist.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86/emit_utils.c.o
+[ 48%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/opnd.c.o
+[ 48%] Linking C static library ../lib64/libdrfrontendlib.a
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/isa_regdeps/encoding_common.c.o
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/encode_shared.c.o
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/decode.c.o
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/encode_shared.c.o
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/isa_regdeps/encode.c.o
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/encode.c.o
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/decode.c.o
+[ 49%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/isa_regdeps/encoding_common.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/decode_shared.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/ir_utils_shared.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/isa_regdeps/encode.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/disassemble.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/isa_regdeps/decode.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/disassemble_shared.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/isa_regdeps/disassemble.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/isa_regdeps/disassemble.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/decode_table.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/isa_regdeps/decode.c.o
+[ 50%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/disassemble.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/ir_utils.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/disassemble_shared.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/ir_utils_shared.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/ir_utils.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/interp.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/interp.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/ir/x86/decode_fast.c.o
+[ 51%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/decode_fast.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/proc_shared.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86/proc.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/mangle_shared.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/proc_shared.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/clean_call_opt_shared.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86/mangle.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86_code.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/sideline.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86/proc.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/ir/x86/decode_table.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86/mangle.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/os.c.o
+[ 52%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86/clean_call_opt.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86/optimize.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/mangle_shared.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/signal.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/retcheck.c.o
+[ 53%] Building ASM object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86/x86.asm.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/arch/x86/x86_to_x64.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/stackdump.c.o
+[ 53%] Building ASM object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86/x86.asm.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/retcheck.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/clean_call_opt_shared.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/module.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86/optimize.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86/clean_call_opt.c.o
+[ 53%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/module.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/os.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/diagnost.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/memcache.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/loader.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/ksynch_linux.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/memquery_linux.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/pcprofile.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/sideline.c.o
+[ 54%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/stackdump.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/loader_linux.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86_code.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/arch/x86/x86_to_x64.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/signal.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/loader_linux.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/module_elf.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/coredump.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/memquery.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/pcprofile.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/loader.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/diagnost.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/signal_linux.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/nudgesig.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/tls_linux_x86.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/native_elf.c.o
+[ 55%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/coredump.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/rseq_linux.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio.dir/unix/signal_linux_x86.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/memquery.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/module_elf.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/memquery_linux.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/nudgesig.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/signal_linux.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/signal_linux_x86.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/tls_linux_x86.c.o
+[ 56%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/ksynch_linux.c.o
+[ 57%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/memcache.c.o
+[ 57%] Built target drfrontendlib
+[ 57%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/rseq_linux.c.o
+Scanning dependencies of target directory_iterator
+[ 57%] Building C object deps/dynamorio/core/CMakeFiles/dynamorio_static.dir/unix/native_elf.c.o
+Scanning dependencies of target drconfiglib
+[ 57%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/directory_iterator.dir/common/directory_iterator.cpp.o
+[ 57%] Building C object deps/dynamorio/libutil/CMakeFiles/drconfiglib.dir/utils.c.o
+[ 57%] Building C object deps/dynamorio/libutil/CMakeFiles/drconfiglib.dir/dr_config.c.o
+[ 57%] Building C object deps/dynamorio/libutil/CMakeFiles/drconfiglib.dir/__/core/unix/nudgesig.c.o
+[ 57%] Building C object deps/dynamorio/libutil/CMakeFiles/drconfiglib.dir/__/core/io.c.o
+[ 57%] Built target dw_pic
+[ 57%] Linking CXX static library ../lib64/release/libdrmemtrace_reuse_time.a
+[ 57%] Built target drmemtrace_reuse_time
+[ 57%] Linking CXX static library ../lib64/release/libdirectory_iterator.a
+[ 57%] Built target directory_iterator
+Scanning dependencies of target drmemtrace_analyzer
+[ 57%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/analyzer.cpp.o
+[ 57%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/scheduler/scheduler_impl.cpp.o
+[ 57%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/scheduler/scheduler.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/scheduler/scheduler_dynamic.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/scheduler/scheduler_replay.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/reader.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/scheduler/scheduler_fixed.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/config_reader.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/scheduler/speculator.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/common/trace_entry.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/v2p_reader.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/record_file_reader.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/file_reader.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/common/crc32c.cpp.o
+[ 58%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/lz4_file_reader.cpp.o
+[ 59%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/snappy_file_reader.cpp.o
+[ 59%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/zipfile_file_reader.cpp.o
+[ 59%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/reader/compressed_file_reader.cpp.o
+[ 59%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_analyzer.dir/common/snappy_consts.cpp.o
+[ 59%] Linking CXX static library ../../../../lib64/release/libdrmemtrace_empty.a
+[ 59%] Linking C static library ../lib64/libdrconfiglib.a
+[ 59%] Built target drmemtrace_empty
+Scanning dependencies of target empty_creator
+[ 59%] Building CXX object deps/dynamorio/clients/drcachesim/tools/external/example/CMakeFiles/empty_creator.dir/empty_creator.cpp.o
+[ 59%] Built target drconfiglib
+Scanning dependencies of target drconfig
+[ 59%] Building C object deps/dynamorio/tools/CMakeFiles/drconfig.dir/drdeploy.c.o
+[ 59%] Linking CXX static library ../lib64/release/libdrmemtrace_schedule_file.a
+[ 59%] Built target drmemtrace_schedule_file
+[ 59%] Linking CXX static library ../lib64/release/libdrmemtrace_syscall_mix.a
+[ 59%] Built target drmemtrace_syscall_mix
+[ 59%] Linking C executable ../bin64/drconfig
+[ 59%] Linking C shared library ../lib64/release/libdrpreload.so
+[ 59%] Built target drconfig
+[ 59%] Built target drpreload
+[ 59%] Linking CXX executable ../bin64/drcpusim_ops
+[ 59%] Built target drcpusim_ops
+[ 59%] Linking C static library ../lib64/libdrdecode.a
+[ 60%] Linking CXX static library ../lib64/release/libdrmemtrace_histogram.a
+[ 60%] Built target drmemtrace_histogram
+[ 60%] Built target drdecode
+Scanning dependencies of target drir2trace
+Scanning dependencies of target drdisas
+Scanning dependencies of target drpt2ir
+[ 60%] Building CXX object deps/dynamorio/clients/drcachesim/drpt2trace/CMakeFiles/drir2trace.dir/ir2trace.cpp.o
+Scanning dependencies of target drinjectlib
+[ 60%] Building CXX object deps/dynamorio/clients/drdisas/CMakeFiles/drdisas.dir/drdisas.cpp.o
+[ 60%] Building CXX object deps/dynamorio/clients/drcachesim/drpt2trace/CMakeFiles/drpt2ir.dir/pt2ir.cpp.o
+[ 60%] Building CXX object deps/dynamorio/clients/drcachesim/drpt2trace/CMakeFiles/drpt2ir.dir/elf_loader.cpp.o
+[ 60%] Building C object deps/dynamorio/core/CMakeFiles/drinjectlib.dir/unix/injector.c.o
+[ 60%] Building C object deps/dynamorio/core/CMakeFiles/drinjectlib.dir/io.c.o
+[ 61%] Building C object deps/dynamorio/core/CMakeFiles/drinjectlib.dir/string.c.o
+[ 61%] Building C object deps/dynamorio/core/CMakeFiles/drinjectlib.dir/config.c.o
+[ 61%] Linking CXX shared library ../../../../lib64/release/libempty_creator.so
+[ 61%] Built target empty_creator
+[ 61%] Linking CXX static library ../../lib64/release/libdrir2trace.a
+[ 61%] Built target drir2trace
+[ 61%] Linking CXX static library ../lib64/release/libdrmemtrace_simulator.a
+[ 61%] Built target drmemtrace_simulator
+[ 61%] Linking CXX static library ../lib64/release/libdrmemtrace_schedule_stats.a
+[ 61%] Linking CXX static library ../lib64/release/libdrmemtrace_basic_counts.a
+[ 61%] Linking C static library ../lib64/release/libdynamorio_static.a
+[ 61%] Built target drmemtrace_schedule_stats
+[ 61%] Built target drmemtrace_basic_counts
+[ 61%] Linking C static library ../lib64/libdrinjectlib.a
+[ 61%] Linking CXX static library ../../lib64/release/libdrpt2ir.a
+[ 61%] Built target drinjectlib
+Scanning dependencies of target drrun
+Scanning dependencies of target drinject
+[ 61%] Linking C shared library ../lib64/release/libdynamorio.so
+[ 61%] Building C object deps/dynamorio/tools/CMakeFiles/drinject.dir/drdeploy.c.o
+[ 61%] Building C object deps/dynamorio/tools/CMakeFiles/drrun.dir/drdeploy.c.o
+[ 61%] Built target drpt2ir
+[ 61%] Linking C executable ../bin64/drinject
+[ 61%] Linking CXX static library ../lib64/release/libdrmemtrace_reuse_distance.a
+[ 61%] Built target drmemtrace_reuse_distance
+[ 61%] Built target drinject
+[ 61%] Linking C executable ../bin64/drrun
+[ 61%] Built target dynamorio
+Scanning dependencies of target drcontainers
+Scanning dependencies of target drcallstack_static
+Scanning dependencies of target drmemtrace_record_filter
+[ 61%] Building C object deps/dynamorio/ext/drcontainers/CMakeFiles/drcontainers.dir/hashtable.c.o
+[ 61%] Building C object deps/dynamorio/ext/drcallstack/CMakeFiles/drcallstack_static.dir/drcallstack.c.o
+Scanning dependencies of target drcallstack
+Scanning dependencies of target empty
+[ 61%] Building C object deps/dynamorio/ext/drcontainers/CMakeFiles/drcontainers.dir/drvector.c.o
+[ 61%] Building C object deps/dynamorio/ext/drcontainers/CMakeFiles/drcontainers.dir/drtable.c.o
+Scanning dependencies of target tracedump
+[ 61%] Building C object deps/dynamorio/api/samples/CMakeFiles/empty.dir/empty.c.o
+Scanning dependencies of target drpttracer_static
+[ 61%] Building C object deps/dynamorio/ext/drcallstack/CMakeFiles/drcallstack.dir/drcallstack.c.o
+[ 61%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_record_filter.dir/tools/filter/record_filter.cpp.o
+Scanning dependencies of target drpttracer
+Scanning dependencies of target stl_test
+[ 61%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_record_filter.dir/tools/filter/cache_filter.cpp.o
+[ 61%] Building C object deps/dynamorio/api/samples/CMakeFiles/tracedump.dir/tracedump.c.o
+Scanning dependencies of target drpt2trace
+[ 61%] Building C object deps/dynamorio/ext/drpttracer/CMakeFiles/drpttracer_static.dir/drpttracer.c.o
+[ 61%] Building C object deps/dynamorio/ext/drpttracer/CMakeFiles/drpttracer.dir/drpttracer.c.o
+[ 61%] Building CXX object deps/dynamorio/api/samples/CMakeFiles/stl_test.dir/stl_test.cpp.o
+[ 61%] Building CXX object deps/dynamorio/clients/drcachesim/drpt2trace/CMakeFiles/drpt2trace.dir/drpt2trace.cpp.o
+[ 61%] Linking CXX static library ../lib64/release/libdrmemtrace_func_view.a
+[ 61%] Linking C shared library ../lib64/release/libdrcallstack.so
+[ 61%] Built target drrun
+[ 61%] Linking C shared library ../bin/libempty.so
+[ 61%] Built target dynamorio_static
+[ 62%] Linking C static library ../lib64/release/libdrcallstack_static.a
+Scanning dependencies of target drcallstack_drstatic
+[ 62%] Building C object deps/dynamorio/ext/drcallstack/CMakeFiles/drcallstack_drstatic.dir/drcallstack.c.o
+Scanning dependencies of target drcontainers_drstatic
+Scanning dependencies of target drpttracer_drstatic
+[ 62%] Built target drmemtrace_func_view
+[ 62%] Building C object deps/dynamorio/ext/drcontainers/CMakeFiles/drcontainers_drstatic.dir/hashtable.c.o
+[ 62%] Building C object deps/dynamorio/ext/drcontainers/CMakeFiles/drcontainers_drstatic.dir/drvector.c.o
+[ 62%] Building C object deps/dynamorio/ext/drpttracer/CMakeFiles/drpttracer_drstatic.dir/drpttracer.c.o
+[ 62%] Built target drcallstack
+[ 62%] Building C object deps/dynamorio/ext/drcontainers/CMakeFiles/drcontainers_drstatic.dir/drtable.c.o
+[ 62%] Linking C executable ../bin/tracedump
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libempty.so
+[ 63%] Linking C shared library ../lib64/release/libdrpttracer.so
+[ 63%] Built target empty
+[ 63%] Built target drcallstack_static
+[ 63%] Linking C static library ../lib64/release/libdrcallstack_drstatic.a
+Make sure the loader finds the dynamorio library (set LD_LIBRARY_PATH)
+[ 63%] Built target tracedump
+[ 63%] Built target drpttracer
+[ 63%] Built target drcallstack_drstatic
+[ 63%] Linking C static library ../lib64/release/libdrpttracer_static.a
+[ 63%] Linking C static library ../lib64/release/libdrpttracer_drstatic.a
+[ 63%] Linking CXX executable ../bin64/drdisas
+[ 63%] Built target drpttracer_static
+[ 63%] Built target drpttracer_drstatic
+[ 64%] Linking C static library ../lib64/release/libdrcontainers.a
+[ 64%] Linking C static library ../lib64/release/libdrcontainers_drstatic.a
+[ 64%] Built target drcontainers
+Scanning dependencies of target drmgr_static
+Scanning dependencies of target drmgr
+Scanning dependencies of target drsyms
+Scanning dependencies of target drsyms_static
+[ 64%] Building C object deps/dynamorio/ext/drmgr/CMakeFiles/drmgr_static.dir/drmgr.c.o
+[ 64%] Building C object deps/dynamorio/ext/drmgr/CMakeFiles/drmgr.dir/drmgr.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms.dir/drsyms_unix_frontend.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms.dir/drsyms_common.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_static.dir/drsyms_unix_frontend.c.o
+[ 65%] Building CXX object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms.dir/demangle.cc.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms.dir/drsyms_unix_common.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms.dir/drsyms_dw.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_static.dir/drsyms_common.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_static.dir/drsyms_unix_common.c.o
+[ 65%] Building CXX object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_static.dir/demangle.cc.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms.dir/drsyms_elf.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_static.dir/drsyms_elf.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_static.dir/drsyms_dw.c.o
+[ 65%] Built target drcontainers_drstatic
+[ 65%] Built target drdisas
+Scanning dependencies of target drmgr_drstatic
+[ 65%] Building C object deps/dynamorio/ext/drmgr/CMakeFiles/drmgr_drstatic.dir/drmgr.c.o
+Scanning dependencies of target drsyms_drstatic
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_drstatic.dir/drsyms_unix_frontend.c.o
+[ 65%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_drstatic.dir/drsyms_unix_common.c.o
+[ 66%] Building CXX object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_drstatic.dir/demangle.cc.o
+[ 66%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_drstatic.dir/drsyms_common.c.o
+[ 66%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_drstatic.dir/drsyms_elf.c.o
+[ 66%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_drstatic.dir/drsyms_dw.c.o
+[ 66%] Linking CXX shared library ../bin/libstl_test.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libstl_test.so
+[ 66%] Built target stl_test
+[ 67%] Linking CXX static library libpin_lib_for_scarab.a
+[ 67%] Built target pin_lib_for_scarab
+[ 67%] Linking CXX static library ../lib64/release/libdrsyms_static.a
+[ 67%] Built target drsyms_static
+[ 67%] Linking CXX shared library ../lib64/release/libdrsyms.so
+[ 67%] Linking CXX static library ../lib64/release/libdrsyms_drstatic.a
+[ 67%] Built target drsyms_drstatic
+[ 67%] Built target drsyms
+Scanning dependencies of target drsyms_bench
+[ 67%] Building C object deps/dynamorio/ext/drsyms/CMakeFiles/drsyms_bench.dir/drsyms_bench.c.o
+[ 67%] Linking C static library ../lib64/release/libdrmgr_static.a
+[ 67%] Linking C executable ../drsyms_bench
+[ 67%] Linking C shared library ../lib64/release/libdrmgr.so
+[ 67%] Built target drsyms_bench
+[ 67%] Built target drmgr_static
+[ 67%] Built target drmgr
+Scanning dependencies of target drreg_static
+Scanning dependencies of target drutil_static
+Scanning dependencies of target drwrap_static
+Scanning dependencies of target drreg
+Scanning dependencies of target modxfer_app2lib
+Scanning dependencies of target cbr
+Scanning dependencies of target drutil
+Scanning dependencies of target drwrap
+Scanning dependencies of target prefetch
+Scanning dependencies of target div
+Scanning dependencies of target signal
+Scanning dependencies of target inline
+Scanning dependencies of target syscall
+Scanning dependencies of target inscount
+[ 67%] Building ASM object deps/dynamorio/ext/drwrap/CMakeFiles/drwrap_static.dir/drwrap_asm_x86.asm.o
+[ 67%] Building C object deps/dynamorio/ext/drreg/CMakeFiles/drreg_static.dir/drreg.c.o
+[ 67%] Building C object deps/dynamorio/ext/drwrap/CMakeFiles/drwrap_static.dir/drwrap.c.o
+[ 67%] Building C object deps/dynamorio/ext/drutil/CMakeFiles/drutil_static.dir/drutil.c.o
+[ 67%] Building C object deps/dynamorio/ext/drreg/CMakeFiles/drreg.dir/drreg.c.o
+[ 67%] Building C object deps/dynamorio/api/samples/CMakeFiles/modxfer_app2lib.dir/modxfer_app2lib.c.o
+[ 68%] Building C object deps/dynamorio/ext/drutil/CMakeFiles/drutil.dir/drutil.c.o
+[ 68%] Building C object deps/dynamorio/api/samples/CMakeFiles/cbr.dir/cbr.c.o
+[ 68%] Building C object deps/dynamorio/api/samples/CMakeFiles/prefetch.dir/prefetch.c.o
+[ 68%] Building ASM object deps/dynamorio/ext/drwrap/CMakeFiles/drwrap.dir/drwrap_asm_x86.asm.o
+[ 68%] Building C object deps/dynamorio/ext/drwrap/CMakeFiles/drwrap.dir/drwrap.c.o
+[ 68%] Building C object deps/dynamorio/api/samples/CMakeFiles/inline.dir/inline.c.o
+[ 68%] Building C object deps/dynamorio/api/samples/CMakeFiles/signal.dir/signal.c.o
+[ 68%] Building CXX object deps/dynamorio/api/samples/CMakeFiles/inscount.dir/inscount.cpp.o
+[ 68%] Building C object deps/dynamorio/api/samples/CMakeFiles/syscall.dir/syscall.c.o
+[ 68%] Building C object deps/dynamorio/api/samples/CMakeFiles/div.dir/div.c.o
+[ 68%] Linking C static library ../lib64/release/libdrmgr_drstatic.a
+[ 68%] Linking C shared library ../bin/libsignal.so
+[ 68%] Linking C shared library ../bin/libprefetch.so
+[ 68%] Linking C shared library ../bin/libdiv.so
+[ 68%] Linking C shared library ../bin/libsyscall.so
+[ 68%] Linking C shared library ../bin/libinline.so
+[ 68%] Linking C shared library ../bin/libmodxfer_app2lib.so
+[ 68%] Built target drmgr_drstatic
+[ 68%] Linking C shared library ../bin/libcbr.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libsignal.so
+Scanning dependencies of target drutil_drstatic
+Scanning dependencies of target drwrap_drstatic
+[ 68%] Linking C static library ../lib64/release/libdrutil_static.a
+Scanning dependencies of target drreg_drstatic
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libprefetch.so
+[ 68%] Built target signal
+[ 68%] Building C object deps/dynamorio/ext/drwrap/CMakeFiles/drwrap_drstatic.dir/drwrap.c.o
+[ 68%] Building ASM object deps/dynamorio/ext/drwrap/CMakeFiles/drwrap_drstatic.dir/drwrap_asm_x86.asm.o
+[ 68%] Building C object deps/dynamorio/ext/drutil/CMakeFiles/drutil_drstatic.dir/drutil.c.o
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libsyscall.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libdiv.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libinline.so
+[ 68%] Linking C shared library ../lib64/release/libdrutil.so
+[ 69%] Building C object deps/dynamorio/ext/drreg/CMakeFiles/drreg_drstatic.dir/drreg.c.o
+[ 69%] Built target prefetch
+[ 69%] Built target syscall
+[ 69%] Built target div
+[ 69%] Built target inline
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libmodxfer_app2lib.so
+[ 69%] Built target modxfer_app2lib
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libcbr.so
+[ 69%] Built target drutil
+[ 69%] Built target cbr
+[ 69%] Built target drutil_static
+Scanning dependencies of target drmemtrace_raw2trace
+[ 69%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/tracer/instru_offline.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/tracer/instru.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/tracer/raw2trace_directory.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/reader/record_file_reader.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/common/trace_entry.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/reader/reader.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/tracer/raw2trace.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/tracer/raw2trace_shared.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/tracer/instru_online.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/reader/compressed_file_reader.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/reader/snappy_file_reader.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/common/snappy_consts.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/common/crc32c.cpp.o
+[ 70%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_raw2trace.dir/reader/file_reader.cpp.o
+[ 70%] Linking C static library ../lib64/release/libdrutil_drstatic.a
+[ 70%] Built target drutil_drstatic
+[ 70%] Linking C static library ../lib64/release/libdrwrap_static.a
+[ 70%] Linking C shared library ../lib64/release/libdrwrap.so
+[ 70%] Built target drwrap_static
+[ 70%] Built target drwrap
+Scanning dependencies of target wrap
+Scanning dependencies of target ssljack
+Scanning dependencies of target callstack
+[ 70%] Building C object deps/dynamorio/api/samples/CMakeFiles/wrap.dir/wrap.c.o
+[ 70%] Building C object deps/dynamorio/api/samples/CMakeFiles/ssljack.dir/ssljack.c.o
+[ 70%] Building CXX object deps/dynamorio/api/samples/CMakeFiles/callstack.dir/callstack.cpp.o
+[ 70%] Linking C static library ../lib64/release/libdrreg_static.a
+[ 71%] Linking C shared library ../bin/libwrap.so
+[ 71%] Linking C shared library ../lib64/release/libdrreg.so
+[ 72%] Linking C static library ../lib64/release/libdrwrap_drstatic.a
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libwrap.so
+[ 72%] Built target drreg_static
+[ 72%] Built target drreg
+[ 72%] Built target wrap
+[ 72%] Linking C shared library ../bin/libssljack.so
+Scanning dependencies of target drbbdup
+Scanning dependencies of target drx_static
+Scanning dependencies of target drbbdup_static
+Scanning dependencies of target drstatecmp_static
+[ 72%] Building C object deps/dynamorio/ext/drbbdup/CMakeFiles/drbbdup.dir/drbbdup.c.o
+Scanning dependencies of target inc2add
+Scanning dependencies of target drstatecmp
+Scanning dependencies of target countcalls
+Scanning dependencies of target drx
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_static.dir/scatter_gather_x86.c.o
+[ 72%] Building C object deps/dynamorio/ext/drstatecmp/CMakeFiles/drstatecmp_static.dir/drstatecmp.c.o
+[ 72%] Built target drwrap_drstatic
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_static.dir/drx.c.o
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_static.dir/drx_buf.c.o
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_static.dir/scatter_gather_shared.c.o
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx.dir/drx_buf.c.o
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libssljack.so
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx.dir/scatter_gather_shared.c.o
+[ 72%] Building C object deps/dynamorio/api/samples/CMakeFiles/inc2add.dir/inc2add.c.o
+[ 72%] Building C object deps/dynamorio/api/samples/CMakeFiles/countcalls.dir/countcalls.c.o
+[ 72%] Building C object deps/dynamorio/ext/drbbdup/CMakeFiles/drbbdup_static.dir/drbbdup.c.o
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx.dir/drx.c.o
+[ 72%] Building C object deps/dynamorio/ext/drstatecmp/CMakeFiles/drstatecmp.dir/drstatecmp.c.o
+[ 72%] Linking C static library ../lib64/release/libdrreg_drstatic.a
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx.dir/scatter_gather_x86.c.o
+[ 72%] Built target ssljack
+[ 72%] Linking C shared library ../bin/libinc2add.so
+[ 72%] Built target drreg_drstatic
+Scanning dependencies of target drstatecmp_drstatic
+[ 72%] Linking CXX shared library ../bin/libinscount.so
+[ 72%] Building C object deps/dynamorio/ext/drstatecmp/CMakeFiles/drstatecmp_drstatic.dir/drstatecmp.c.o
+Scanning dependencies of target drbbdup_drstatic
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libinc2add.so
+Scanning dependencies of target drx_drstatic
+[ 72%] Built target inc2add
+[ 72%] Building C object deps/dynamorio/ext/drbbdup/CMakeFiles/drbbdup_drstatic.dir/drbbdup.c.o
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_drstatic.dir/drx_buf.c.o
+[ 72%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_drstatic.dir/drx.c.o
+[ 73%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_drstatic.dir/scatter_gather_shared.c.o
+[ 73%] Building C object deps/dynamorio/ext/drx/CMakeFiles/drx_drstatic.dir/scatter_gather_x86.c.o
+[ 73%] Linking C shared library ../bin/libcountcalls.so
+[ 73%] Linking C shared library ../lib64/release/libdrstatecmp.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libcountcalls.so
+[ 73%] Linking C static library ../lib64/release/libdrstatecmp_static.a
+[ 73%] Built target drstatecmp
+[ 73%] Built target countcalls
+Scanning dependencies of target statecmp
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libinscount.so
+[ 73%] Built target inscount
+[ 73%] Linking C shared library ../lib64/release/libdrbbdup.so
+[ 73%] Linking C static library ../lib64/release/libdrstatecmp_drstatic.a
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/statecmp.dir/statecmp.c.o
+[ 74%] Built target drbbdup
+[ 74%] Built target drstatecmp_static
+[ 74%] Built target drstatecmp_drstatic
+[ 74%] Linking C shared library ../bin/libstatecmp.so
+[ 74%] Linking C shared library ../lib64/release/libdrx.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libstatecmp.so
+[ 74%] Linking C static library ../lib64/release/libdrx_static.a
+[ 74%] Built target statecmp
+[ 74%] Built target drx
+Scanning dependencies of target instrace_x86_text
+Scanning dependencies of target instrace_simple
+Scanning dependencies of target drcpusim
+Scanning dependencies of target instrcalls
+Scanning dependencies of target drcovlib
+Scanning dependencies of target bbsize
+Scanning dependencies of target instrace_x86_binary
+Scanning dependencies of target opcode_count
+Scanning dependencies of target memtrace_x86_text
+Scanning dependencies of target cbrtrace
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrace_simple.dir/instrace_simple.c.o
+Scanning dependencies of target memval_simple
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrace_x86_text.dir/utils.c.o
+Scanning dependencies of target hot_bbcount
+Scanning dependencies of target opcodes
+[ 74%] Building CXX object deps/dynamorio/clients/drcpusim/CMakeFiles/drcpusim.dir/drcpusim.cpp.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrace_x86_text.dir/instrace_x86.c.o
+Scanning dependencies of target memtrace_x86_binary
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrcalls.dir/utils.c.o
+[ 74%] Building CXX object deps/dynamorio/clients/drcpusim/CMakeFiles/drcpusim.dir/options.cpp.o
+Scanning dependencies of target bbbuf
+Scanning dependencies of target modxfer
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrcalls.dir/instrcalls.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrace_simple.dir/utils.c.o
+Scanning dependencies of target bbcount
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/memtrace_x86_text.dir/memtrace_x86.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrace_x86_binary.dir/utils.c.o
+[ 74%] Built target drx_static
+Scanning dependencies of target memtrace_simple
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/instrace_x86_binary.dir/instrace_x86.c.o
+[ 74%] Building C object deps/dynamorio/ext/drcovlib/CMakeFiles/drcovlib.dir/drcovlib.c.o
+[ 74%] Building CXX object deps/dynamorio/api/samples/CMakeFiles/opcode_count.dir/opcode_count.cpp.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/bbsize.dir/bbsize.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/memtrace_x86_text.dir/utils.c.o
+[ 74%] Building C object deps/dynamorio/ext/drcovlib/CMakeFiles/drcovlib.dir/modules.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/opcodes.dir/opcodes.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/memval_simple.dir/utils.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/modxfer.dir/modxfer.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/hot_bbcount.dir/hot_bbcount.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/memtrace_x86_binary.dir/memtrace_x86.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/memtrace_simple.dir/memtrace_simple.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/memtrace_simple.dir/utils.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/modxfer.dir/utils.c.o
+[ 74%] Building C object deps/dynamorio/api/samples/CMakeFiles/bbcount.dir/bbcount.c.o
+[ 75%] Building C object deps/dynamorio/api/samples/CMakeFiles/memtrace_x86_binary.dir/utils.c.o
+[ 75%] Building C object deps/dynamorio/api/samples/CMakeFiles/bbbuf.dir/bbbuf.c.o
+[ 75%] Building C object deps/dynamorio/api/samples/CMakeFiles/memval_simple.dir/memval_simple.c.o
+[ 76%] Building C object deps/dynamorio/api/samples/CMakeFiles/cbrtrace.dir/utils.c.o
+[ 76%] Building C object deps/dynamorio/api/samples/CMakeFiles/cbrtrace.dir/cbrtrace.c.o
+Scanning dependencies of target drcovlib_static
+[ 76%] Linking C static library ../lib64/release/libdrbbdup_static.a
+[ 77%] Linking C static library ../lib64/release/libdrbbdup_drstatic.a
+[ 77%] Building C object deps/dynamorio/ext/drcovlib/CMakeFiles/drcovlib_static.dir/modules.c.o
+[ 77%] Building C object deps/dynamorio/ext/drcovlib/CMakeFiles/drcovlib_static.dir/drcovlib.c.o
+[ 78%] Linking C shared library ../bin/libinstrace_simple.so
+[ 78%] Built target drbbdup_drstatic
+[ 78%] Linking C shared library ../bin/libbbcount.so
+[ 78%] Linking C shared library ../bin/libbbsize.so
+[ 78%] Linking CXX shared library ../bin/libcallstack.so
+[ 78%] Linking C shared library ../bin/libinstrcalls.so
+[ 78%] Linking C shared library ../bin/libhot_bbcount.so
+[ 78%] Built target drbbdup_static
+[ 78%] Linking C shared library ../bin/libmodxfer.so
+[ 78%] Linking C shared library ../bin/libinstrace_x86_text.so
+[ 78%] Linking C shared library ../bin/libinstrace_x86_binary.so
+[ 78%] Linking C shared library ../bin/libopcodes.so
+[ 78%] Linking C shared library ../bin/libbbbuf.so
+[ 78%] Linking C shared library ../bin/libmemtrace_x86_binary.so
+[ 78%] Linking C shared library ../bin/libcbrtrace.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libinstrace_simple.so
+[ 78%] Linking C shared library ../bin/libmemtrace_x86_text.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libbbsize.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libbbcount.so
+[ 78%] Built target instrace_simple
+[ 78%] Built target bbsize
+[ 78%] Built target bbcount
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libhot_bbcount.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libmodxfer.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libinstrcalls.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libinstrace_x86_binary.so
+[ 78%] Linking C static library ../lib64/release/libdrx_drstatic.a
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libopcodes.so
+[ 78%] Built target hot_bbcount
+[ 78%] Built target modxfer
+[ 78%] Built target instrace_x86_binary
+[ 78%] Built target instrcalls
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libcallstack.so
+[ 78%] Built target opcodes
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libcbrtrace.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libbbbuf.so
+[ 78%] Built target callstack
+[ 79%] Built target cbrtrace
+[ 79%] Linking C shared library ../lib64/release/libdrcovlib.so
+[ 79%] Built target bbbuf
+[ 79%] Linking C shared library ../bin/libmemval_simple.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libmemtrace_x86_binary.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libmemtrace_x86_text.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libinstrace_x86_text.so
+[ 79%] Built target memtrace_x86_text
+[ 79%] Built target memtrace_x86_binary
+[ 79%] Built target instrace_x86_text
+[ 79%] Linking C shared library ../bin/libmemtrace_simple.so
+[ 79%] Built target drcovlib
+[ 79%] Built target drx_drstatic
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libmemval_simple.so
+Scanning dependencies of target drcov
+Scanning dependencies of target drcovlib_drstatic
+Scanning dependencies of target drmemtrace
+[ 79%] Built target memval_simple
+[ 79%] Building C object deps/dynamorio/clients/drcov/CMakeFiles/drcov.dir/drcov.c.o
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libmemtrace_simple.so
+[ 79%] Building C object deps/dynamorio/ext/drcovlib/CMakeFiles/drcovlib_drstatic.dir/modules.c.o
+[ 79%] Building C object deps/dynamorio/ext/drcovlib/CMakeFiles/drcovlib_drstatic.dir/drcovlib.c.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/tracer.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/output.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/instr_counter.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/instru_offline.cpp.o
+[ 79%] Built target memtrace_simple
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/instru.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/instru_online.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/physaddr.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/common/named_pipe_unix.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/func_trace.cpp.o
+[ 79%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/raw2trace_shared.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/common/options.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/common/trace_entry.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/syscall_pt_trace.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/kcore_copy.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/tracer/snappy_file_writer.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/common/snappy_consts.cpp.o
+[ 80%] Linking C static library ../lib64/release/libdrcovlib_static.a
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace.dir/common/crc32c.cpp.o
+[ 80%] Linking C shared library ../lib64/release/libdrcov.so
+Usage: pass to drconfig or drrun: -t drcov
+[ 80%] Built target drcovlib_static
+[ 80%] Built target drcov
+Scanning dependencies of target drmemtrace_decode_cache
+Scanning dependencies of target drcov2lcov
+Scanning dependencies of target drmemtrace_static
+Scanning dependencies of target drmemtrace_nomain
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_decode_cache.dir/tools/common/decode_cache.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_decode_cache.dir/tracer/raw2trace_shared.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcov/CMakeFiles/drcov2lcov.dir/postprocess/drcov2lcov.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/instr_counter.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/instru.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/output.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/instru_offline.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/instru_online.cpp.o
+[ 81%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/tracer.cpp.o
+[ 80%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/tracer.cpp.o
+[ 81%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/output.cpp.o
+[ 81%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/physaddr.cpp.o
+[ 81%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/instru_offline.cpp.o
+[ 81%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/func_trace.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/instru_online.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/raw2trace_shared.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/common/named_pipe_unix.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/func_trace.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/instru.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/instr_counter.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/physaddr.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/raw2trace_shared.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/common/named_pipe_unix.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/common/options.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/syscall_pt_trace.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/common/options.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/common/trace_entry.cpp.o
+[ 82%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/snappy_file_writer.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/common/trace_entry.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/tracer/kcore_copy.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/syscall_pt_trace.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/common/crc32c.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_static.dir/common/snappy_consts.cpp.o
+[ 83%] Linking C static library ../lib64/release/libdrcovlib_drstatic.a
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/kcore_copy.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/tracer/snappy_file_writer.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/common/snappy_consts.cpp.o
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_nomain.dir/common/crc32c.cpp.o
+[ 83%] Built target drcovlib_drstatic
+[ 83%] Linking CXX executable ../../bin64/drpt2trace
+Scanning dependencies of target drmemtrace_drstatic
+[ 83%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/tracer.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/instr_counter.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/instru.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/output.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/physaddr.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/instru_online.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/instru_offline.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/func_trace.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/common/options.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/raw2trace_shared.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/syscall_pt_trace.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/common/trace_entry.cpp.o
+[ 84%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/common/named_pipe_unix.cpp.o
+[ 85%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/kcore_copy.cpp.o
+[ 85%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/tracer/snappy_file_writer.cpp.o
+[ 85%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/common/snappy_consts.cpp.o
+[ 85%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_drstatic.dir/common/crc32c.cpp.o
+[ 85%] Built target drpt2trace
+[ 85%] Linking CXX shared library ../bin/libopcode_count.so
+Usage: pass to drconfig or drrun: -c /scarab/src/build/opt/deps/dynamorio/api/samples/../bin/libopcode_count.so
+[ 85%] Built target opcode_count
+[ 85%] Linking CXX shared library ../lib64/release/libdrcpusim.so
+Usage: pass to drconfig or drrun: -t drcpusim
+[ 85%] Built target drcpusim
+[ 85%] Linking CXX static library ../lib64/release/libdrmemtrace_record_filter.a
+[ 85%] Built target drmemtrace_record_filter
+[ 85%] Linking CXX static library ../lib64/release/libdrmemtrace_decode_cache.a
+[ 85%] Built target drmemtrace_decode_cache
+Scanning dependencies of target drmemtrace_invariant_checker
+Scanning dependencies of target drmemtrace_opcode_mix
+Scanning dependencies of target drmemtrace_view
+[ 86%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_view.dir/tools/view.cpp.o
+[ 86%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_view.dir/tracer/raw2trace_shared.cpp.o
+[ 86%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_invariant_checker.dir/tools/invariant_checker.cpp.o
+[ 86%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_opcode_mix.dir/tools/opcode_mix.cpp.o
+[ 86%] Linking CXX executable ../bin64/drcov2lcov
+Make sure the loader finds the dynamorio library (set LD_LIBRARY_PATH)
+[ 86%] Built target drcov2lcov
+[ 86%] Linking CXX static library ../lib64/release/libdrmemtrace_view.a
+[ 86%] Built target drmemtrace_view
+[ 87%] Linking CXX static library ../lib64/release/libdrmemtrace_raw2trace.a
+[ 87%] Built target drmemtrace_raw2trace
+[ 87%] Linking CXX static library ../lib64/release/libdrmemtrace_opcode_mix.a
+Scanning dependencies of target drraw2trace
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drraw2trace.dir/tracer/raw2trace_launcher.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drraw2trace.dir/tracer/instru.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drraw2trace.dir/tracer/instru_online.cpp.o
+[ 87%] Built target drmemtrace_opcode_mix
+[ 87%] Linking CXX static library ../lib64/release/libdrmemtrace_invariant_checker.a
+[ 87%] Built target drmemtrace_invariant_checker
+Scanning dependencies of target drmemtrace_launcher
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/scheduler/scheduler_replay.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/scheduler/scheduler_fixed.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/scheduler/scheduler.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/launcher.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/scheduler/scheduler_impl.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/scheduler/scheduler_dynamic.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/scheduler/speculator.cpp.o
+[ 87%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/analyzer.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/common/named_pipe_unix.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/common/options.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/analyzer_multi.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/reader.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/common/trace_entry.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/config_reader.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/file_reader.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/v2p_reader.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/record_file_reader.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/zipfile_file_reader.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/compressed_file_reader.cpp.o
+[ 88%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/snappy_file_reader.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/common/snappy_consts.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/common/crc32c.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/lz4_file_reader.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/reader/ipc_reader.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/tracer/instru.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/tracer/instru_online.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/tools/loader/dynamic_lib.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/tools/loader/external_tool_creator.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/drmemtrace_launcher.dir/tools/loader/external_config_file.cpp.o
+[ 89%] Linking CXX static library ../lib64/release/libdrmemtrace_analyzer.a
+[ 89%] Linking CXX executable ../bin64/drcachesim_ops
+[ 89%] Built target drmemtrace_analyzer
+Scanning dependencies of target scheduler_launcher
+Scanning dependencies of target opcode_mix_launcher
+Scanning dependencies of target record_filter_launcher
+Scanning dependencies of target prefetch_analyzer_launcher
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/record_filter_launcher.dir/tools/record_filter_launcher.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/scheduler_launcher.dir/tests/test_helpers.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/opcode_mix_launcher.dir/tools/opcode_mix_launcher.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/record_filter_launcher.dir/tests/test_helpers.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/scheduler_launcher.dir/tests/scheduler_launcher.cpp.o
+Scanning dependencies of target histogram_launcher
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/prefetch_analyzer_launcher.dir/tests/prefetch_analyzer_launcher.cpp.o
+Scanning dependencies of target empty_launcher
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/prefetch_analyzer_launcher.dir/tests/prefetch_analyzer.cpp.o
+[ 89%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/prefetch_analyzer_launcher.dir/tests/test_helpers.cpp.o
+[ 90%] Building CXX object deps/dynamorio/clients/drcachesim/CMakeFiles/histogram_launcher.dir/tools/histogram_launcher.cpp.o
+[ 90%] Building CXX object deps/dynamorio/clients/drcachesim/tools/external/example/CMakeFiles/empty_launcher.dir/empty_launcher.cpp.o
+[ 90%] Built target drcachesim_ops
+[ 90%] Linking CXX executable ../bin64/drraw2trace
+[ 90%] Built target drraw2trace
+[ 90%] Linking CXX executable ../../../../bin64/empty_launcher
+[ 90%] Built target empty_launcher
+[ 91%] Linking CXX executable ../bin64/opcode_mix_launcher
+[ 91%] Linking CXX executable ../bin64/prefetch_analyzer_launcher
+[ 91%] Built target prefetch_analyzer_launcher
+[ 91%] Linking CXX executable ../bin64/record_filter_launcher
+[ 91%] Built target opcode_mix_launcher
+[ 91%] Linking CXX executable ../bin64/histogram_launcher
+[ 91%] Built target record_filter_launcher
+[ 91%] Built target histogram_launcher
+[ 91%] Linking CXX executable ../bin64/scheduler_launcher
+[ 91%] Built target scheduler_launcher
+[ 91%] Linking CXX static library ../lib64/release/libdrmemtrace_drstatic.a
+[ 91%] Linking CXX shared library ../lib64/release/libdrmemtrace.so
+[ 91%] Built target drmemtrace_drstatic
+Usage: pass to drconfig or drrun: -t drmemtrace
+[ 91%] Built target drmemtrace
+[ 91%] Linking CXX static library ../lib64/release/libdrmemtrace_static.a
+[ 91%] Linking CXX static library ../lib64/release/libdrmemtrace_nomain.a
+[ 91%] Built target drmemtrace_nomain
+[ 91%] Built target drmemtrace_static
+[ 91%] Linking CXX executable ../bin64/drmemtrace_launcher
+[ 91%] Built target drmemtrace_launcher
+[ 91%] Linking CXX static library libramulator.a
+[ 91%] Built target ramulator
+Scanning dependencies of target scarab
+[ 91%] Building CXX object CMakeFiles/scarab.dir/bp/bimodal.cc.o
+[ 91%] Building CXX object CMakeFiles/scarab.dir/bp/cbp_tagescl_64k.cc.o
+[ 91%] Building CXX object CMakeFiles/scarab.dir/bp/cbp_to_scarab.cc.o
+[ 91%] Building CXX object CMakeFiles/scarab.dir/bp/gshare.cc.o
+[ 91%] Building C object CMakeFiles/scarab.dir/bp/bp_targ_mech.c.o
+[ 91%] Building CXX object CMakeFiles/scarab.dir/bp/mtage_unlimited.cc.o
+[ 91%] Building CXX object CMakeFiles/scarab.dir/bp/hybridgp.cc.o
+[ 91%] Building CXX object CMakeFiles/scarab.dir/bp/tagescl.cc.o
+[ 92%] Building C object CMakeFiles/scarab.dir/debug/memview.c.o
+[ 91%] Building C object CMakeFiles/scarab.dir/bp/bp_conf.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/bp/bp.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/dvfs/perf_pred.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/debug/debug_print.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/frontend/frontend_intf.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/frontend/frontend.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/debug/pipeview.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/dvfs/power_pred.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/dvfs/dvfs.c.o
+[ 92%] Building CXX object CMakeFiles/scarab.dir/frontend/pin_exec_driven_fe.cc.o
+[ 92%] Building C object CMakeFiles/scarab.dir/globals/enum.c.o
+[ 92%] Building C object CMakeFiles/scarab.dir/frontend/pin_trace_fe.c.o
+[ 93%] Building C object CMakeFiles/scarab.dir/globals/utils.c.o
+[ 93%] Building C object CMakeFiles/scarab.dir/isa/isa.c.o
+[ 93%] Building C object CMakeFiles/scarab.dir/libs/cache_lib.c.o
+[ 93%] Building CXX object CMakeFiles/scarab.dir/libs/cache_index.cc.o
+[ 93%] Building CXX object CMakeFiles/scarab.dir/frontend/pin_trace_read.cc.o
+[ 93%] Building CXX object CMakeFiles/scarab.dir/libs/cpp_hash_lib_wrapper.cc.o
+[ 93%] Building C object CMakeFiles/scarab.dir/libs/hash_lib.c.o
+[ 93%] Building C object CMakeFiles/scarab.dir/libs/malloc_lib.c.o
+[ 93%] Building C object CMakeFiles/scarab.dir/libs/list_lib.c.o
+[ 93%] Building C object CMakeFiles/scarab.dir/libs/port_lib.c.o
+[ 93%] Building CXX object CMakeFiles/scarab.dir/libs/sha256.cc.o
+[ 93%] Building C object CMakeFiles/scarab.dir/memory/mem_req.c.o
+[ 93%] Building C object CMakeFiles/scarab.dir/memory/cache_part.c.o
+[ 94%] Building C object CMakeFiles/scarab.dir/memory/memory.c.o
+[ 94%] Building CXX object CMakeFiles/scarab.dir/memory/mshr.cc.o
+[ 94%] Building CXX object CMakeFiles/scarab.dir/prefetcher/FNL+MMA.cc.o
+[ 94%] Building CXX object CMakeFiles/scarab.dir/prefetcher/D_JOLT.cc.o
+[ 94%] Building C object CMakeFiles/scarab.dir/power/power_intf.c.o
+[ 94%] Building C object CMakeFiles/scarab.dir/prefetcher/branch_misprediction_table.c.o
+[ 94%] Building CXX object CMakeFiles/scarab.dir/power/power_scarab_config.cc.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/l2way_pref.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/l2markv_pref.c.o
+[ 95%] Building CXX object CMakeFiles/scarab.dir/prefetcher/eip.cc.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/l2l1pref.c.o
+[ 95%] Building CXX object CMakeFiles/scarab.dir/prefetcher/fdip.cc.o
+[ 95%] Building CXX object CMakeFiles/scarab.dir/prefetcher/load_prof.cc.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_2dc.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_ghb.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_common.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_ipcp.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_stream.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_markov.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_phase.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_stride.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_spp.c.o
+[ 95%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_stridepc.c.o
+[ 96%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_tmp.c.o
+[ 96%] Building C object CMakeFiles/scarab.dir/prefetcher/stream_pref.c.o
+[ 96%] Building CXX object CMakeFiles/scarab.dir/prefetcher/udp.cc.o
+[ 96%] Building CXX object CMakeFiles/scarab.dir/prefetcher/uftq.cc.o
+[ 96%] Building CXX object CMakeFiles/scarab.dir/confidence/btb_miss_bp_taken_conf.cc.o
+[ 96%] Building C object CMakeFiles/scarab.dir/addr_trans.c.o
+[ 96%] Building CXX object CMakeFiles/scarab.dir/confidence/weight_conf.cc.o
+[ 96%] Building C object CMakeFiles/scarab.dir/cmp_model.c.o
+[ 96%] Building CXX object CMakeFiles/scarab.dir/confidence/conf.cc.o
+[ 96%] Building C object CMakeFiles/scarab.dir/cmp_model_support.c.o
+[ 96%] Building C object CMakeFiles/scarab.dir/dcache_stage.c.o
+[ 96%] Building C object CMakeFiles/scarab.dir/dumb_model.c.o
+[ 97%] Building C object CMakeFiles/scarab.dir/decode_stage.c.o
+[ 97%] Building C object CMakeFiles/scarab.dir/exec_ports.c.o
+[ 97%] Building C object CMakeFiles/scarab.dir/exec_stage.c.o
+[ 97%] Building C object CMakeFiles/scarab.dir/freq.c.o
+[ 97%] Building CXX object CMakeFiles/scarab.dir/decoupled_frontend.cc.o
+[ 97%] Building CXX object CMakeFiles/scarab.dir/ft.cc.o
+[ 97%] Building CXX object CMakeFiles/scarab.dir/ft_op_buffer.cc.o
+[ 97%] Building CXX object CMakeFiles/scarab.dir/idq_stage.cc.o
+[ 97%] Building CXX object CMakeFiles/scarab.dir/issue_queue.cc.o
+[ 97%] Building C object CMakeFiles/scarab.dir/icache_stage.c.o
+[ 97%] Building C object CMakeFiles/scarab.dir/main.c.o
+[ 98%] Building CXX object CMakeFiles/scarab.dir/lsq.cc.o
+[ 98%] Building CXX object CMakeFiles/scarab.dir/lookahead_buffer.cc.o
+[ 98%] Building C object CMakeFiles/scarab.dir/map.c.o
+[ 98%] Building C object CMakeFiles/scarab.dir/map_rename.c.o
+[ 98%] Building C object CMakeFiles/scarab.dir/node_stage.c.o
+[ 98%] Building C object CMakeFiles/scarab.dir/map_stage.c.o
+[ 98%] Building C object CMakeFiles/scarab.dir/op_info.c.o
+[ 98%] Building C object CMakeFiles/scarab.dir/param_parser.c.o
+[ 98%] Building C object CMakeFiles/scarab.dir/optimizer2.c.o
+[ 98%] Building C object CMakeFiles/scarab.dir/op_pool.c.o
+[ 99%] Building C object CMakeFiles/scarab.dir/sim.c.o
+[ 99%] Building CXX object CMakeFiles/scarab.dir/ramulator.cc.o
+[ 99%] Building C object CMakeFiles/scarab.dir/stat_mon.c.o
+[ 99%] Building C object CMakeFiles/scarab.dir/stat_trace.c.o
+[ 99%] Building C object CMakeFiles/scarab.dir/statistics.c.o
+[ 99%] Building C object CMakeFiles/scarab.dir/trigger.c.o
+[ 99%] Building C object CMakeFiles/scarab.dir/thread.c.o
+[ 99%] Building C object CMakeFiles/scarab.dir/topdown.c.o
+[ 99%] Building CXX object CMakeFiles/scarab.dir/uop_cache.cc.o
+[ 99%] Building CXX object CMakeFiles/scarab.dir/uop_queue_stage.cc.o
+[ 99%] Building CXX object CMakeFiles/scarab.dir/frontend/pt_memtrace/memtrace_trace_reader.cc.o
+[ 99%] Building CXX object CMakeFiles/scarab.dir/frontend/pt_memtrace/memtrace_fe.cc.o
+[ 99%] Building C object CMakeFiles/scarab.dir/version.c.o
+[100%] Building CXX object CMakeFiles/scarab.dir/frontend/pt_memtrace/memtrace_trace_reader_memtrace.cc.o
+[100%] Building CXX object CMakeFiles/scarab.dir/frontend/pt_memtrace/pt_fe.cc.o
+[100%] Building CXX object CMakeFiles/scarab.dir/frontend/pt_memtrace/trace_fe.cc.o
+[100%] Linking CXX executable scarab
+[100%] Built target scarab
+ln -sf build/opt/scarab scarab
+fatal: cannot chdir to '../../../../../../../../../../../scarab/src/deps/dynamorio': No such file or directory
+fatal: 'git status --porcelain=2' failed in submodule src/deps/dynamorio
+
+==> Build Scarab
+   Descriptor: lab4opt_build.json
+   Mode: make opt
+   Scarab path: /path/to/CSE220-project/scarab
+INFO: Rebuild reason(s): scarab repo has uncommitted changes
+Rebuilding Scarab binary...
+WARN: Scarab repo has uncommitted changes; caching as scarab_63fc7eb-dirty, not scarab_63fc7eb. Commit first to mint a hash-pinned binary.
+Binaries matching current githash: ['scarab_63fc7eb-dirty_7.opt', 'scarab_63fc7eb-dirty_10.opt', 'scarab_63fc7eb-dirty_3.opt', 'scarab_63fc7eb-dirty_4.opt', 'scarab_63fc7eb-dirty_2.opt', 'scarab_63fc7eb-dirty_1.opt', 'scarab_63fc7eb-dirty_11.opt', 'scarab_63fc7eb-dirty_0.opt', 'scarab_63fc7eb-dirty_6.opt', 'scarab_63fc7eb-dirty_9.opt', 'scarab_63fc7eb-dirty_5.opt', 'scarab_63fc7eb-dirty_8.opt']
+Versions matching current githash: ['scarab_63fc7eb-dirty_7.opt', 'scarab_63fc7eb-dirty_10.opt', 'scarab_63fc7eb-dirty_3.opt', 'scarab_63fc7eb-dirty_4.opt', 'scarab_63fc7eb-dirty_2.opt', 'scarab_63fc7eb-dirty_1.opt', 'scarab_63fc7eb-dirty_11.opt', 'scarab_63fc7eb-dirty_0.opt', 'scarab_63fc7eb-dirty_6.opt', 'scarab_63fc7eb-dirty_9.opt', 'scarab_63fc7eb-dirty_5.opt', 'scarab_63fc7eb-dirty_8.opt']
+New index: 12
+Scarab build successful!
+   Scarab build completed successfully.
+rc=0

@@ -1,0 +1,7 @@
+INFO: Calculate distribution stats for 601 groups
+Took: 0.0668795108795166 seconds
+INFO: Postprocess took: 0.06765627861022949 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4_final2/collected_stats.csv
+Collecting stats for all configurations in the descriptor.
+Refreshing collected stats via stat_collector.py...
+Stats written to /path/to/sci-root/simulations/lab4_final2/collected_stats.csv

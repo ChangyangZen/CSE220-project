@@ -1,0 +1,385 @@
+workload,level,rank,pc,accesses,dc_miss,mlc_miss,llc_miss,uniq_addr,uniq_line,pattern,detail,pattern_excl_repeats,top_delta,share_of_level_misses
+deepsjeng_r,DCACHE,1,0x7ffff31a90f9,2574,2191,1838,2020,2150,2054,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (7%), 0 (9%)",17.87
+deepsjeng_r,DCACHE,2,0x7ffff31a9100,1837,1477,56,1438,1641,1587,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (6%), 0 (7%)",12.05
+deepsjeng_r,DCACHE,3,0x7ffff31a910c,1560,1360,305,1346,1450,1410,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (5%), 0 (6%)",11.1
+deepsjeng_r,DCACHE,4,0x7ffff31a9118,1482,1345,362,1336,1395,1357,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (5%), 0 (6%)",10.98
+deepsjeng_r,DCACHE,5,0x7ffff31a8de2,2066,368,1,346,1893,1817,unknown,addr from load 0x7ffff31a8dc4,same,+48 (4%),3.01
+deepsjeng_r,DCACHE,6,0x7ffff31a8ded,1618,344,0,339,1557,1507,unknown,addr from load 0x7ffff31a8dc4,same,+48 (3%),2.81
+deepsjeng_r,DCACHE,7,0x7ffff31a8e32,1443,242,0,239,1426,1387,unknown,addr from load 0x7ffff31a8dc4,same,+48 (3%),1.97
+deepsjeng_r,DCACHE,8,0x7ffff319f703,3266,239,1,0,207,59,unknown,addr from load 0x7ffff319f446,same,+8 (5%),1.95
+deepsjeng_r,DCACHE,9,0x7ffff31a8e11,1618,238,0,233,1557,1507,unknown,addr from load 0x7ffff31a8dc4,same,+48 (3%),1.94
+deepsjeng_r,DCACHE,10,0x7ffff31a8e22,1618,238,0,233,1557,1507,unknown,addr from load 0x7ffff31a8dc4,same,+48 (3%),1.94
+deepsjeng_r,MLC,1,0x7ffff31a90f9,2574,2191,1838,2020,2150,2054,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (7%), 0 (9%)",68.94
+deepsjeng_r,MLC,2,0x7ffff31a9118,1482,1345,362,1336,1395,1357,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (5%), 0 (6%)",13.57
+deepsjeng_r,MLC,3,0x7ffff31a910c,1560,1360,305,1346,1450,1410,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (5%), 0 (6%)",11.43
+deepsjeng_r,MLC,4,0x7ffff31a9100,1837,1477,56,1438,1641,1587,unknown,addr from load 0x7ffff31a90e0,unknown,"+48 (6%), 0 (7%)",2.09
+deepsjeng_r,MLC,5,0x7ffff31a914f,1110,86,49,67,809,774,unknown,addr from load 0x7ffff31a90e0,unknown,"-48 (4%), 0 (13%)",1.85
+deepsjeng_r,MLC,6,0x7ffff31a224f,1414,111,16,13,56,56,constant,,unknown,"-192104 (1%), 0 (71%)",0.61
+deepsjeng_r,MLC,7,0x7ffff31a0c25,1414,112,14,12,56,56,constant,,unknown,"-192104 (1%), 0 (71%)",0.52
+deepsjeng_r,MLC,8,0x7ffff31a1b59,1142,82,4,9,46,46,constant,,unknown,"+192104 (1%), 0 (71%)",0.15
+deepsjeng_r,MLC,9,0x7ffff31a59c4,993,13,3,1,278,33,unknown,addr from load 0x7ffff31a4f01,same,+4 (30%),0.1
+deepsjeng_r,MLC,10,0x7ffff31a5a60,12946,96,1,9,439,37,stride,+4B,same,+4 (96%),0.05
+exchange2_r,DCACHE,1,0x7ffff3dd0a14,1,0,0,0,1,0,unknown,,same,+4 (83%),50.0
+exchange2_r,DCACHE,2,0x7ffff3dd0790,0,0,0,0,0,0,unknown,,same,-,50.0
+exchange2_r,MLC,1,0x7ffff3dd0a14,1,0,0,0,1,0,unknown,,same,+4 (83%),50.0
+exchange2_r,MLC,2,0x7ffff3dd0790,0,0,0,0,0,0,unknown,,same,-,50.0
+gcc_r,DCACHE,1,0x7fffeef320d0,21460,10992,15,1,10592,1337,stride,-8B,same,-8 (100%),8.83
+gcc_r,DCACHE,2,0x7fffeef326c0,4998,3258,418,1545,2636,392,stride,+8B,same,+8 (97%),2.62
+gcc_r,DCACHE,3,0x7fffeee071cc,2272,1847,0,0,379,379,next_line,+64B,same,+64 (96%),1.48
+gcc_r,DCACHE,4,0x7fffeee071c7,2272,1653,1,0,379,379,next_line,+64B,same,+64 (96%),1.33
+gcc_r,DCACHE,5,0x7fffeede490f,1711,1603,1,0,459,459,next_line,+64B,same,+64 (84%),1.29
+gcc_r,DCACHE,6,0x7fffeede48f6,1494,1374,0,0,386,386,next_line,+64B,same,+64 (96%),1.1
+gcc_r,DCACHE,7,0x7fffef40f656,1743,962,109,223,299,257,unknown,ptr-chase,same,-40 (38%),0.77
+gcc_r,DCACHE,8,0x7fffeee03430,1159,954,0,0,430,430,next_line,+64B,same,+64 (82%),0.77
+gcc_r,DCACHE,9,0x7fffef40f650,1746,804,214,193,299,256,unknown,addr from load 0x7fffef40f656,same,-40 (38%),0.65
+gcc_r,DCACHE,10,0x7fffeee0b8e0,923,780,0,0,437,437,next_line,+64B,same,+64 (89%),0.63
+gcc_r,MLC,1,0x7fffeef326c0,4998,3258,418,1545,2636,392,stride,+8B,same,+8 (97%),9.4
+gcc_r,MLC,2,0x7ffff73879d0,637,508,311,258,406,399,unknown,addr from load 0x7ffff7387a24,same,+96 (0%),6.99
+gcc_r,MLC,3,0x7fffef40f650,1746,804,214,193,299,256,unknown,addr from load 0x7fffef40f656,same,-40 (38%),4.81
+gcc_r,MLC,4,0x7ffff738a564,422,259,117,19,81,81,unknown,addr from load 0x7ffff738a560,same,-4986432 (2%),2.64
+gcc_r,MLC,5,0x7fffef40f656,1743,962,109,223,299,257,unknown,ptr-chase,same,-40 (38%),2.44
+gcc_r,MLC,6,0x7fffef1c2174,123,112,104,66,114,114,unknown,addr from load 0x7fffef1c21a7,same,-96 (11%),2.34
+gcc_r,MLC,7,0x7ffff7389ade,249,159,100,92,166,159,unknown,addr from load 0x7ffff7389ada,same,+128 (0%),2.25
+gcc_r,MLC,8,0x7ffff738c1fe,1421,501,94,41,396,393,unknown,addr from load 0x7ffff738c1f7,unknown,"+317638800 (0%), 0 (12%)",2.12
+gcc_r,MLC,9,0x7ffff738c6f0,2193,511,86,56,621,598,unknown,,unknown,"-96 (0%), 0 (8%)",1.94
+gcc_r,MLC,10,0x7ffff738a7c1,579,418,84,10,87,87,unknown,addr from load 0x7ffff738a7bd,same,-4896 (3%),1.88
+gcc_r_2,DCACHE,1,0x7fffeeee2140,1722,1722,1150,0,861,861,unknown,addr from load 0x7fffeeee213c,same,+1104 (33%),1.7
+gcc_r_2,DCACHE,2,0x7fffeeee2146,1722,1722,1315,0,1722,1722,unknown,addr from load 0x7fffeeee2081,same,+1104 (33%),1.7
+gcc_r_2,DCACHE,3,0x7fffeeee213c,1722,1525,391,0,861,357,unknown,addr from load 0x7fffeeee20a8,same,+8 (33%),1.51
+gcc_r_2,DCACHE,4,0x7fffeee071cc,1467,1400,0,0,162,162,next_line,+64B,same,+64 (96%),1.38
+gcc_r_2,DCACHE,5,0x7fffeee071c7,1467,1399,0,0,162,162,next_line,+64B,same,+64 (96%),1.38
+gcc_r_2,DCACHE,6,0x7fffeef326c0,1889,1347,151,719,1010,152,stride,+8B,same,+8 (97%),1.33
+gcc_r_2,DCACHE,7,0x7fffef275840,7150,1264,561,0,734,717,unknown,,unknown,"+10411057744 (12%), 0 (16%)",1.25
+gcc_r_2,DCACHE,8,0x7fffeef423ba,7150,1183,0,0,742,721,unknown,,unknown,"+10411057744 (12%), 0 (16%)",1.17
+gcc_r_2,DCACHE,9,0x7fffeecb71be,1012,982,172,0,522,522,unknown,addr from load 0x7fffeeee22e9,same,+840 (4%),0.97
+gcc_r_2,DCACHE,10,0x7fffeecb71a7,1018,982,1,0,523,522,unknown,addr from load 0x7fffeeee22e9,same,+840 (4%),0.97
+gcc_r_2,MLC,1,0x7fffeeee2146,1722,1722,1315,0,1722,1722,unknown,addr from load 0x7fffeeee2081,same,+1104 (33%),12.73
+gcc_r_2,MLC,2,0x7fffeeee2140,1722,1722,1150,0,861,861,unknown,addr from load 0x7fffeeee213c,same,+1104 (33%),11.13
+gcc_r_2,MLC,3,0x7fffeeee22f1,982,982,678,0,518,518,unknown,addr from load 0x7fffeeee22e9,same,+840 (4%),6.56
+gcc_r_2,MLC,4,0x7fffeeee22e9,982,950,643,0,518,510,unknown,addr from load 0x7fffeeee22cc,same,-192 (9%),6.23
+gcc_r_2,MLC,5,0x7fffef275840,7150,1264,561,0,734,717,unknown,,unknown,"+10411057744 (12%), 0 (16%)",5.43
+gcc_r_2,MLC,6,0x7fffeeee213c,1722,1525,391,0,861,357,unknown,addr from load 0x7fffeeee20a8,same,+8 (33%),3.78
+gcc_r_2,MLC,7,0x7fffeeee22cc,973,607,380,0,514,320,unknown,addr from load 0x7fffeeee22c5,same,+16 (18%),3.67
+gcc_r_2,MLC,8,0x7fffeef423d8,2947,532,370,0,288,285,unknown,addr from load 0x7fffeef423d4,unknown,"+64 (13%), 0 (18%)",3.58
+gcc_r_2,MLC,9,0x7fffeecb5a25,1780,425,294,0,265,264,unknown,addr from load 0x7fffeecb5a04,unknown,"+73897640 (0%), 0 (15%)",2.84
+gcc_r_2,MLC,10,0x7ffff74d69d0,322,276,226,191,269,267,unknown,addr from load 0x7ffff74d6a24,same,+267422944 (0%),2.18
+gcc_r_3,DCACHE,1,0x7fffeecc08de,125496,122277,26506,3752,29722,18776,stride,+40B,same,+40 (93%),21.35
+gcc_r_3,DCACHE,2,0x7fffeecc08f8,125496,121816,4589,3583,29722,18777,stride,+40B,same,+40 (93%),21.27
+gcc_r_3,DCACHE,3,0x7fffeecc08c5,126106,106654,47967,2961,29661,18734,stride,+40B,same,+40 (94%),18.62
+gcc_r_3,DCACHE,4,0x7fffeecc08b6,126333,76387,351,2277,29818,18839,stride,+40B,same,+40 (93%),13.34
+gcc_r_3,DCACHE,5,0x7fffeef320d0,6109,4004,82,0,4307,547,stride,-8B,same,-8 (99%),0.7
+gcc_r_3,DCACHE,6,0x7fffef3aa996,3348,3216,2995,1064,577,577,unknown,addr from load 0x7fffef3aa98c,same,+72 (36%),0.56
+gcc_r_3,DCACHE,7,0x7fffef3aa9a5,3348,3134,789,1035,577,577,unknown,addr from load 0x7fffef3aa98c,same,+72 (36%),0.55
+gcc_r_3,DCACHE,8,0x7fffef3aaa8f,3038,2577,45,875,575,575,unknown,addr from load 0x7fffef3aa98c,same,+72 (25%),0.45
+gcc_r_3,DCACHE,9,0x7fffef3aaa0c,3038,2459,5,867,575,575,unknown,addr from load 0x7fffef3aa98c,same,+72 (25%),0.43
+gcc_r_3,DCACHE,10,0x7fffef3aa98c,3348,2335,1924,650,577,335,unknown,addr from load 0x7fffef3aa983,same,+8 (38%),0.41
+gcc_r_3,MLC,1,0x7fffeecc08c5,126106,106654,47967,2961,29661,18734,stride,+40B,same,+40 (94%),50.73
+gcc_r_3,MLC,2,0x7fffeecc08de,125496,122277,26506,3752,29722,18776,stride,+40B,same,+40 (93%),28.04
+gcc_r_3,MLC,3,0x7fffeecc08f8,125496,121816,4589,3583,29722,18777,stride,+40B,same,+40 (93%),4.85
+gcc_r_3,MLC,4,0x7fffef3aa996,3348,3216,2995,1064,577,577,unknown,addr from load 0x7fffef3aa98c,same,+72 (36%),3.17
+gcc_r_3,MLC,5,0x7fffef3aa98c,3348,2335,1924,650,577,335,unknown,addr from load 0x7fffef3aa983,same,+8 (38%),2.03
+gcc_r_3,MLC,6,0x7fffef3aa9eb,3038,1775,1474,433,575,271,unknown,addr from load 0x7fffef3aaa8f,same,+4 (27%),1.56
+gcc_r_3,MLC,7,0x7fffef3aa9a5,3348,3134,789,1035,577,577,unknown,addr from load 0x7fffef3aa98c,same,+72 (36%),0.83
+gcc_r_3,MLC,8,0x7fffeecc0857,1287,485,482,238,158,145,unknown,,unknown,"+256 (5%), 0 (13%)",0.51
+gcc_r_3,MLC,9,0x7fffeecbe2e9,8052,549,449,225,321,271,constant,,unknown,"-144 (2%), 0 (66%)",0.47
+gcc_r_3,MLC,10,0x7fffeecc0869,1228,445,440,228,151,143,unknown,addr from load 0x7fffeecc0857,unknown,"+280 (4%), 0 (10%)",0.47
+gcc_r_4,DCACHE,1,0x7fffef405f27,7797,7794,6618,3,2984,2984,indirect,idx load 0x7fffef405f20,same,+448 (16%),3.6
+gcc_r_4,DCACHE,2,0x7fffeede490f,4010,3946,2124,304,2405,2405,next_line,+64B,same,+64 (86%),1.82
+gcc_r_4,DCACHE,3,0x7fffeede48f6,3541,3441,12,285,2170,2170,next_line,+64B,same,+64 (97%),1.59
+gcc_r_4,DCACHE,4,0x7fffef405fa1,4891,2581,1980,29,1949,1485,stride,+48B,same,+48 (95%),1.19
+gcc_r_4,DCACHE,5,0x7fffef405f20,7797,2498,778,0,2984,373,stride,+8B,same,+8 (100%),1.15
+gcc_r_4,DCACHE,6,0x7fffeee03430,1707,1675,354,121,1555,1555,next_line,+64B,same,+64 (86%),0.77
+gcc_r_4,DCACHE,7,0x7fffef2258af,4174,1602,511,10,1747,1299,unknown,addr from load 0x7fffef225925,same,-24 (10%),0.74
+gcc_r_4,DCACHE,8,0x7fffeee03358,1712,1568,919,136,1558,1558,next_line,+64B,same,+64 (86%),0.72
+gcc_r_4,DCACHE,9,0x7fffeede4902,3541,1364,247,100,2170,318,stride,+8B,same,+8 (98%),0.63
+gcc_r_4,DCACHE,10,0x7fffeede42d9,1790,1332,119,7,1189,1189,unknown,,same,-72 (13%),0.62
+gcc_r_4,MLC,1,0x7fffef405f27,7797,7794,6618,3,2984,2984,indirect,idx load 0x7fffef405f20,same,+448 (16%),18.96
+gcc_r_4,MLC,2,0x7fffeede490f,4010,3946,2124,304,2405,2405,next_line,+64B,same,+64 (86%),6.08
+gcc_r_4,MLC,3,0x7fffef405fa1,4891,2581,1980,29,1949,1485,stride,+48B,same,+48 (95%),5.67
+gcc_r_4,MLC,4,0x7fffef405faa,4891,1220,945,14,1949,1487,stride,+48B,same,+48 (95%),2.71
+gcc_r_4,MLC,5,0x7fffeee03358,1712,1568,919,136,1558,1558,next_line,+64B,same,+64 (86%),2.63
+gcc_r_4,MLC,6,0x7fffef38cc9c,1276,832,819,567,1276,1276,indirect,idx load 0x7fffef38cc98,same,+80 (22%),2.35
+gcc_r_4,MLC,7,0x7fffef405f20,7797,2498,778,0,2984,373,stride,+8B,same,+8 (100%),2.23
+gcc_r_4,MLC,8,0x7fffef38ba9b,994,992,766,562,994,994,next_line,+64B,same,+64 (77%),2.2
+gcc_r_4,MLC,9,0x7fffef38cc98,1276,532,514,415,1276,743,stride,+24B,same,+24 (54%),1.47
+gcc_r_4,MLC,10,0x7fffef2258af,4174,1602,511,10,1747,1299,unknown,addr from load 0x7fffef225925,same,-24 (10%),1.47
+gcc_r_5,DCACHE,1,0x7ffff75cc963,69340,14461,0,0,13929,219,stride,+1B,same,+1 (100%),8.89
+gcc_r_5,DCACHE,2,0x7fffeee03b8c,3233,3231,2828,9,3231,3231,next_line,+64B,same,+64 (87%),1.99
+gcc_r_5,DCACHE,3,0x7fffeeeded32,3231,3196,1781,17,3231,3231,next_line,+64B,same,+64 (87%),1.96
+gcc_r_5,DCACHE,4,0x7fffeee071cc,2870,2834,1526,96,2870,2870,next_line,+64B,same,+64 (96%),1.74
+gcc_r_5,DCACHE,5,0x7fffeee03b9f,3233,2749,246,7,3231,3231,next_line,+64B,same,+64 (87%),1.69
+gcc_r_5,DCACHE,6,0x7fffeee03bc2,3231,2737,33,7,3231,3231,next_line,+64B,same,+64 (87%),1.68
+gcc_r_5,DCACHE,7,0x7fffeee071c7,2870,2698,1276,94,2870,2870,next_line,+64B,same,+64 (96%),1.66
+gcc_r_5,DCACHE,8,0x7fffeeeded23,3233,2691,1328,16,3231,3231,next_line,+64B,same,+64 (87%),1.65
+gcc_r_5,DCACHE,9,0x7fffeee071bf,2933,1622,336,282,2933,431,stride,+8B,same,+8 (98%),1.0
+gcc_r_5,DCACHE,10,0x7fffeef320d0,1878,1524,0,0,324,49,stride,-8B,same,-8 (97%),0.94
+gcc_r_5,MLC,1,0x7fffeee03b8c,3233,3231,2828,9,3231,3231,next_line,+64B,same,+64 (87%),9.25
+gcc_r_5,MLC,2,0x7fffeeeded32,3231,3196,1781,17,3231,3231,next_line,+64B,same,+64 (87%),5.83
+gcc_r_5,MLC,3,0x7fffeee071cc,2870,2834,1526,96,2870,2870,next_line,+64B,same,+64 (96%),4.99
+gcc_r_5,MLC,4,0x7fffeeeded23,3233,2691,1328,16,3231,3231,next_line,+64B,same,+64 (87%),4.34
+gcc_r_5,MLC,5,0x7fffeee071c7,2870,2698,1276,94,2870,2870,next_line,+64B,same,+64 (96%),4.18
+gcc_r_5,MLC,6,0x7fffeeedfe6d,871,782,545,1,871,871,indirect,idx load 0x7fffeeedfe64,same,+72 (43%),1.78
+gcc_r_5,MLC,7,0x7fffeed7dc54,2538,725,492,8,1430,828,unknown,addr from load 0x7fffeed7dcb8,same,-24 (4%),1.61
+gcc_r_5,MLC,8,0x7fffeeedda4d,1259,708,453,2,870,870,stride,+72B,same,+72 (54%),1.48
+gcc_r_5,MLC,9,0x7fffeee0630a,652,512,407,0,652,652,unknown,addr from load 0x7fffeee0633c,same,+72 (24%),1.33
+gcc_r_5,MLC,10,0x7fffef2493c0,415,400,348,19,415,415,next_line,+64B,same,+64 (88%),1.14
+leela_r,DCACHE,1,0x7ffff3843922,16709,6883,86,68,4829,1292,unknown,addr from load 0x7ffff383b7f4,same,+1052672 (0%),19.83
+leela_r,DCACHE,2,0x7ffff384ffff,8664,3276,9,1,505,505,stride,-64B,same,-64 (54%),9.44
+leela_r,DCACHE,3,0x7ffff384fff8,8664,2351,4,0,505,505,stride,-64B,same,-64 (54%),6.77
+leela_r,DCACHE,4,0x7ffff384ff60,8804,1858,0,0,510,510,stride,-64B,same,-64 (54%),5.35
+leela_r,DCACHE,5,0x7ffff384ff6c,8804,1812,0,1,510,510,stride,-64B,same,-64 (54%),5.22
+leela_r,DCACHE,6,0x7ffff722eb6c,1943,1237,0,0,92,84,stride,-128B,same,-128 (85%),3.56
+leela_r,DCACHE,7,0x7ffff722eb68,1943,1234,0,0,92,83,stride,-128B,same,-128 (85%),3.55
+leela_r,DCACHE,8,0x7ffff3850960,2484,1208,0,0,248,248,unknown,addr from load 0x7ffff3850978,same,-64 (30%),3.48
+leela_r,DCACHE,9,0x7ffff722eb71,1943,1205,0,0,92,83,stride,-128B,same,-128 (85%),3.47
+leela_r,DCACHE,10,0x7ffff3850978,2034,1120,0,0,248,248,unknown,ptr-chase,same,-64 (20%),3.23
+leela_r,MLC,1,0x7ffff3843922,16709,6883,86,68,4829,1292,unknown,addr from load 0x7ffff383b7f4,same,+1052672 (0%),62.49
+leela_r,MLC,2,0x7ffff3847d17,166,41,16,18,26,26,unknown,addr from load 0x7ffff3847cef,same,-463792 (8%),11.82
+leela_r,MLC,3,0x7ffff384ffff,8664,3276,9,1,505,505,stride,-64B,same,-64 (54%),6.43
+leela_r,MLC,4,0x7ffff3824def,139,61,5,5,22,15,unknown,addr from load 0x7ffff384fd04,same,+3488 (10%),3.6
+leela_r,MLC,5,0x7ffff384fff8,8664,2351,4,0,505,505,stride,-64B,same,-64 (54%),3.08
+leela_r,MLC,6,0x7ffff71388af,24,10,3,3,5,5,unknown,addr from load 0x7ffff713b7db,unknown,"+89568 (26%), 0 (7%)",2.28
+leela_r,MLC,7,0x7ffff3824d70,139,106,3,3,20,14,unknown,addr from load 0x7ffff384fd04,same,-40 (10%),2.21
+leela_r,MLC,8,0x7ffff713b5c6,6,3,3,3,6,6,unknown,addr from load 0x7ffff713b2b8,same,+832 (13%),2.13
+leela_r,MLC,9,0x7ffff3847d31,6,2,2,2,5,5,unknown,addr from load 0x7ffff3847cef,same,-445200 (10%),1.51
+leela_r,MLC,10,0x7ffff713b2b8,11,2,1,1,5,3,unknown,addr from load 0x7ffff713b264,unknown,"+16 (22%), 0 (34%)",0.71
+mcf_r,DCACHE,1,0x7ffff3da9d64,101539,101539,91918,15788,101539,101539,stride,+72B,same,+72 (100%),11.52
+mcf_r,DCACHE,2,0x7ffff3da9d7a,100566,100248,3095,15054,100566,100566,stride,+72B,same,+72 (99%),11.38
+mcf_r,DCACHE,3,0x7ffff3da9d6f,100566,97832,12482,14918,100566,100566,stride,+72B,same,+72 (99%),11.1
+mcf_r,DCACHE,4,0x7ffff3da9d73,100565,95170,6611,14768,100565,100565,stride,+72B,same,+72 (99%),10.8
+mcf_r,DCACHE,5,0x7ffff3da9d77,100565,88167,23397,5319,6288,6288,indirect,idx load 0x7ffff3da9d6f,same,+1587456 (0%),10.01
+mcf_r,DCACHE,6,0x7ffff3da9d7e,100566,81634,8737,4598,4734,4734,indirect,idx load 0x7ffff3da9d7a,indirect idx load 0x7ffff3da9d7a,"+104 (3%), 0 (14%)",9.27
+mcf_r,DCACHE,7,0x7ffff3da80c3,45364,45364,44343,29193,3615,3615,stride,-216B,same,-216 (100%),5.15
+mcf_r,DCACHE,8,0x7ffff3da80ce,45364,45359,33379,28739,3615,3615,stride,-216B,same,-216 (100%),5.15
+mcf_r,DCACHE,9,0x7ffff3da80dd,42134,40615,38130,20088,3369,3369,stride,-104B,same,-104 (98%),4.61
+mcf_r,DCACHE,10,0x7ffff3da9b53,192538,35617,15,0,799,645,unknown,addr from load 0x7ffff3da9b47,same,+10016 (0%),4.04
+mcf_r,MLC,1,0x7ffff3da9d64,101539,101539,91918,15788,101539,101539,stride,+72B,same,+72 (100%),30.79
+mcf_r,MLC,2,0x7ffff3da80c3,45364,45364,44343,29193,3615,3615,stride,-216B,same,-216 (100%),14.86
+mcf_r,MLC,3,0x7ffff3da80dd,42134,40615,38130,20088,3369,3369,stride,-104B,same,-104 (98%),12.77
+mcf_r,MLC,4,0x7ffff3da80ce,45364,45359,33379,28739,3615,3615,stride,-216B,same,-216 (100%),11.18
+mcf_r,MLC,5,0x7ffff3da9d77,100565,88167,23397,5319,6288,6288,indirect,idx load 0x7ffff3da9d6f,same,+1587456 (0%),7.84
+mcf_r,MLC,6,0x7ffff3da80bd,45364,22685,19557,1108,3615,1808,stride,-32B,same,-32 (100%),6.55
+mcf_r,MLC,7,0x7ffff3da9d6f,100566,97832,12482,14918,100566,100566,stride,+72B,same,+72 (99%),4.18
+mcf_r,MLC,8,0x7ffff3da80ca,45364,33754,11180,20731,3615,3615,stride,-104B,same,-104 (100%),3.75
+mcf_r,MLC,9,0x7ffff3da9d7e,100566,81634,8737,4598,4734,4734,indirect,idx load 0x7ffff3da9d7a,indirect idx load 0x7ffff3da9d7a,"+104 (3%), 0 (14%)",2.93
+mcf_r,MLC,10,0x7ffff3da9d73,100565,95170,6611,14768,100565,100565,stride,+72B,same,+72 (99%),2.21
+omnetpp_r,DCACHE,1,0x7ffff13aa5d3,49541,15320,5310,3076,7211,7211,unknown,addr from load 0x7ffff13aa5d0,same,+7312 (1%),5.44
+omnetpp_r,DCACHE,2,0x7ffff13aa5c2,49850,15203,5399,3070,7121,7121,unknown,addr from load 0x7ffff13aa5bf,same,+7312 (2%),5.39
+omnetpp_r,DCACHE,3,0x7ffff13aa5bf,49850,10656,2616,995,3665,1477,unknown,addr from load 0x7ffff13aa580,same,+32 (7%),3.78
+omnetpp_r,DCACHE,4,0x7ffff13aa5d0,49541,10524,62,995,3665,1477,unknown,addr from load 0x7ffff13aa580,same,+32 (7%),3.73
+omnetpp_r,DCACHE,5,0x7ffff134fd22,5218,5087,1576,4376,5003,5003,unknown,,same,+416 (1%),1.8
+omnetpp_r,DCACHE,6,0x7ffff13aa680,25308,4585,102,1056,5855,5855,unknown,addr from load 0x7ffff13aa5d0,same,+14624 (2%),1.63
+omnetpp_r,DCACHE,7,0x7ffff75131d3,6089,4379,4301,4138,4515,4515,unknown,addr from load 0x7ffff75131c4,same,+7070240 (0%),1.55
+omnetpp_r,DCACHE,8,0x7ffff147fe90,4266,4266,4255,4079,4129,4129,unknown,addr from load 0x7ffff141ff9b,same,+608 (22%),1.51
+omnetpp_r,DCACHE,9,0x7ffff141f843,4266,4235,4129,3137,4129,4129,unknown,,same,+176 (37%),1.5
+omnetpp_r,DCACHE,10,0x7ffff141ff3f,4266,4217,2578,3074,4129,4129,unknown,,same,+176 (37%),1.5
+omnetpp_r,MLC,1,0x7ffff13aa5c2,49850,15203,5399,3070,7121,7121,unknown,addr from load 0x7ffff13aa5bf,same,+7312 (2%),6.03
+omnetpp_r,MLC,2,0x7ffff13aa5d3,49541,15320,5310,3076,7211,7211,unknown,addr from load 0x7ffff13aa5d0,same,+7312 (1%),5.93
+omnetpp_r,MLC,3,0x7ffff75131d3,6089,4379,4301,4138,4515,4515,unknown,addr from load 0x7ffff75131c4,same,+7070240 (0%),4.81
+omnetpp_r,MLC,4,0x7ffff147fe90,4266,4266,4255,4079,4129,4129,unknown,addr from load 0x7ffff141ff9b,same,+608 (22%),4.75
+omnetpp_r,MLC,5,0x7ffff141f843,4266,4235,4129,3137,4129,4129,unknown,,same,+176 (37%),4.61
+omnetpp_r,MLC,6,0x7ffff1491f6e,3858,3840,2646,1764,1850,1850,unknown,addr from load 0x7ffff147c6d5,same,+5200 (35%),2.96
+omnetpp_r,MLC,7,0x7ffff13aa5bf,49850,10656,2616,995,3665,1477,unknown,addr from load 0x7ffff13aa580,same,+32 (7%),2.92
+omnetpp_r,MLC,8,0x7ffff141ff3f,4266,4217,2578,3074,4129,4129,unknown,,same,+176 (37%),2.88
+omnetpp_r,MLC,9,0x7ffff134fd9d,2535,2490,2472,2328,2435,2435,unknown,addr from load 0x7ffff134fdce,same,+5200 (8%),2.76
+omnetpp_r,MLC,10,0x7ffff149326e,7716,3839,2238,1571,1850,1850,constant,,unknown,"+5200 (18%), 0 (50%)",2.5
+perlbench_r,DCACHE,1,0x7ffff3085530,11161,4386,2866,2201,3162,3132,unknown,,same,-72 (4%),12.66
+perlbench_r,DCACHE,2,0x7ffff3029a14,1795,593,127,365,518,518,unknown,addr from load 0x7ffff3029a0d,unknown,"-296 (3%), 0 (21%)",1.71
+perlbench_r,DCACHE,3,0x7ffff2fc5dc0,498,406,0,24,38,38,unknown,addr from load 0x7ffff2fc5dc7,same,+72 (9%),1.17
+perlbench_r,DCACHE,4,0x7ffff2fb1a9c,1116,394,59,259,525,329,unknown,addr from load 0x7ffff303195c,same,-24 (20%),1.14
+perlbench_r,DCACHE,5,0x7ffff2fb1ac6,1094,390,8,257,523,326,unknown,addr from load 0x7ffff303195c,same,-24 (20%),1.12
+perlbench_r,DCACHE,6,0x7ffff2fc5dd0,470,383,37,23,36,36,unknown,addr from load 0x7ffff2fc5dc7,same,+64 (9%),1.11
+perlbench_r,DCACHE,7,0x7ffff2fb1a83,1119,376,202,239,527,331,unknown,addr from load 0x7ffff303195c,same,-24 (20%),1.08
+perlbench_r,DCACHE,8,0x7ffff2fb1aa0,1116,338,15,213,525,326,unknown,addr from load 0x7ffff303195c,same,-24 (20%),0.97
+perlbench_r,DCACHE,9,0x7ffff2fb1aa5,1116,324,158,183,525,187,unknown,addr from load 0x7ffff2fb1a9c,same,-16 (32%),0.94
+perlbench_r,DCACHE,10,0x7ffff2fb1aca,1094,323,11,183,522,184,unknown,addr from load 0x7ffff2fb1ac6,same,-16 (33%),0.93
+perlbench_r,MLC,1,0x7ffff3085530,11161,4386,2866,2201,3162,3132,unknown,,same,-72 (4%),33.14
+perlbench_r,MLC,2,0x7ffff2fb1a83,1119,376,202,239,527,331,unknown,addr from load 0x7ffff303195c,same,-24 (20%),2.34
+perlbench_r,MLC,3,0x7ffff2fb2124,1310,319,195,166,258,245,unknown,addr from load 0x7ffff2fb20f6,same,-5497704 (6%),2.26
+perlbench_r,MLC,4,0x7ffff2fb1aa5,1116,324,158,183,525,187,unknown,addr from load 0x7ffff2fb1a9c,same,-16 (32%),1.82
+perlbench_r,MLC,5,0x7ffff3029a14,1795,593,127,365,518,518,unknown,addr from load 0x7ffff3029a0d,unknown,"-296 (3%), 0 (21%)",1.47
+perlbench_r,MLC,6,0x7ffff30318a9,455,227,120,92,219,219,unknown,addr from load 0x7ffff30318a2,same,+112 (18%),1.39
+perlbench_r,MLC,7,0x7ffff3029c09,300,266,116,215,267,267,unknown,addr from load 0x7ffff3029bfe,same,+192 (21%),1.34
+perlbench_r,MLC,8,0x7ffff2fb20d3,1002,230,111,98,186,186,unknown,addr from load 0x7ffff2fb20c2,same,-1408256 (14%),1.28
+perlbench_r,MLC,9,0x7ffff30318ad,455,163,102,61,219,218,unknown,addr from load 0x7ffff30318a9,same,+112 (14%),1.18
+perlbench_r,MLC,10,0x7ffff2fb20f6,1002,187,91,46,213,126,unknown,addr from load 0x7ffff2fb20f3,same,+9676023704 (5%),1.05
+perlbench_r_2,DCACHE,1,0x7ffff3085530,81160,16824,1,0,872,861,unknown,,same,-72 (14%),18.65
+perlbench_r_2,DCACHE,2,0x7ffff3029a14,7410,2686,0,0,147,147,unknown,addr from load 0x7ffff3029a0d,unknown,"-296 (2%), 0 (39%)",2.98
+perlbench_r_2,DCACHE,3,0x7ffff303138c,20359,2424,0,0,195,189,unknown,addr from load 0x7ffff3031350,same,-56 (17%),2.69
+perlbench_r_2,DCACHE,4,0x7ffff303135e,20409,2301,0,0,197,194,unknown,addr from load 0x7ffff3031350,same,-56 (17%),2.55
+perlbench_r_2,DCACHE,5,0x7ffff3031378,20409,2287,0,0,197,188,unknown,addr from load 0x7ffff3031350,same,-56 (17%),2.53
+perlbench_r_2,DCACHE,6,0x7ffff303137e,5303,950,0,0,86,84,constant,,unknown,"+56 (6%), 0 (54%)",1.05
+perlbench_r_2,DCACHE,7,0x7ffff3029dd0,1755,885,0,0,58,58,unknown,addr from load 0x7ffff3029dc2,same,-72 (19%),0.98
+perlbench_r_2,DCACHE,8,0x7ffff2fb1aca,1316,807,0,0,51,39,unknown,addr from load 0x7ffff2fb1ac6,same,-96 (9%),0.89
+perlbench_r_2,DCACHE,9,0x7ffff2fb1aa5,1316,807,0,0,51,39,unknown,addr from load 0x7ffff2fb1a9c,same,-96 (9%),0.89
+perlbench_r_2,DCACHE,10,0x7ffff2fb20b4,1316,807,0,0,51,39,unknown,addr from load 0x7ffff2fb20b0,same,-96 (9%),0.89
+perlbench_r_2,MLC,1,0x7ffff309292e,1970,769,113,16,241,200,unknown,addr from load 0x7ffff3092921,unknown,"+48 (10%), 0 (7%)",14.6
+perlbench_r_2,MLC,2,0x7ffff302c602,97,97,97,2,97,97,stride,+96B,same,+96 (93%),12.48
+perlbench_r_2,MLC,3,0x7ffff3091792,85,85,85,24,85,85,stride,+128B,same,+128 (91%),10.94
+perlbench_r_2,MLC,4,0x7ffff3009230,81,81,80,41,81,80,unknown,addr from load 0x7ffff300922c,same,+2064 (21%),10.35
+perlbench_r_2,MLC,5,0x7ffff302e9dd,92,91,80,41,92,87,indirect,idx load 0x7ffff302e9c7,same,+432 (0%),10.31
+perlbench_r_2,MLC,6,0x7ffff308590e,125,118,72,5,125,124,stride,-96B,same,-96 (92%),9.27
+perlbench_r_2,MLC,7,0x7ffff30934ea,199,82,50,8,154,153,unknown,addr from load 0x7ffff30934de,unknown,"+96 (22%), 0 (22%)",6.39
+perlbench_r_2,MLC,8,0x7ffff75cc97c,3865,82,37,0,2970,88,stride,+1B,same,+1 (95%),4.71
+perlbench_r_2,MLC,9,0x7ffff30a151c,603,89,31,2,65,65,unknown,addr from load 0x7ffff30a150c,unknown,"+96 (37%), 0 (19%)",3.96
+perlbench_r_2,MLC,10,0x7ffff30858ff,751,32,16,0,128,16,stride,-8B,stride -8B,"-8 (57%), 0 (22%)",2.01
+perlbench_r_3,DCACHE,1,0x7ffff30766ff,15993,12154,6045,10363,6619,6080,constant,,unknown,"+48 (2%), 0 (58%)",21.13
+perlbench_r_3,DCACHE,2,0x7ffff302ce32,6379,3328,664,1896,6272,3707,unknown,addr from load 0x7ffff302cdf4,same,+24 (42%),5.78
+perlbench_r_3,DCACHE,3,0x7ffff3083664,6434,2853,0,1661,6273,3702,unknown,addr from load 0x7ffff302cf1e,same,+24 (42%),4.96
+perlbench_r_3,DCACHE,4,0x7ffff302cdfc,6379,2853,2742,1661,6272,3701,unknown,addr from load 0x7ffff302cdf4,same,+24 (42%),4.96
+perlbench_r_3,DCACHE,5,0x7ffff302ce26,6379,2311,168,1354,6272,3720,unknown,addr from load 0x7ffff302cdf4,same,+24 (42%),4.02
+perlbench_r_3,DCACHE,6,0x7ffff302ce29,6379,1806,1804,1662,6271,1809,stride,+16B,same,+16 (80%),3.14
+perlbench_r_3,DCACHE,7,0x7ffff3085530,63723,1734,167,82,392,387,unknown,,same,-584 (10%),3.01
+perlbench_r_3,DCACHE,8,0x7ffff2f9707a,6912,1073,1064,1065,6577,1077,stride,+8B,same,+8 (86%),1.87
+perlbench_r_3,DCACHE,9,0x7ffff30321fa,6879,1073,6,1065,6572,1075,stride,+8B,same,+8 (87%),1.87
+perlbench_r_3,DCACHE,10,0x7ffff75c5efe,2584,997,46,39,269,269,unknown,addr from load 0x7ffff309f6ed,same,-9344 (0%),1.73
+perlbench_r_3,MLC,1,0x7ffff30766ff,15993,12154,6045,10363,6619,6080,constant,,unknown,"+48 (2%), 0 (58%)",33.7
+perlbench_r_3,MLC,2,0x7ffff302cdfc,6379,2853,2742,1661,6272,3701,unknown,addr from load 0x7ffff302cdf4,same,+24 (42%),15.29
+perlbench_r_3,MLC,3,0x7ffff302ce29,6379,1806,1804,1662,6271,1809,stride,+16B,same,+16 (80%),10.06
+perlbench_r_3,MLC,4,0x7ffff2f9707a,6912,1073,1064,1065,6577,1077,stride,+8B,same,+8 (86%),5.93
+perlbench_r_3,MLC,5,0x7ffff302ce32,6379,3328,664,1896,6272,3707,unknown,addr from load 0x7ffff302cdf4,same,+24 (42%),3.7
+perlbench_r_3,MLC,6,0x7ffff2fb719a,518,504,427,331,507,507,indirect,idx load 0x7ffff308a3ab,same,+9683006704 (0%),2.38
+perlbench_r_3,MLC,7,0x7ffff2fb2124,9364,576,354,287,531,477,constant,,unknown,"-238528 (0%), 0 (51%)",1.97
+perlbench_r_3,MLC,8,0x7ffff2f9706c,6913,306,293,275,309,303,constant,,unknown,"+30016696 (0%), 0 (87%)",1.64
+perlbench_r_3,MLC,9,0x7ffff3031140,6942,304,293,266,309,309,constant,,unknown,"+27611768 (0%), 0 (86%)",1.63
+perlbench_r_3,MLC,10,0x7ffff2fb210a,7340,425,292,255,428,428,constant,,unknown,"+496 (0%), 0 (86%)",1.63
+x264_r,DCACHE,1,0x7ffff38f201d,122518,3252,289,2069,50269,1251,stride,+1B,same,+1 (89%),15.59
+x264_r,DCACHE,2,0x7ffff38f2018,122518,2354,231,1365,48244,1236,stride,+1B,same,+1 (89%),11.28
+x264_r,DCACHE,3,0x7ffff38fb070,5186,437,370,344,4559,644,stride,+704B,same,+704 (82%),2.09
+x264_r,DCACHE,4,0x7ffff38ef924,5063,374,78,231,4880,117,stride,+1B,same,+1 (88%),1.79
+x264_r,DCACHE,5,0x7ffff38ef6e9,8275,337,0,0,8275,134,stride,+1B,same,+1 (100%),1.62
+x264_r,DCACHE,6,0x7ffff38efd28,3733,312,283,276,3021,395,stride,+704B,same,+704 (54%),1.49
+x264_r,DCACHE,7,0x7ffff38ef91a,5063,310,14,157,4880,118,stride,+1B,same,+1 (88%),1.49
+x264_r,DCACHE,8,0x7ffff38f22c8,5100,305,53,305,4896,192,stride,+1B,same,+1 (94%),1.46
+x264_r,DCACHE,9,0x7ffff38faec0,5186,244,189,214,4549,594,stride,+704B,same,+704 (82%),1.17
+x264_r,DCACHE,10,0x7ffff38faed9,5186,242,14,213,4549,593,stride,+704B,same,+704 (82%),1.16
+x264_r,MLC,1,0x7ffff38fb070,5186,437,370,344,4559,644,stride,+704B,same,+704 (82%),15.63
+x264_r,MLC,2,0x7ffff38f201d,122518,3252,289,2069,50269,1251,stride,+1B,same,+1 (89%),12.22
+x264_r,MLC,3,0x7ffff38efd28,3733,312,283,276,3021,395,stride,+704B,same,+704 (54%),11.98
+x264_r,MLC,4,0x7ffff38f2018,122518,2354,231,1365,48244,1236,stride,+1B,same,+1 (89%),9.78
+x264_r,MLC,5,0x7ffff38faec0,5186,244,189,214,4549,594,stride,+704B,same,+704 (82%),7.98
+x264_r,MLC,6,0x7ffff38efcf8,1437,202,178,178,725,188,unknown,,same,+1344 (47%),7.53
+x264_r,MLC,7,0x7ffff38ff2d0,1253,168,96,94,1044,447,stride,+1344B,same,+1344 (91%),4.07
+x264_r,MLC,8,0x7ffff38ef924,5063,374,78,231,4880,117,stride,+1B,same,+1 (88%),3.29
+x264_r,MLC,9,0x7ffff73f2982,534,72,59,59,534,254,stride,+1344B,same,+1344 (94%),2.49
+x264_r,MLC,10,0x7ffff38f22c8,5100,305,53,305,4896,192,stride,+1B,same,+1 (94%),2.25
+x264_r_2,DCACHE,1,0x7ffff38f201d,125286,4687,214,2169,33777,800,stride,+1B,same,+1 (92%),14.95
+x264_r_2,DCACHE,2,0x7ffff38f2018,125286,2986,124,1081,30424,748,stride,+1B,same,+1 (92%),9.52
+x264_r_2,DCACHE,3,0x7ffff38ef91a,29067,1782,48,406,4891,184,stride,+1B,same,+1 (84%),5.68
+x264_r_2,DCACHE,4,0x7ffff38ef924,29067,1760,73,461,4891,192,stride,+1B,same,+1 (84%),5.61
+x264_r_2,DCACHE,5,0x7ffff38ef90c,29067,480,3,161,4891,191,stride,+1B,same,+1 (84%),1.53
+x264_r_2,DCACHE,6,0x7ffff38f6858,4340,479,38,32,2029,543,stride,+1344B,same,+1344 (64%),1.53
+x264_r_2,DCACHE,7,0x7ffff38f6871,4340,479,6,36,2029,540,stride,+1344B,same,+1344 (64%),1.53
+x264_r_2,DCACHE,8,0x7ffff38f68a7,4340,477,15,57,2029,534,stride,+1344B,same,+1344 (64%),1.52
+x264_r_2,DCACHE,9,0x7ffff38f688c,4340,475,8,43,2029,534,stride,+1344B,same,+1344 (64%),1.52
+x264_r_2,DCACHE,10,0x7ffff38f68c2,4340,469,0,57,2029,534,stride,+1344B,same,+1344 (64%),1.5
+x264_r_2,MLC,1,0x7ffff38f201d,125286,4687,214,2169,33777,800,stride,+1B,same,+1 (92%),17.69
+x264_r_2,MLC,2,0x7ffff38f2018,125286,2986,124,1081,30424,748,stride,+1B,same,+1 (92%),10.27
+x264_r_2,MLC,3,0x7ffff38ff2d0,2708,248,100,88,2541,649,stride,+1344B,same,+1344 (88%),8.25
+x264_r_2,MLC,4,0x7ffff38ff27d,1970,100,79,78,1941,378,stride,+1344B,same,+1344 (94%),6.56
+x264_r_2,MLC,5,0x7ffff38ef924,29067,1760,73,461,4891,192,stride,+1B,same,+1 (84%),6.04
+x264_r_2,MLC,6,0x7ffff38efcf8,673,174,68,68,308,85,unknown,,same,+32 (49%),5.61
+x264_r_2,MLC,7,0x7ffff38ff623,2708,159,65,103,2452,583,stride,+1344B,same,+1344 (88%),5.34
+x264_r_2,MLC,8,0x7ffff38ef91a,29067,1782,48,406,4891,184,stride,+1B,same,+1 (84%),3.95
+x264_r_2,MLC,9,0x7ffff38ff610,2708,128,39,38,2452,597,stride,+1344B,same,+1344 (88%),3.19
+x264_r_2,MLC,10,0x7ffff38f6858,4340,479,38,32,2029,543,stride,+1344B,same,+1344 (64%),3.17
+x264_r_3,DCACHE,1,0x7ffff38f201d,133786,4072,247,2610,32186,977,stride,+1B,same,+1 (91%),15.25
+x264_r_3,DCACHE,2,0x7ffff38f2018,133786,3790,229,2269,30944,975,stride,+1B,same,+1 (91%),14.19
+x264_r_3,DCACHE,3,0x7ffff38ef924,23516,1141,74,569,4443,157,stride,+1B,same,+1 (83%),4.27
+x264_r_3,DCACHE,4,0x7ffff38ef91a,23516,1132,48,503,4443,153,stride,+1B,same,+1 (83%),4.24
+x264_r_3,DCACHE,5,0x7ffff38f688c,3958,506,22,192,1686,598,stride,+1344B,same,+1344 (59%),1.89
+x264_r_3,DCACHE,6,0x7ffff38f68a7,3958,505,7,199,1686,595,stride,+1344B,same,+1344 (59%),1.89
+x264_r_3,DCACHE,7,0x7ffff38f68c2,3958,504,14,207,1686,599,stride,+1344B,same,+1344 (59%),1.89
+x264_r_3,DCACHE,8,0x7ffff38f6871,3958,500,37,186,1686,611,stride,+1344B,same,+1344 (59%),1.87
+x264_r_3,DCACHE,9,0x7ffff38f68dd,3958,481,8,214,1686,602,stride,+1344B,same,+1344 (59%),1.8
+x264_r_3,DCACHE,10,0x7ffff38f6858,3958,478,148,151,1686,618,stride,+1344B,same,+1344 (59%),1.79
+x264_r_3,MLC,1,0x7ffff38f201d,133786,4072,247,2610,32186,977,stride,+1B,same,+1 (91%),15.15
+x264_r_3,MLC,2,0x7ffff38f2018,133786,3790,229,2269,30944,975,stride,+1B,same,+1 (91%),14.06
+x264_r_3,MLC,3,0x7ffff38f6858,3958,478,148,151,1686,618,stride,+1344B,same,+1344 (59%),9.11
+x264_r_3,MLC,4,0x7ffff38ff27d,1045,118,109,109,1045,224,stride,+1344B,same,+1344 (94%),6.69
+x264_r_3,MLC,5,0x7ffff38ef924,23516,1141,74,569,4443,157,stride,+1B,same,+1 (83%),4.52
+x264_r_3,MLC,6,0x7ffff38efcf8,573,167,72,72,294,83,unknown,,same,+32 (48%),4.41
+x264_r_3,MLC,7,0x7ffff38efd28,743,143,55,55,498,77,unknown,,same,+672 (31%),3.4
+x264_r_3,MLC,8,0x7ffff38ff2d0,2140,88,53,54,1978,612,stride,+1344B,same,+1344 (89%),3.24
+x264_r_3,MLC,9,0x7ffff38ff623,2140,131,51,96,1968,623,stride,+1344B,same,+1344 (89%),3.13
+x264_r_3,MLC,10,0x7ffff38ef91a,23516,1132,48,503,4443,153,stride,+1B,same,+1 (83%),2.96
+xalancbmk_r,DCACHE,1,0x7fffee8e7d64,146563,127825,3674,85405,119380,16501,stride,+2B,same,+2 (89%),13.45
+xalancbmk_r,DCACHE,2,0x7fffee6cc2c0,364301,63973,443,0,363783,11529,stride,+2B,same,+2 (100%),6.73
+xalancbmk_r,DCACHE,3,0x7fffee7ea580,98353,60695,0,41475,80495,13672,stride,+2B,same,+2 (83%),6.39
+xalancbmk_r,DCACHE,4,0x7fffee9b1f21,66910,58871,143,0,1106,1077,unknown,addr from load 0x7fffee9b1f0d,same,+80 (10%),6.19
+xalancbmk_r,DCACHE,5,0x7fffee9b1f11,66948,55588,750,0,1106,1060,unknown,addr from load 0x7fffee9b1f0d,same,+80 (10%),5.85
+xalancbmk_r,DCACHE,6,0x7fffee9b1f16,66948,55484,0,0,1106,1060,unknown,addr from load 0x7fffee9b1f0d,same,+80 (10%),5.84
+xalancbmk_r,DCACHE,7,0x7fffee9b1f0d,66948,51305,755,1,1106,1032,unknown,addr from load 0x7fffee9b1f00,same,-80 (5%),5.4
+xalancbmk_r,DCACHE,8,0x7fffee9b1f00,66775,49987,391,0,1106,1023,unknown,ptr-chase,same,-80 (5%),5.26
+xalancbmk_r,DCACHE,9,0x7fffee9d54ab,96930,49846,0,0,410,205,stride,+32B,same,+32 (100%),5.24
+xalancbmk_r,DCACHE,10,0x7fffee9d5480,96930,49830,0,0,410,205,stride,+32B,same,+32 (100%),5.24
+xalancbmk_r,MLC,1,0x7fffee8e7f12,16548,16544,16460,13085,13572,13572,unknown,addr from load 0x7fffee8e7f0a,same,+480 (43%),13.88
+xalancbmk_r,MLC,2,0x7fffee8e7f7e,16548,16405,15273,12062,13572,13572,unknown,addr from load 0x7fffee8e7f7a,same,+480 (43%),12.88
+xalancbmk_r,MLC,3,0x7fffee8e7f0a,16548,14958,14752,11536,13572,13572,indirect,idx load 0x7fffee8e7f06,same,+480 (24%),12.44
+xalancbmk_r,MLC,4,0x7fffee8e7cb9,16548,14901,14682,10052,13572,13571,unknown,addr from load 0x7fffee8e7f7e,same,+480 (31%),12.39
+xalancbmk_r,MLC,5,0x7fffee8e7f71,16548,14291,12230,9996,13572,13572,unknown,addr from load 0x7fffee8e7f68,same,+480 (24%),10.32
+xalancbmk_r,MLC,6,0x7fffee8e7f8b,16548,16548,11155,13173,13572,13572,unknown,addr from load 0x7fffee8e7f82,same,+480 (43%),9.41
+xalancbmk_r,MLC,7,0x7fffee8e7f94,16548,16546,9431,13212,13572,13572,unknown,addr from load 0x7fffee8e7f82,same,+480 (43%),7.96
+xalancbmk_r,MLC,8,0x7fffee8e7f98,16548,8214,5303,5574,13572,13572,unknown,addr from load 0x7fffee8e7f94,same,+480 (43%),4.47
+xalancbmk_r,MLC,9,0x7fffee8e7f7a,16548,13303,4493,9494,13572,13572,unknown,addr from load 0x7fffee8e7f68,same,+480 (24%),3.79
+xalancbmk_r,MLC,10,0x7fffee8e7f68,16548,15523,3710,11813,13572,13571,indirect,idx load 0x7fffee8e7f06,same,+480 (24%),3.13
+xz_r,DCACHE,1,0x7ffff3c62b79,90365,38042,516,15510,48299,10600,stride,+1B,same,+1 (77%),28.28
+xz_r,DCACHE,2,0x7ffff3c62acd,45946,27226,19460,14522,27371,18128,unknown,addr from load 0x7ffff3c63be8,same,-63 (1%),20.24
+xz_r,DCACHE,3,0x7ffff3c62b31,30543,18934,13283,11946,18267,13473,unknown,addr from load 0x7ffff3c62aa0,same,-480 (1%),14.08
+xz_r,DCACHE,4,0x7ffff3c62afa,15403,11504,10543,9690,14138,10840,unknown,addr from load 0x7ffff3c62aa0,same,+8 (4%),8.55
+xz_r,DCACHE,5,0x7ffff3c63c72,4299,4207,2836,2314,3006,2667,unknown,addr from load 0x7ffff3c63c67,same,+8857104 (1%),3.13
+xz_r,DCACHE,6,0x7ffff3c63c5a,4299,4113,1096,222,2198,796,unknown,addr from load 0x7ffff3c63c29,same,-95088 (2%),3.06
+xz_r,DCACHE,7,0x7ffff7632963,35199,3400,163,152,26459,416,stride,+1B,same,+1 (100%),2.53
+xz_r,DCACHE,8,0x7ffff3c67178,15931,2344,11,2,248,54,unknown,addr from load 0x7ffff3c670df,same,+2 (7%),1.74
+xz_r,DCACHE,9,0x7ffff3c63d10,14602,2310,15,17,5234,481,stride,+1B,same,+1 (71%),1.72
+xz_r,DCACHE,10,0x7ffff3c6806a,16545,2304,68,0,2361,112,constant,,unknown,"+3 (0%), 0 (52%)",1.71
+xz_r,MLC,1,0x7ffff3c62acd,45946,27226,19460,14522,27371,18128,unknown,addr from load 0x7ffff3c63be8,same,-63 (1%),38.93
+xz_r,MLC,2,0x7ffff3c62b31,30543,18934,13283,11946,18267,13473,unknown,addr from load 0x7ffff3c62aa0,same,-480 (1%),26.57
+xz_r,MLC,3,0x7ffff3c62afa,15403,11504,10543,9690,14138,10840,unknown,addr from load 0x7ffff3c62aa0,same,+8 (4%),21.09
+xz_r,MLC,4,0x7ffff3c63c72,4299,4207,2836,2314,3006,2667,unknown,addr from load 0x7ffff3c63c67,same,+8857104 (1%),5.67
+xz_r,MLC,5,0x7ffff3c63c5a,4299,4113,1096,222,2198,796,unknown,addr from load 0x7ffff3c63c29,same,-95088 (2%),2.19
+xz_r,MLC,6,0x7ffff3c68984,2336,1598,619,28,2089,1471,stride,-44B,same,-44 (94%),1.24
+xz_r,MLC,7,0x7ffff3c62b79,90365,38042,516,15510,48299,10600,stride,+1B,same,+1 (77%),1.03
+xz_r,MLC,8,0x7ffff3c689ba,2336,2143,322,34,2090,1474,stride,-44B,same,-44 (94%),0.64
+xz_r,MLC,9,0x7ffff7632963,35199,3400,163,152,26459,416,stride,+1B,same,+1 (100%),0.33
+xz_r,MLC,10,0x7ffff3c63f14,2099,1384,118,10,2099,417,unknown,addr from load 0x7ffff3c63be8,same,+1 (4%),0.24
+xz_r_2,DCACHE,1,0x7ffff3c62b31,46329,13628,1091,702,16493,3460,unknown,addr from load 0x7ffff3c62aa0,same,-3232 (1%),25.93
+xz_r_2,DCACHE,2,0x7ffff3c62acd,50419,9367,770,593,4679,1676,unknown,addr from load 0x7ffff3c63be8,same,-404 (1%),17.82
+xz_r_2,DCACHE,3,0x7ffff3c62d1a,356827,5152,93,731,9269,1052,stride,+1B,same,+1 (97%),9.8
+xz_r_2,DCACHE,4,0x7ffff3c62b79,133396,4112,28,786,8757,745,stride,+1B,same,+1 (92%),7.82
+xz_r_2,DCACHE,5,0x7ffff3c62cd6,12146,2655,971,507,4838,1594,unknown,addr from load 0x7ffff3c6400f,same,-44 (5%),5.05
+xz_r_2,DCACHE,6,0x7ffff3c681cf,50729,2406,3,0,621,43,stride,-4B,same,-4 (98%),4.58
+xz_r_2,DCACHE,7,0x7ffff3c62d50,8205,1959,1125,799,4233,1628,unknown,ptr-chase,same,-8 (17%),3.73
+xz_r_2,DCACHE,8,0x7ffff3c62cf4,4415,1784,1053,739,3871,1533,unknown,addr from load 0x7ffff3c63fd0,same,+8 (6%),3.39
+xz_r_2,DCACHE,9,0x7ffff3c62afa,4086,1279,676,575,3649,1088,unknown,addr from load 0x7ffff3c62aa0,same,+8 (9%),2.43
+xz_r_2,DCACHE,10,0x7ffff3c63c72,1345,1165,331,275,570,561,unknown,addr from load 0x7ffff3c63c67,same,-3906876 (1%),2.22
+xz_r_2,MLC,1,0x7ffff3c62d50,8205,1959,1125,799,4233,1628,unknown,ptr-chase,same,-8 (17%),16.21
+xz_r_2,MLC,2,0x7ffff3c62b31,46329,13628,1091,702,16493,3460,unknown,addr from load 0x7ffff3c62aa0,same,-3232 (1%),15.72
+xz_r_2,MLC,3,0x7ffff3c62cf4,4415,1784,1053,739,3871,1533,unknown,addr from load 0x7ffff3c63fd0,same,+8 (6%),15.18
+xz_r_2,MLC,4,0x7ffff3c62cd6,12146,2655,971,507,4838,1594,unknown,addr from load 0x7ffff3c6400f,same,-44 (5%),14.0
+xz_r_2,MLC,5,0x7ffff3c62acd,50419,9367,770,593,4679,1676,unknown,addr from load 0x7ffff3c63be8,same,-404 (1%),11.09
+xz_r_2,MLC,6,0x7ffff3c62afa,4086,1279,676,575,3649,1088,unknown,addr from load 0x7ffff3c62aa0,same,+8 (9%),9.74
+xz_r_2,MLC,7,0x7ffff3c63fa9,1162,883,373,253,528,510,unknown,addr from load 0x7ffff3c63f90,same,-4236348 (1%),5.37
+xz_r_2,MLC,8,0x7ffff3c63c72,1345,1165,331,275,570,561,unknown,addr from load 0x7ffff3c63c67,same,-3906876 (1%),4.77
+xz_r_2,MLC,9,0x7ffff3c63c5a,1345,1094,163,97,488,425,unknown,addr from load 0x7ffff3c63c29,same,-93116 (1%),2.35
+xz_r_2,MLC,10,0x7ffff3c62d1a,356827,5152,93,731,9269,1052,stride,+1B,same,+1 (97%),1.34
+xz_r_3,DCACHE,1,0x7ffff3c62b79,123568,13240,153,4306,24109,3287,stride,+1B,same,+1 (83%),21.85
+xz_r_3,DCACHE,2,0x7ffff3c62acd,48290,10935,4838,3202,13315,6173,unknown,addr from load 0x7ffff3c63be8,same,-36 (5%),18.04
+xz_r_3,DCACHE,3,0x7ffff3c62b31,31003,9719,4026,2984,12041,5260,unknown,addr from load 0x7ffff3c62aa0,same,-8 (9%),16.04
+xz_r_3,DCACHE,4,0x7ffff3c62afa,17280,6569,3300,2550,11436,4703,unknown,addr from load 0x7ffff3c62aa0,same,+8 (4%),10.84
+xz_r_3,DCACHE,5,0x7ffff3c63c72,3698,2713,1048,757,1374,1282,unknown,addr from load 0x7ffff3c63c67,unknown,"+6366888 (1%), 0 (10%)",4.48
+xz_r_3,DCACHE,6,0x7ffff3c63c5a,3698,2475,492,221,1039,758,indirect,idx load 0x7ffff3c63c29,indirect idx load 0x7ffff3c63c29,"-205144 (1%), 0 (11%)",4.08
+xz_r_3,DCACHE,7,0x7ffff7632963,8788,1382,69,17,8788,138,stride,+1B,same,+1 (100%),2.28
+xz_r_3,DCACHE,8,0x7ffff3c67178,38282,1132,3,0,516,71,unknown,addr from load 0x7ffff3c670df,same,+2 (5%),1.87
+xz_r_3,DCACHE,9,0x7ffff3c62d1a,57090,1117,16,237,3975,323,stride,+1B,stride +1B,"+1 (88%), 0 (7%)",1.84
+xz_r_3,DCACHE,10,0x7ffff3c62cf4,7960,920,196,123,2054,554,unknown,ptr-chase,same,-8 (43%),1.52
+xz_r_3,MLC,1,0x7ffff3c62acd,48290,10935,4838,3202,13315,6173,unknown,addr from load 0x7ffff3c63be8,same,-36 (5%),31.54
+xz_r_3,MLC,2,0x7ffff3c62b31,31003,9719,4026,2984,12041,5260,unknown,addr from load 0x7ffff3c62aa0,same,-8 (9%),26.25
+xz_r_3,MLC,3,0x7ffff3c62afa,17280,6569,3300,2550,11436,4703,unknown,addr from load 0x7ffff3c62aa0,same,+8 (4%),21.52
+xz_r_3,MLC,4,0x7ffff3c63c72,3698,2713,1048,757,1374,1282,unknown,addr from load 0x7ffff3c63c67,unknown,"+6366888 (1%), 0 (10%)",6.84
+xz_r_3,MLC,5,0x7ffff3c63c5a,3698,2475,492,221,1039,758,indirect,idx load 0x7ffff3c63c29,indirect idx load 0x7ffff3c63c29,"-205144 (1%), 0 (11%)",3.21
+xz_r_3,MLC,6,0x7ffff3c62d50,2707,574,271,127,1918,623,unknown,ptr-chase,same,-8 (12%),1.77
+xz_r_3,MLC,7,0x7ffff3c62cd6,10980,773,233,100,1974,580,unknown,addr from load 0x7ffff3c6400f,unknown,"+3 (2%), 0 (33%)",1.52
+xz_r_3,MLC,8,0x7ffff3c62cf4,7960,920,196,123,2054,554,unknown,ptr-chase,same,-8 (43%),1.28
+xz_r_3,MLC,9,0x7ffff3c62b79,123568,13240,153,4306,24109,3287,stride,+1B,same,+1 (83%),1.0
+xz_r_3,MLC,10,0x7ffff3c63fa9,782,428,112,47,343,337,unknown,addr from load 0x7ffff3c63f90,unknown,"+6366888 (1%), 0 (28%)",0.73

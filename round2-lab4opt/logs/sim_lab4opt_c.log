@@ -1,0 +1,1004 @@
+=== lab4opt_c_b01 start 2026-11-29 21:12:31  avail_mem=13223MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+4f4fb700ef54: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+e2f2b0ef4361: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+d11e6343d560: Pulling fs layer
+e573979f5081: Pulling fs layer
+add79a878751: Pulling fs layer
+c0664774dd62: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+2dafbf745644: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+251a8f247d54: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+4f4fb700ef54: Download complete
+c0664774dd62: Download complete
+cfdc9cc3e445: Download complete
+d11e6343d560: Download complete
+15e87d3cd5be: Download complete
+f84b1b5a438a: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+484610ae9eb6: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+e2f2b0ef4361: Download complete
+204a920ac8fa: Download complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+99b2afb02abe: Download complete
+eea0c2ef9e28: Download complete
+eea0c2ef9e28: Pull complete
+4f4fb700ef54: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+d315aab8b18f: Download complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+c0664774dd62: Pull complete
+cfdc9cc3e445: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.030498266220092773 seconds
+INFO: Postprocess took: 0.03132009506225586 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b01 end 2026-11-29 21:18:44 rc=0
+=== lab4opt_c_b02 start 2026-11-29 21:18:44  avail_mem=13140MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+eea0c2ef9e28: Pulling fs layer
+add79a878751: Pulling fs layer
+e2f2b0ef4361: Pulling fs layer
+e573979f5081: Pulling fs layer
+c0664774dd62: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+d11e6343d560: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+251a8f247d54: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+2dafbf745644: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+d11e6343d560: Download complete
+15e87d3cd5be: Download complete
+add79a878751: Download complete
+cfdc9cc3e445: Download complete
+c0664774dd62: Download complete
+f84b1b5a438a: Download complete
+4f4fb700ef54: Download complete
+2dafbf745644: Download complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+204a920ac8fa: Download complete
+eea0c2ef9e28: Download complete
+eea0c2ef9e28: Pull complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+d315aab8b18f: Download complete
+99b2afb02abe: Download complete
+4f4fb700ef54: Pull complete
+99b2afb02abe: Pull complete
+add79a878751: Pull complete
+204a920ac8fa: Pull complete
+d11e6343d560: Pull complete
+cfdc9cc3e445: Pull complete
+c0664774dd62: Pull complete
+a77e83efa5ca: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.029148101806640625 seconds
+INFO: Postprocess took: 0.02982640266418457 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b02 end 2026-11-29 21:24:52 rc=0
+=== lab4opt_c_b03 start 2026-11-29 21:24:52  avail_mem=13192MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+c0664774dd62: Pulling fs layer
+add79a878751: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+251a8f247d54: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+2dafbf745644: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+e573979f5081: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+d11e6343d560: Pulling fs layer
+4f4fb700ef54: Download complete
+c0664774dd62: Download complete
+f84b1b5a438a: Download complete
+d11e6343d560: Download complete
+add79a878751: Download complete
+15e87d3cd5be: Download complete
+cfdc9cc3e445: Download complete
+2dafbf745644: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+204a920ac8fa: Download complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+251a8f247d54: Download complete
+16a5c3a77dd2: Download complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+99b2afb02abe: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+4f4fb700ef54: Pull complete
+c0664774dd62: Pull complete
+d11e6343d560: Pull complete
+cfdc9cc3e445: Pull complete
+a77e83efa5ca: Pull complete
+f84b1b5a438a: Pull complete
+15e87d3cd5be: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+484610ae9eb6: Pull complete
+16a5c3a77dd2: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.02934432029724121 seconds
+INFO: Postprocess took: 0.030122041702270508 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b03 end 2026-11-29 21:31:03 rc=0
+=== lab4opt_c_b04 start 2026-11-29 21:31:03  avail_mem=13184MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+eea0c2ef9e28: Pulling fs layer
+2dafbf745644: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+e573979f5081: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+add79a878751: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+d11e6343d560: Pulling fs layer
+c0664774dd62: Pulling fs layer
+e2f2b0ef4361: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+251a8f247d54: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+4f4fb700ef54: Download complete
+cfdc9cc3e445: Download complete
+add79a878751: Download complete
+15e87d3cd5be: Download complete
+d11e6343d560: Download complete
+c0664774dd62: Download complete
+f84b1b5a438a: Download complete
+2dafbf745644: Download complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+204a920ac8fa: Download complete
+251a8f247d54: Download complete
+16a5c3a77dd2: Download complete
+99b2afb02abe: Download complete
+a77e83efa5ca: Download complete
+dc5ce22ae2d3: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+99b2afb02abe: Pull complete
+add79a878751: Pull complete
+204a920ac8fa: Pull complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+cfdc9cc3e445: Pull complete
+c0664774dd62: Pull complete
+4f4fb700ef54: Pull complete
+d315aab8b18f: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+2dafbf745644: Pull complete
+484610ae9eb6: Pull complete
+16a5c3a77dd2: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.0318753719329834 seconds
+INFO: Postprocess took: 0.03255200386047363 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b04 end 2026-11-29 21:37:13 rc=0
+=== lab4opt_c_b05 start 2026-11-29 21:37:13  avail_mem=13150MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+cfdc9cc3e445: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+2dafbf745644: Pulling fs layer
+c0664774dd62: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+add79a878751: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+251a8f247d54: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+e573979f5081: Pulling fs layer
+d11e6343d560: Pulling fs layer
+e2f2b0ef4361: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+4f4fb700ef54: Download complete
+c0664774dd62: Download complete
+2dafbf745644: Download complete
+d11e6343d560: Download complete
+cfdc9cc3e445: Download complete
+15e87d3cd5be: Download complete
+f84b1b5a438a: Download complete
+add79a878751: Download complete
+e573979f5081: Download complete
+484610ae9eb6: Download complete
+e573979f5081: Pull complete
+e2f2b0ef4361: Download complete
+204a920ac8fa: Download complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+99b2afb02abe: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Download complete
+eea0c2ef9e28: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+4f4fb700ef54: Pull complete
+c0664774dd62: Pull complete
+d11e6343d560: Pull complete
+cfdc9cc3e445: Pull complete
+a77e83efa5ca: Pull complete
+2dafbf745644: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+d315aab8b18f: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+e2f2b0ef4361: Pull complete
+dc5ce22ae2d3: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.030989885330200195 seconds
+INFO: Postprocess took: 0.03169965744018555 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b05 end 2026-11-29 21:43:17 rc=0
+=== lab4opt_c_b06 start 2026-11-29 21:43:17  avail_mem=13188MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+251a8f247d54: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+c0664774dd62: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+d11e6343d560: Pulling fs layer
+add79a878751: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+2dafbf745644: Pulling fs layer
+e573979f5081: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+4f4fb700ef54: Download complete
+c0664774dd62: Download complete
+f84b1b5a438a: Download complete
+cfdc9cc3e445: Download complete
+15e87d3cd5be: Download complete
+d11e6343d560: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+204a920ac8fa: Download complete
+dc5ce22ae2d3: Download complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+a77e83efa5ca: Download complete
+99b2afb02abe: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+4f4fb700ef54: Pull complete
+c0664774dd62: Pull complete
+cfdc9cc3e445: Pull complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+f84b1b5a438a: Pull complete
+15e87d3cd5be: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+484610ae9eb6: Pull complete
+16a5c3a77dd2: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.03046560287475586 seconds
+INFO: Postprocess took: 0.031169652938842773 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b06 end 2026-11-29 21:49:25 rc=0
+=== lab4opt_c_b07 start 2026-11-29 21:49:25  avail_mem=13204MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+e573979f5081: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+c0664774dd62: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+d11e6343d560: Pulling fs layer
+add79a878751: Pulling fs layer
+251a8f247d54: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+2dafbf745644: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+4f4fb700ef54: Download complete
+c0664774dd62: Download complete
+cfdc9cc3e445: Download complete
+15e87d3cd5be: Download complete
+d11e6343d560: Download complete
+f84b1b5a438a: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+204a920ac8fa: Download complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+eea0c2ef9e28: Download complete
+99b2afb02abe: Download complete
+eea0c2ef9e28: Pull complete
+4f4fb700ef54: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+c0664774dd62: Pull complete
+cfdc9cc3e445: Pull complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+d315aab8b18f: Download complete
+15e87d3cd5be: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+f84b1b5a438a: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.03117060661315918 seconds
+INFO: Postprocess took: 0.031958580017089844 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b07 end 2026-11-29 21:55:28 rc=0
+=== lab4opt_c_b08 start 2026-11-29 21:55:28  avail_mem=13131MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+e573979f5081: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+c0664774dd62: Pulling fs layer
+add79a878751: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+2dafbf745644: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+d11e6343d560: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+251a8f247d54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+4f4fb700ef54: Download complete
+15e87d3cd5be: Download complete
+d11e6343d560: Download complete
+cfdc9cc3e445: Download complete
+f84b1b5a438a: Download complete
+2dafbf745644: Download complete
+c0664774dd62: Download complete
+add79a878751: Download complete
+e573979f5081: Download complete
+484610ae9eb6: Download complete
+e573979f5081: Pull complete
+e2f2b0ef4361: Download complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+204a920ac8fa: Download complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+eea0c2ef9e28: Download complete
+99b2afb02abe: Download complete
+eea0c2ef9e28: Pull complete
+d315aab8b18f: Download complete
+4f4fb700ef54: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+d11e6343d560: Pull complete
+cfdc9cc3e445: Pull complete
+c0664774dd62: Pull complete
+a77e83efa5ca: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+e2f2b0ef4361: Pull complete
+dc5ce22ae2d3: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.03404951095581055 seconds
+INFO: Postprocess took: 0.0347895622253418 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, xz_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, perlbench_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b08 end 2026-11-29 22:00:56 rc=0
+=== lab4opt_c_b09 start 2026-11-29 22:00:56  avail_mem=13154MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+add79a878751: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+251a8f247d54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+d11e6343d560: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+2dafbf745644: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+e2f2b0ef4361: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+c0664774dd62: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+e573979f5081: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+4f4fb700ef54: Download complete
+c0664774dd62: Download complete
+15e87d3cd5be: Download complete
+d11e6343d560: Download complete
+cfdc9cc3e445: Download complete
+f84b1b5a438a: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+484610ae9eb6: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+e2f2b0ef4361: Download complete
+16a5c3a77dd2: Download complete
+204a920ac8fa: Download complete
+251a8f247d54: Download complete
+dc5ce22ae2d3: Download complete
+99b2afb02abe: Download complete
+a77e83efa5ca: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+4f4fb700ef54: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+c0664774dd62: Pull complete
+d11e6343d560: Pull complete
+cfdc9cc3e445: Pull complete
+a77e83efa5ca: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+484610ae9eb6: Pull complete
+16a5c3a77dd2: Pull complete
+251a8f247d54: Pull complete
+e2f2b0ef4361: Pull complete
+dc5ce22ae2d3: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.0348515510559082 seconds
+INFO: Postprocess took: 0.035714149475097656 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, xz_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, perlbench_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b09 end 2026-11-29 22:06:34 rc=0
+=== lab4opt_c_b10 start 2026-11-29 22:06:34  avail_mem=13108MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+c0664774dd62: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+add79a878751: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+d11e6343d560: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+e573979f5081: Pulling fs layer
+2dafbf745644: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+251a8f247d54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+e2f2b0ef4361: Pulling fs layer
+add79a878751: Download complete
+c0664774dd62: Download complete
+4f4fb700ef54: Download complete
+15e87d3cd5be: Download complete
+f84b1b5a438a: Download complete
+d11e6343d560: Download complete
+2dafbf745644: Download complete
+cfdc9cc3e445: Download complete
+e2f2b0ef4361: Download complete
+484610ae9eb6: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+204a920ac8fa: Download complete
+dc5ce22ae2d3: Download complete
+a77e83efa5ca: Download complete
+99b2afb02abe: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+99b2afb02abe: Pull complete
+add79a878751: Pull complete
+204a920ac8fa: Pull complete
+a77e83efa5ca: Pull complete
+c0664774dd62: Pull complete
+4f4fb700ef54: Pull complete
+d11e6343d560: Pull complete
+cfdc9cc3e445: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+15e87d3cd5be: Pull complete
+f84b1b5a438a: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+e2f2b0ef4361: Pull complete
+dc5ce22ae2d3: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.033037662506103516 seconds
+INFO: Postprocess took: 0.03369307518005371 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, xz_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, perlbench_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b10 end 2026-11-29 22:12:09 rc=0
+=== lab4opt_c_b11 start 2026-11-29 22:12:09  avail_mem=13135MB
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+c0664774dd62: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+251a8f247d54: Pulling fs layer
+e573979f5081: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+2dafbf745644: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+add79a878751: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+d11e6343d560: Pulling fs layer
+c0664774dd62: Download complete
+cfdc9cc3e445: Download complete
+f84b1b5a438a: Download complete
+4f4fb700ef54: Download complete
+15e87d3cd5be: Download complete
+d11e6343d560: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+484610ae9eb6: Download complete
+e2f2b0ef4361: Download complete
+204a920ac8fa: Download complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+dc5ce22ae2d3: Download complete
+99b2afb02abe: Download complete
+a77e83efa5ca: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+add79a878751: Pull complete
+99b2afb02abe: Pull complete
+204a920ac8fa: Pull complete
+c0664774dd62: Pull complete
+cfdc9cc3e445: Pull complete
+4f4fb700ef54: Pull complete
+d11e6343d560: Pull complete
+a77e83efa5ca: Pull complete
+f84b1b5a438a: Pull complete
+15e87d3cd5be: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+484610ae9eb6: Pull complete
+16a5c3a77dd2: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.023970842361450195 seconds
+INFO: Postprocess took: 0.024614334106445312 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4opt_c/collected_stats.csv
+Experiment '/path/to/sci-root/simulations/lab4opt_c' already exists. It will overwrite the existing simulation results!
+[spec2017, rate_int_v2, xz_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, perlbench_r_3, None, memtrace] is a valid simulation option.
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077
+=== lab4opt_c_b11 end 2026-11-29 22:16:20 rc=0
+=== all batches done 2026-11-29 22:16:51; visualize -> /path/to/CSE220-project/round2-lab4opt/results/lab4opt_c_visualize.txt

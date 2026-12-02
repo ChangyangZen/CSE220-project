@@ -1,0 +1,1 @@
+pc,acc,dc_miss,mlc_miss_req,mlc_miss_op,llc_miss_op,uniq_addr,uniq_line,n_delta,zero_delta,delta64,d1,c1,d2,c2,d3,c3,delta_other,line_changes,line_next,n_with_prod,p1,p1c,p2,p2c,p3,p3c,self_prod

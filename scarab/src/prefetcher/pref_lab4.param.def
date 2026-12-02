@@ -1,0 +1,62 @@
+/* Lab4 prefetchers: IPCP-style L1D prefetcher ("ipcp"), SPP-style MLC prefetcher ("spp")
+   and a PC-localized temporal MLC prefetcher ("tmp"). */
+/* DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+/* ---- ipcp (train at DCACHE) ---- */
+DEF_PARAM(ipcp_ip_table_bits   , IPCP_IP_TABLE_BITS   , uns  , uns  , 8   , ) // 2^n IP entries, direct mapped
+DEF_PARAM(ipcp_cspt_bits       , IPCP_CSPT_BITS       , uns  , uns  , 9   , ) // complex-stride pattern table
+DEF_PARAM(ipcp_rst_n           , IPCP_RST_N           , uns  , uns  , 16  , ) // region stream table entries
+DEF_PARAM(ipcp_rr_n            , IPCP_RR_N            , uns  , uns  , 256 , ) // recent-request filter entries
+DEF_PARAM(ipcp_cs_degree       , IPCP_CS_DEGREE       , uns  , uns  , 4   , )
+DEF_PARAM(ipcp_cplx_degree     , IPCP_CPLX_DEGREE     , uns  , uns  , 3   , )
+DEF_PARAM(ipcp_gs_degree       , IPCP_GS_DEGREE       , uns  , uns  , 6   , )
+DEF_PARAM(ipcp_nl_on           , IPCP_NL_ON           , Flag , Flag , TRUE, )
+DEF_PARAM(ipcp_cs_on           , IPCP_CS_ON           , Flag , Flag , TRUE, )
+DEF_PARAM(ipcp_cplx_on         , IPCP_CPLX_ON         , Flag , Flag , TRUE, )
+DEF_PARAM(ipcp_gs_on           , IPCP_GS_ON           , Flag , Flag , TRUE, )
+DEF_PARAM(ipcp_mlc_degree      , IPCP_MLC_DEGREE      , uns  , uns  , 0   , ) // extra lines beyond the L1 degree, sent to the MLC
+DEF_PARAM(ipcp_cross_page      , IPCP_CROSS_PAGE      , Flag , Flag , TRUE, ) // L1D sees VAs (TLB at hand)
+DEF_PARAM(ipcp_gs_dense        , IPCP_GS_DENSE        , uns  , uns  , 24  , ) // lines touched (of 32) to call a 2KB region dense
+DEF_PARAM(ipcp_nl_miss_only    , IPCP_NL_MISS_ONLY    , Flag , Flag , TRUE, )
+DEF_PARAM(ipcp_acc_throttle    , IPCP_ACC_THROTTLE    , Flag , Flag , TRUE, ) // per-class accuracy throttling
+DEF_PARAM(ipcp_off_acc         , IPCP_OFF_ACC         , uns  , uns  , 0   , ) // class accuracy (%) below which it only shadow-issues (0 = never)
+DEF_PARAM(ipcp_off_classes     , IPCP_OFF_CLASSES     , uns  , uns  , 30  , ) // bitmask of classes ipcp_off_acc may switch off (1<<GS=2, CS=4, CPLX=8, NL=16)
+/* lab4-opt (all defaults reproduce the dirty_11 incumbent) */
+DEF_PARAM(ipcp_fix_rr          , IPCP_FIX_RR          , Flag , Flag , FALSE, ) // commit the recent-request filter only after queue acceptance/match; shadow candidates stay out of it
+DEF_PARAM(ipcp_fix_dir         , IPCP_FIX_DIR         , Flag , Flag , FALSE, ) // read the dense neighbour's direction before the victim (possibly that neighbour) is cleared
+DEF_PARAM(ipcp_clear_stream_jump, IPCP_CLEAR_STREAM_JUMP, Flag , Flag , FALSE, ) // an out-of-range jump clears the IP's stream bit
+DEF_PARAM(ipcp_gs_lead         , IPCP_GS_LEAD         , uns  , uns  , 0   , ) // stream: request line + dir*(lead+k), k = 1..degree
+DEF_PARAM(ipcp_cs_lead         , IPCP_CS_LEAD         , uns  , uns  , 0   , ) // constant stride: request line + stride*(lead+k)
+DEF_PARAM(ipcp_lead_ctrl       , IPCP_LEAD_CTRL       , Flag , Flag , FALSE, ) // online lead controller (states 0/2/4 per class); overrides the fixed leads
+DEF_PARAM(ipcp_lead_win        , IPCP_LEAD_WIN        , uns  , uns  , 256 , ) // real candidate attempts per controller window
+DEF_PARAM(ipcp_lead_up_late    , IPCP_LEAD_UP_LATE    , uns  , uns  , 30  , ) // raise lead: late (miss-matched) share of useful >= this %
+DEF_PARAM(ipcp_lead_up_useful  , IPCP_LEAD_UP_USEFUL  , uns  , uns  , 30  , ) // ... and useful >= this % of attempts
+DEF_PARAM(ipcp_lead_up_rej     , IPCP_LEAD_UP_REJ     , uns  , uns  , 5   , ) // ... and rejected <= this % of attempts
+DEF_PARAM(ipcp_lead_down_rej   , IPCP_LEAD_DOWN_REJ   , uns  , uns  , 20  , ) // lower lead: rejected >= this % of attempts
+DEF_PARAM(ipcp_lead_down_useful, IPCP_LEAD_DOWN_USEFUL, uns  , uns  , 15  , ) // lower lead: useful < this % of attempts
+
+/* ---- spp (train at MLC) ---- */
+DEF_PARAM(spp_st_n             , SPP_ST_N             , uns  , uns  , 256 , ) // signature table entries (fully assoc, LRU)
+DEF_PARAM(spp_pt_bits          , SPP_PT_BITS          , uns  , uns  , 9   , ) // pattern table 2^n entries
+DEF_PARAM(spp_filter_n         , SPP_FILTER_N         , uns  , uns  , 1024, ) // prefetch filter entries (power of 2)
+DEF_PARAM(spp_pf_thresh        , SPP_PF_THRESH        , uns  , uns  , 25  , ) // path confidence (%) to prefetch
+DEF_PARAM(spp_fill_thresh      , SPP_FILL_THRESH      , uns  , uns  , 90  , ) // path confidence (%) to fill the MLC (else LLC)
+DEF_PARAM(spp_max_depth        , SPP_MAX_DEPTH        , uns  , uns  , 16  , ) // lookahead depth limit
+DEF_PARAM(spp_fix_filter       , SPP_FIX_FILTER       , Flag , Flag , FALSE, ) // lab4-opt: install the filter entry only after the queue accepts/matches
+
+/* ---- tmp (temporal, train at MLC misses + prefetch hits) ---- */
+DEF_PARAM(tmp_sets             , TMP_SETS             , uns  , uns  , 4096, )
+DEF_PARAM(tmp_ways             , TMP_WAYS             , uns  , uns  , 12  , )
+DEF_PARAM(tmp_tu_n             , TMP_TU_N             , uns  , uns  , 256 , ) // training table (PC -> last miss line)
+DEF_PARAM(tmp_degree           , TMP_DEGREE           , uns  , uns  , 2   , ) // chained successors per trigger
+DEF_PARAM(tmp_min_conf         , TMP_MIN_CONF         , uns  , uns  , 1   , )
+DEF_PARAM(tmp_l0_sets          , TMP_L0_SETS          , uns  , uns  , 0   , ) // sets of the DCACHE-trained instance (0 = tmp_sets)
+DEF_PARAM(tmp_l0_degree        , TMP_L0_DEGREE        , uns  , uns  , 0   , ) // degree of the DCACHE-trained instance (0 = tmp_degree)
+DEF_PARAM(tmp_l0_min_conf      , TMP_L0_MIN_CONF      , uns  , uns  , 0   , ) // min confidence of the DCACHE-trained instance (0 = tmp_min_conf)
+DEF_PARAM(tmp_skip_ipcp        , TMP_SKIP_IPCP        , Flag , Flag , TRUE, ) // DCACHE instance ignores PCs the IPCP IP table already predicts
+/* lab4-opt (all defaults reproduce the dirty_11 incumbent) */
+DEF_PARAM(tmp_fix_rt           , TMP_FIX_RT           , Flag , Flag , FALSE, ) // reference-count region slots; recycle only at zero refs, else skip training
+DEF_PARAM(tmp_pc_ctx           , TMP_PC_CTX           , Flag , Flag , FALSE, ) // mix the trigger PC into set index and partial tag (whole chain keeps it)
+DEF_PARAM(tmp_l0_deep_conf     , TMP_L0_DEEP_CONF     , uns  , uns  , 0   , ) // min confidence for links beyond the first (0 = the instance's min conf)
+DEF_PARAM(tmp_skip_mode        , TMP_SKIP_MODE        , uns  , uns  , 1   , ) // with tmp_skip_ipcp: 0 never, 1 IPCP IP entry confident, 2 IPCP sent a real stream/stride candidate this trigger
+DEF_PARAM(tmp_promote_depth    , TMP_PROMOTE_DEPTH    , uns  , uns  , 255 , ) // chain links (from the first) whose traversal resets RRPV

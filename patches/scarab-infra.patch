@@ -1,0 +1,155 @@
+diff --git a/scarab_stats/scarab_stats.py b/scarab_stats/scarab_stats.py
+index 60bdd89..a764ac8 100644
+--- a/scarab_stats/scarab_stats.py
++++ b/scarab_stats/scarab_stats.py
+@@ -2099,10 +2099,11 @@ class stat_aggregator:
+     def plot_stacked (self, experiment: Experiment, stats: List[str], workloads: List[str],
+                       configs: List[str], title: str = "", y_label: str= "",
+                       bar_width:float = 0.2, bar_spacing:float = 0.05, workload_spacing:float = 0.3,
+-                      colors = None, plot_name = None):
++                      colors = None, plot_name = None, labels: List[str] = None):
+         """Plot stacked bars for a set of stats per workload/config.
+ 
+         Typical use: break a total into components (e.g., cycle breakdown).
++        labels: optional legend names, one per stat (defaults to the stat names).
+         """
+ 
+         # Get all data with structure all_data[stat][config][workload]
+@@ -2139,14 +2140,15 @@ class stat_aggregator:
+                 b = ax.bar(workload_locations + x_offset*(bar_width + bar_spacing), data, [bar_width] * num_workloads,
+                         bottom=offsets, edgecolor="black", color = color, hatch=hatch)
+ 
+-                if x_offset == 0: b.set_label(f"{stat}")
++                if x_offset == 0: b.set_label(labels[i] if labels and i < len(labels) else f"{stat}")
+ 
+                 offsets += data
+ 
+         plt.title(title)
+         plt.ylabel(y_label)
+         plt.xlabel("Workloads")
+-        plt.xticks(workload_locations, workloads, rotation=30, ha="right")
++        group_center = (len(configs) - 1) * (bar_width + bar_spacing) / 2
++        plt.xticks(workload_locations + group_center, workloads, rotation=30, ha="right")
+         legend_1 = plt.legend(loc='center left', bbox_to_anchor=(1,0.8))
+         legend_2 = plt.legend(handles=patch_hatches, bbox_to_anchor=(1,0.4))
+         fig.add_artist(legend_1)
+diff --git a/sci b/sci
+index b8f12b4..e307dc7 100755
+--- a/sci
++++ b/sci
+@@ -3068,7 +3068,9 @@ def run_visualize(descriptor_name: str) -> int:
+         Supported formats:
+         - \"stat_name\"
+         - [\"stat_a\", \"stat_b\", ...] (stacked when length > 1)
+-        - {\"stats\": [...], \"type\": \"stacked\"} (optional \"title\", \"y_label\", \"name\")
++        - {\"stats\": [...], \"type\": \"stacked\"} (optional \"title\", \"y_label\", \"name\", \"scale\", \"denominator\",
++          \"average\" (default true: append an Avg group), \"colors\" (one per config,
++          or one per stat for stacked), \"labels\" (stacked: legend name per stat))
+         """
+         if isinstance(entry, str):
+             return {"type": "single", "stats": [entry]}
+@@ -3101,6 +3103,21 @@ def run_visualize(descriptor_name: str) -> int:
+                 request["y_label"] = str(entry["y_label"])
+             if "name" in entry:
+                 request["name"] = str(entry["name"])
++            if "scale" in entry:
++                try:
++                    request["scale"] = float(entry["scale"])
++                except (TypeError, ValueError):
++                    print(f"Ignoring non-numeric 'scale' in visualize entry: {entry!r}")
++            if entry.get("denominator"):
++                den = entry["denominator"]
++                # A list sums its stats, e.g. ["HITS", "MISSES"] for hits / (hits + misses).
++                request["denominator"] = [str(s) for s in den] if isinstance(den, list) else str(den)
++            if "average" in entry:
++                request["average"] = bool(entry["average"])
++            if isinstance(entry.get("colors"), list) and entry["colors"]:
++                request["colors"] = [str(c) for c in entry["colors"]]
++            if isinstance(entry.get("labels"), list) and entry["labels"]:
++                request["labels"] = [str(label) for label in entry["labels"]]
+             return request
+         print(f"Skipping unsupported visualize entry type: {entry!r}")
+         return None
+@@ -3258,6 +3275,54 @@ def run_visualize(descriptor_name: str) -> int:
+             )
+             continue
+ 
++        # Optional per-entry derived stat: each stat is divided by 'denominator'
++        # (per simpoint, before weighting, like Scarab's own *_pct rows) and/or
++        # multiplied by 'scale' (e.g. 100 to turn a 0-1 fraction into %). A derived
++        # row is added so tables, plots, and aggregates.json all see the new values.
++        scale = request.get("scale")
++        denominator = request.get("denominator")
++        if denominator is not None or (scale is not None and scale != 1.0):
++            import pandas as pd
++            suffix = ""
++            den_values = None
++            sim_cols = experiment.data.columns[3:]
++            if denominator is not None:
++                den_names = denominator if isinstance(denominator, list) else [denominator]
++                den_stats = [resolve_stat_name(str(name), available_stats)[0] for name in den_names]
++                missing_den = [s for s in den_stats if available_stats and s not in available_stats]
++                if missing_den:
++                    print(f"Skipping {stats_list}: denominator stat(s) {missing_den} not present in collected stats.")
++                    continue
++                den_values = None
++                for den_stat in den_stats:
++                    den_row = experiment.data[experiment.data["stats"] == den_stat].iloc[0]
++                    part = pd.to_numeric(den_row[sim_cols], errors="coerce")
++                    den_values = part if den_values is None else den_values + part
++                den_values = den_values.replace(0, float("nan"))
++                suffix += "_per_" + "_plus_".join(den_names)
++            if scale is not None and scale != 1.0:
++                suffix += f"_x{scale:g}"
++            factor = scale if scale is not None else 1.0
++            derived_names: List[str] = []
++            new_rows = []
++            for stat in resolved_stats:
++                derived_name = f"{stat}{suffix}"
++                derived_names.append(derived_name)
++                if derived_name in available_stats:
++                    continue
++                row = experiment.data[experiment.data["stats"] == stat].iloc[0].copy()
++                values = pd.to_numeric(row[sim_cols], errors="coerce")
++                if den_values is not None:
++                    values = values / den_values
++                row[sim_cols] = values * factor
++                row["stats"] = derived_name
++                new_rows.append(row.to_frame().T)
++                available_stats.add(derived_name)
++            if new_rows:
++                experiment.data = pd.concat([experiment.data, *new_rows], ignore_index=True)
++            resolved_stats = derived_names
++            stats_list = [f"{stat}{suffix}" for stat in stats_list]
++
+         plot_type = request["type"]  # type: ignore[index]
+         custom_stem = request.get("name") if isinstance(request, dict) else None
+         if not custom_stem:
+@@ -3289,6 +3354,8 @@ def run_visualize(descriptor_name: str) -> int:
+                     configs,
+                     title=title,
+                     y_label=y_label,
++                    colors=request.get("colors"),
++                    labels=request.get("labels"),
+                     plot_name=str(stacked_output),
+                 )
+             except Exception as exc:  # pragma: no cover - matplotlib backend dependent
+@@ -3313,7 +3380,8 @@ def run_visualize(descriptor_name: str) -> int:
+                 title=str(request.get("title", "")),  # type: ignore[call-arg]
+                 y_label=str(request.get("y_label", stat_label)),  # type: ignore[call-arg]
+                 x_label="Workloads",
+-                average=True,
++                average=bool(request.get("average", True)),
++                colors=request.get("colors"),
+                 plot_name=str(ipc_output),
+             )
+             aggregator.plot_workloads_speedup(
+@@ -3325,7 +3393,7 @@ def run_visualize(descriptor_name: str) -> int:
+                 title="",
+                 y_label=f"{stat_label} Speedup (%)",
+                 x_label="Workloads",
+-                average=True,
++                average=bool(request.get("average", True)),
+                 plot_name=str(speedup_output),
+             )
+         except Exception as exc:  # pragma: no cover - matplotlib backend dependent

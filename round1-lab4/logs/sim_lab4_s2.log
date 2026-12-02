@@ -1,0 +1,17 @@
+Untagged: allbench_traces:988ab9a26077
+Deleted: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+['allbench_traces:988ab9a26077']
+[None]
+INFO: Calculate distribution stats for 601 groups
+Took: 0.15997862815856934 seconds
+INFO: Postprocess took: 0.16098833084106445 seconds
+Wrote CSV: /path/to/sci-root/simulations/lab4_s2/collected_stats.csv
+[spec2017, rate_int_v2, mcf_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, omnetpp_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xalancbmk_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, xz_r, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, gcc_r_3, None, memtrace] is a valid simulation option.
+[spec2017, rate_int_v2, perlbench_r_3, None, memtrace] is a valid simulation option.
+Submitting jobs...
+Wait processes...
+scripts/docker_cleaner.py --images allbench_traces:988ab9a26077

@@ -1,0 +1,242 @@
+988ab9a26077: Pulling from litz-lab/scarab-infra/allbench_traces
+e2f2b0ef4361: Pulling fs layer
+c0664774dd62: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+add79a878751: Pulling fs layer
+16a5c3a77dd2: Pulling fs layer
+d315aab8b18f: Pulling fs layer
+204a920ac8fa: Pulling fs layer
+e573979f5081: Pulling fs layer
+dc5ce22ae2d3: Pulling fs layer
+a77e83efa5ca: Pulling fs layer
+eea0c2ef9e28: Pulling fs layer
+d11e6343d560: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+251a8f247d54: Pulling fs layer
+15e87d3cd5be: Pulling fs layer
+cfdc9cc3e445: Pulling fs layer
+f84b1b5a438a: Pulling fs layer
+99b2afb02abe: Pulling fs layer
+484610ae9eb6: Pulling fs layer
+2dafbf745644: Pulling fs layer
+4f4fb700ef54: Download complete
+c0664774dd62: Download complete
+484610ae9eb6: Download complete
+f84b1b5a438a: Download complete
+d11e6343d560: Download complete
+cfdc9cc3e445: Download complete
+15e87d3cd5be: Download complete
+add79a878751: Download complete
+2dafbf745644: Download complete
+e573979f5081: Download complete
+e573979f5081: Pull complete
+e2f2b0ef4361: Download complete
+16a5c3a77dd2: Download complete
+251a8f247d54: Download complete
+204a920ac8fa: Download complete
+dc5ce22ae2d3: Download complete
+99b2afb02abe: Download complete
+a77e83efa5ca: Download complete
+eea0c2ef9e28: Download complete
+d315aab8b18f: Download complete
+eea0c2ef9e28: Pull complete
+99b2afb02abe: Pull complete
+add79a878751: Pull complete
+204a920ac8fa: Pull complete
+d11e6343d560: Pull complete
+cfdc9cc3e445: Pull complete
+a77e83efa5ca: Pull complete
+4f4fb700ef54: Pull complete
+c0664774dd62: Pull complete
+f84b1b5a438a: Pull complete
+15e87d3cd5be: Pull complete
+2dafbf745644: Pull complete
+d315aab8b18f: Pull complete
+16a5c3a77dd2: Pull complete
+484610ae9eb6: Pull complete
+251a8f247d54: Pull complete
+dc5ce22ae2d3: Pull complete
+e2f2b0ef4361: Pull complete
+Digest: sha256:6b4707c1cb96fc6ab4eb1cd81e7253aefb041d29352413e0e2aaf945a22f9170
+Status: Downloaded newer image for ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+Untagged: ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker images --format {{.Repository}}:{{.Tag}}
+
+==> Build Docker Image
+   Workload group: allbench_traces
+   Target tag: allbench_traces:988ab9a26077
+   Pulling prebuilt image ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker pull ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+$ docker tag ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077 allbench_traces:988ab9a26077
+$ docker rmi ghcr.io/litz-lab/scarab-infra/allbench_traces:988ab9a26077
+   Docker image ready: allbench_traces:988ab9a26077
+fatal: not a git repository: third_party/elfutils/../../../../../../path/to/CSE220-project/scarab/.git/worktrees/scarab-Lab4/modules/src/deps/dynamorio/modules/third_party/elfutils
+fatal: 'git status --porcelain=2' failed in submodule src/deps/dynamorio
+make SCARAB_DIR=/scarab/src pin_exec --directory pin/pin_exec	 --no-print-directory
+make[1]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+invoking link
+g++ -shared -Wl,--hash-style=sysv /tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/runtime/pincrt/crtbeginS.o -Wl,-Bsymbolic -Wl,--version-script=/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/source/include/pin/pintool.ver -fabi-version=2   -std=c++14  -o obj-intel64/pin_exec.so obj-intel64/pin_exec.o obj-intel64/analysis_functions.o obj-intel64/globals.o obj-intel64/main_loop.o obj-intel64/exception_handling.o obj-intel64/scarab_interface.o obj-intel64/x87_stack_delta.o obj-intel64/pin_scarab_common_lib.o obj-intel64/gather_scatter_addresses.o obj-intel64/message_queue_interface_lib.o obj-intel64/decoder.o obj-intel64/x86_decoder.o  -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/runtime/pincrt -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/lib -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/lib-ext -L/tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/extras/xed-intel64/lib  -lpin -lxed /tmp_home/sde-external-9.44.0-2024-08-22-lin/pinkit/intel64/runtime/pincrt/crtendS.o -lpindwarf -ldwarf  -ldl-dynamic -nostdlib -lc++ -lc++abi -lm-dynamic -lc-dynamic -lunwind-dynamic
+make[1]: warning: -j0 forced in submake: resetting jobserver mode.
+[  0%] Built target run_in_bg
+[  0%] Built target drloader
+[  0%] Built target generate_syslog
+[  0%] Built target api_headers
+[  1%] Built target runstats
+[  2%] Built target minizip
+[  2%] Built target test_helpers
+[  3%] Built target drnudgeunix
+[  5%] Built target ramulator
+[  5%] Built target pevent
+[  6%] Built target drcpusim_ops
+[  7%] Built target pin_lib_for_scarab
+[ 10%] Built target ipt
+[ 11%] Built target dwelf_pic
+[ 16%] Built target ebl_pic
+[ 26%] Built target elf_pic
+[ 27%] Built target drlibc
+[ 27%] Built target drmemtrace_basic_counts
+[ 34%] Built target drmemtrace_mutex_dbg_owned
+[ 38%] Built target dw_pic
+[ 39%] Built target drmemtrace_schedule_stats
+[ 39%] Built target drmemfuncs
+[ 39%] Built target drmemtrace_reuse_time
+[ 40%] Built target drcachesim_ops
+[ 42%] Built target drmemtrace_histogram
+[ 42%] Built target drmemtrace_simulator
+[ 42%] Built target drmemtrace_syscall_mix
+[ 42%] Built target drmemtrace_schedule_file
+[ 42%] Built target drmemtrace_func_view
+[ 42%] Built target drmemtrace_empty
+[ 42%] Built target drmemtrace_reuse_distance
+[ 42%] Built target ipt-sb
+[ 42%] Built target empty_creator
+[ 42%] Built target drfrontendlib
+[ 42%] Built target drpreload
+[ 44%] Built target drdecode
+[ 51%] Built target dynamorio_static
+[ 59%] Built target dynamorio
+[ 59%] Built target directory_iterator
+[ 59%] Built target drconfiglib
+[ 59%] Built target drir2trace
+[ 59%] Built target drpt2ir
+[ 60%] Built target drinjectlib
+[ 60%] Built target drdisas
+[ 60%] Built target drcontainers_drstatic
+[ 60%] Built target drpttracer_static
+[ 61%] Built target drpttracer
+[ 61%] Built target tracedump
+[ 61%] Built target drcallstack_drstatic
+[ 61%] Built target drpttracer_drstatic
+[ 61%] Built target stl_test
+[ 61%] Built target drconfig
+[ 61%] Built target drcallstack
+[ 62%] Built target drcontainers
+[ 62%] Built target drpt2trace
+[ 62%] Built target drmemtrace_record_filter
+[ 63%] Built target drcallstack_static
+[ 63%] Built target empty
+[ 65%] Built target drmemtrace_analyzer
+[ 65%] Built target drinject
+[ 65%] Built target drrun
+[ 65%] Built target drmgr_drstatic
+[ 66%] Built target drsyms_drstatic
+[ 66%] Built target drmgr
+[ 66%] Built target drmgr_static
+[ 67%] Built target drsyms
+[ 67%] Built target drsyms_static
+[ 67%] Built target scheduler_launcher
+[ 67%] Built target record_filter_launcher
+[ 67%] Built target prefetch_analyzer_launcher
+[ 67%] Built target empty_launcher
+[ 67%] Built target drutil_drstatic
+[ 69%] Built target drwrap_drstatic
+[ 69%] Built target drreg_drstatic
+[ 69%] Built target drreg
+[ 69%] Built target prefetch
+[ 69%] Built target cbr
+[ 70%] Built target drutil
+[ 70%] Built target signal
+[ 70%] Built target div
+[ 70%] Built target inscount
+[ 70%] Built target drwrap_static
+[ 70%] Built target drwrap
+[ 70%] Built target inline
+[ 70%] Built target drutil_static
+[ 70%] Built target drreg_static
+[ 70%] Built target modxfer_app2lib
+[ 70%] Built target drsyms_bench
+[ 70%] Built target syscall
+[ 70%] Built target drstatecmp
+[ 70%] Built target drbbdup
+[ 70%] Built target drstatecmp_drstatic
+[ 71%] Built target drx
+[ 71%] Built target drx_drstatic
+[ 71%] Built target inc2add
+[ 72%] Built target drbbdup_drstatic
+[ 72%] Built target countcalls
+[ 72%] Built target drx_static
+[ 72%] Built target drstatecmp_static
+[ 72%] Built target callstack
+[ 72%] Built target ssljack
+[ 73%] Built target wrap
+[ 73%] Built target drbbdup_static
+[ 75%] Built target drmemtrace_raw2trace
+[ 76%] Built target statecmp
+[ 76%] Built target drcovlib_drstatic
+[ 76%] Built target opcode_count
+[ 77%] Built target instrace_simple
+[ 78%] Built target drcpusim
+[ 78%] Built target drcovlib
+[ 78%] Built target memval_simple
+[ 78%] Built target modxfer
+[ 78%] Built target bbcount
+[ 78%] Built target hot_bbcount
+[ 78%] Built target opcodes
+[ 78%] Built target drcovlib_static
+[ 78%] Built target bbsize
+[ 78%] Built target memtrace_x86_text
+[ 79%] Built target memtrace_x86_binary
+[ 79%] Built target instrace_x86_text
+[ 79%] Built target instrcalls
+[ 79%] Built target memtrace_simple
+[ 80%] Built target cbrtrace
+[ 80%] Built target instrace_x86_binary
+[ 80%] Built target bbbuf
+[ 80%] Built target drcov
+[ 82%] Built target drmemtrace_drstatic
+[ 83%] Built target drmemtrace
+[ 83%] Built target drcov2lcov
+[ 83%] Built target drmemtrace_decode_cache
+[ 85%] Built target drmemtrace_static
+[ 85%] Built target drraw2trace
+[ 86%] Built target drmemtrace_nomain
+Scanning dependencies of target scarab
+[ 86%] Built target drmemtrace_opcode_mix
+[ 86%] Built target drmemtrace_invariant_checker
+[ 87%] Built target drmemtrace_view
+[ 87%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_spp.c.o
+[ 87%] Building C object CMakeFiles/scarab.dir/prefetcher/pref_ipcp.c.o
+[ 88%] Built target opcode_mix_launcher
+[ 89%] Built target histogram_launcher
+[ 91%] Built target drmemtrace_launcher
+[ 91%] Linking CXX executable scarab
+[100%] Built target scarab
+ln -sf build/opt/scarab scarab
+fatal: not a git repository: third_party/elfutils/../../../../../../path/to/CSE220-project/scarab/.git/worktrees/scarab-Lab4/modules/src/deps/dynamorio/modules/third_party/elfutils
+fatal: 'git status --porcelain=2' failed in submodule src/deps/dynamorio
+
+==> Build Scarab
+   Descriptor: lab4_build.json
+   Mode: make opt
+   Scarab path: /path/to/CSE220-project/scarab
+Invoking /path/to/CSE220-project/scarab-infra/sci --build-image allbench_traces
+WARN: Unable to check scarab git status: Command '['git', 'status', '--porcelain']' returned non-zero exit status 128.; rebuilding.
+INFO: Rebuild reason(s): unable to check scarab git status
+Rebuilding Scarab binary...
+WARN: Scarab repo has uncommitted changes; caching as scarab_63fc7eb-dirty, not scarab_63fc7eb. Commit first to mint a hash-pinned binary.
+Binaries matching current githash: ['scarab_63fc7eb-dirty_7.opt', 'scarab_63fc7eb-dirty_10.opt', 'scarab_63fc7eb-dirty_3.opt', 'scarab_63fc7eb-dirty_4.opt', 'scarab_63fc7eb-dirty_2.opt', 'scarab_63fc7eb-dirty_1.opt', 'scarab_63fc7eb-dirty_0.opt', 'scarab_63fc7eb-dirty_6.opt', 'scarab_63fc7eb-dirty_9.opt', 'scarab_63fc7eb-dirty_5.opt', 'scarab_63fc7eb-dirty_8.opt']
+Versions matching current githash: ['scarab_63fc7eb-dirty_7.opt', 'scarab_63fc7eb-dirty_10.opt', 'scarab_63fc7eb-dirty_3.opt', 'scarab_63fc7eb-dirty_4.opt', 'scarab_63fc7eb-dirty_2.opt', 'scarab_63fc7eb-dirty_1.opt', 'scarab_63fc7eb-dirty_0.opt', 'scarab_63fc7eb-dirty_6.opt', 'scarab_63fc7eb-dirty_9.opt', 'scarab_63fc7eb-dirty_5.opt', 'scarab_63fc7eb-dirty_8.opt']
+New index: 11
+Scarab build successful!
+   Scarab build completed successfully.
